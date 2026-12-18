@@ -1,0 +1,17 @@
+# Normaliza los saltos de línea a LF en todos los textos
+* text=auto eol=lf
+
+# Archivos de código
+*.html text
+*.css text
+*.js text
+*.md text
+
+# Archivos binarios: Git no debe intentar leerlos como texto
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.ttf binary

@@ -1,0 +1,16 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+
+# Dependencias y logs
+node_modules/
+*.log
+
+# Secretos y temporales
+.env
+*.tmp
+*.zip
