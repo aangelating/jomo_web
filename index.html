@@ -1,11 +1,166 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JOMO</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JOMO · Desconectar para conectar</title>
+  <meta name="description" content="Colección de películas, series, libros, lugares y actividades para desconectar del móvil sin prisas, sin culpa y sin métricas.">
+
+  <meta property="og:title" content="JOMO · Desconectar para conectar">
+  <meta property="og:description" content="Recomendaciones para cuando quieras dejar el móvil un rato.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="[URL-DE-TU-WEB]">
+  <meta property="og:image" content="[URL-DE-TU-WEB]/media/og-jomo.jpg">
+
+  <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/index.css">
 </head>
+
 <body>
-    
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="header__logo" href="index.html">JOMO</a>
+      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <ul class="nav__lista">
+          <li><a class="nav__link nav__link--activo" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="nav__link" href="peliculas.html">Ver</a></li>
+          <li><a class="nav__link" href="libros.html">Leer</a></li>
+          <li><a class="nav__link" href="lugares.html">Explorar</a></li>
+          <li><a class="nav__link" href="sobre.html">JOMO</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="hero">
+      <div class="hero__escena">
+        <h1 class="hero__titulo">JOMO</h1>
+        <p class="hero__subtitulo">Joy of Missing Out, desconectar para conectar</p>
+
+        <picture class="hero__picture hero__picture--uno">
+          <img class="hero__img" src="media/home_first.png" alt="Fotografía de JOMO: describe aquí lo que se ve">
+        </picture>
+        <picture class="hero__picture hero__picture--dos">
+          <img class="hero__img" src="media/home_second.png" alt="">
+        </picture>
+      </div>
+    </section>
+
+    <section class="manifiesto" aria-label="Manifiesto">
+      <div class="manifiesto__contenido">
+
+        <p class="manifiesto__verso">
+          <span class="manifiesto__serif">Desconectar</span>
+          <span class="manifiesto__sans">para</span>
+          <span class="manifiesto__serif">conectar.</span>
+        </p>
+
+        <p class="manifiesto__verso">
+          <span class="manifiesto__sans">Recordar que el</span>
+          <span class="manifiesto__serif">tiempo</span>
+          <span class="manifiesto__sans">es nuestro:</span>
+        </p>
+
+        <p class="manifiesto__verso">
+          <span class="manifiesto__sans">Para ver una</span>
+          <span class="manifiesto__serif">peli</span>
+          <picture class="manifiesto__picture manifiesto__picture--peli" data-vuelo="peliculas">
+            <img class="manifiesto__img" src="media/film_home.png" alt="">
+          </picture>
+          <span class="manifiesto__signo">,</span>
+          <span class="manifiesto__sans">para</span>
+          <span class="manifiesto__serif">leer</span>
+          <span class="manifiesto__sans">sin prisa</span>
+          <picture class="manifiesto__picture manifiesto__picture--leer" data-vuelo="libros">
+            <img class="manifiesto__img" src="media/book_home.png" alt="">
+          </picture>
+          <span class="manifiesto__signo manifiesto__signo--sans">,</span>
+        </p>
+
+        <p class="manifiesto__verso">
+          <span class="manifiesto__sans">para perdernos y</span>
+          <span class="manifiesto__serif">explorar</span>
+          <picture class="manifiesto__picture manifiesto__picture--explorar" data-vuelo="lugares">
+            <img class="manifiesto__img" src="media/compass_home.png" alt="">
+          </picture>
+          <span class="manifiesto__sans">con uno mismo o en compañía.</span>
+        </p>
+
+      </div>
+    </section>
+
+    <section class="apartados" aria-label="Apartados">
+      <div class="apartados__lista">
+
+        <a class="apartado" href="peliculas.html">
+          <span class="apartado__destino" data-destino="peliculas"></span>
+          <h2 class="apartado__titulo">películas y series</h2>
+        </a>
+
+        <a class="apartado" href="libros.html">
+          <span class="apartado__destino" data-destino="libros"></span>
+          <h2 class="apartado__titulo">leer</h2>
+        </a>
+
+        <a class="apartado" href="lugares.html">
+          <span class="apartado__destino" data-destino="lugares"></span>
+          <h2 class="apartado__titulo">explorar</h2>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <form class="newsletter__formulario" novalidate>
+        <label class="newsletter__etiqueta" for="correo">NEWSLETTER</label>
+        <div class="newsletter__grupo">
+          <input class="newsletter__campo" id="correo" name="correo" type="email" autocomplete="email" required>
+          <button class="newsletter__boton" type="submit">send</button>
+        </div>
+        <p class="newsletter__mensaje" role="status"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+
+      <p class="footer__marca">JOMO</p>
+
+      <div class="footer__ventana">
+        <div class="footer__pista">
+          <div class="footer__texto">
+            <p class="footer__parrafo">El teléfono se ha vuelto más que un accesorio. Es una herramienta potente que nos ayuda a llegar a un lugar, a saber qué tiempo hace ahora mismo, a poner una alarma o, en mi caso, a escuchar música. Eso no lo discutimos.</p>
+            <p class="footer__parrafo">Lo que discutimos es el resto. Las horas que se nos escapan en actividades que no nos llenan. Abrir una aplicación por inercia, sin saber siquiera para qué la hemos abierto.</p>
+            <p class="footer__parrafo">No me esconderé, no con vosotros: he llegado a pasar más de seis horas al día en redes sociales. He tenido semanas con una media de cinco horas de teléfono diarias, cuando podrían haber sido muchas menos.</p>
+            <p class="footer__parrafo">JOMO nace de la necesidad de desconectar para conectar. De recordar que ese tiempo puede ser nuestro: para aburrirnos, para pensar, para crear, para no hacer nada. Para ver películas y series, para leer, para explorar. Para compartir con uno mismo, con amigos y familia sin una pantalla en medio.</p>
+            <p class="footer__parrafo">Esta web no pretende que dejes el móvil para siempre. Es una colección de películas, series, libros, lugares y actividades para cuando quieras dejarlo un rato. Sin prisas, sin culpa y sin métricas.</p>
+            <p class="footer__parrafo">Porque quizá la pregunta no es cuánto tiempo pasamos conectados, sino qué hacemos con el tiempo que recuperamos.</p>
+            <p class="footer__parrafo">¿Desconectamos para conectar?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__contacto">
+        <a class="footer__enlace" href="mailto:jomo@conectamos.es">jomo@conectamos.es</a>
+        <a class="footer__enlace" href="#">@jomo <span aria-hidden="true">↗</span></a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="js/index.js"></script>
 </body>
+
 </html>
