@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Leer | JOMO</title>
+
+  <meta
+    name="description"
+    content="Una selección de libros recomendados por JOMO para desconectar y disfrutar de la lectura."
+  >
+
+  <meta property="og:title" content="Leer | JOMO">
+  <meta
+    property="og:description"
+    content="Descubre nuestra biblioteca de libros recomendados."
+  >
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="media/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/index.css">
+
+  <script defer src="js/index.js"></script>
+  <script defer src="js/biblioteca.js"></script>
+
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="header">
+
+    <div class="header__inner">
+
+      <a class="header__logo" href="index.html" aria-label="JOMO, inicio">
+        JOMO
+      </a>
+
+      <button
+        class="header__toggle"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        Menú
+      </button>
+
+      <nav class="nav" id="menu" aria-label="Navegación principal">
+
+        <ul class="nav__lista">
+
+          <li class="nav__item">
+            <a class="nav__link" href="index.html">Home</a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="ver.html">Ver</a>
+          </li>
+
+          <li class="nav__item">
+            <a
+              class="nav__link nav__link--activo"
+              href="libros.html"
+              aria-current="page"
+            >
+              Leer
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="lugares.html">Explorar</a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="sobre.html">JOMO</a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <!-- CONTENIDO PRINCIPAL -->
+
+  <main class="leer">
+
+    <!-- TÍTULO Y SUBTÍTULO -->
+
+    <section class="ver-cards__contenido">
+
+      <h1 class="ver-cards__titulo">JOMO</h1>
+
+      <p class="ver-cards__subtitulo">
+        Joy of Missing Out, desconectar para conectar
+      </p>
+
+    </section>
+
+
+    <!-- BIBLIOTECA DE LIBROS -->
+
+    <section
+      class="leer__biblioteca"
+      aria-label="Biblioteca de libros recomendados"
+    >
+
+      <ul class="leer__lista">
+
+
+        <!-- EL ALQUIMISTA -->
+
+        <li class="leer__libro">
+
+          <a class="leer__enlace" href="leer_cards_info/alquimista.html" aria-label="El alquimista">
+
+            <picture class="leer__picture leer__picture--alquimista">
+
+              <source
+                srcset="media/leer/alquimista.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/leer/alquimista.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="leer__img"
+                src="media/leer/alquimista.png"
+                alt="Portada de El alquimista"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </li>
+
+
+        <!-- LOS ARCHIVOS DE DISNEY -->
+
+        <li class="leer__libro">
+
+          <a class="leer__enlace" href="leer_cards_info/archivos_disney.html" aria-label="Los archivos de Disney">
+
+            <picture class="leer__picture">
+
+              <source
+                srcset="media/leer/archivos_disney.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/leer/archivos_disney.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="leer__img"
+                src="media/leer/archivos_disney.png"
+                alt="Portada de Los archivos de Disney"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </li>
+
+
+        <!-- LA BIBLIOTECA DE LA MEDIANOCHE -->
+
+        <li class="leer__libro">
+
+          <a
+            class="leer__enlace"
+            href="leer_cards_info/biblioteca.html"
+            aria-label="La biblioteca de la medianoche"
+          >
+
+            <picture class="leer__picture">
+
+              <source
+                srcset="media/leer/biblioteca_medianoche.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/leer/biblioteca_medianoche.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="leer__img"
+                src="media/leer/biblioteca_medianoche.png"
+                alt="Portada de La biblioteca de la medianoche"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </li>
+
+
+        <!-- CANCIONES PARA PAULA -->
+
+        <li class="leer__libro">
+
+          <a class="leer__enlace" href="leer_cards_info/canciones_paula.html" aria-label="Canciones para Paula">
+
+            <picture class="leer__picture">
+
+              <source
+                srcset="media/leer/canciones_paula.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/leer/canciones_paula.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="leer__img"
+                src="media/leer/canciones_paula.png"
+                alt="Portada de Canciones para Paula"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </li>
+
+
+        <!-- COMO AGUA PARA CHOCOLATE -->
+
+        <li class="leer__libro">
+
+          <a
+            class="leer__enlace"
+            href="leer_cards_info/chocolate.html"
+            aria-label="Como agua para chocolate"
+          >
+
+            <picture class="leer__picture leer__picture--chocolate">
+
+              <source
+                srcset="media/leer/chocolate.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/leer/chocolate.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="leer__img"
+                src="media/leer/chocolate.png"
+                alt="Portada de Como agua para chocolate"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </li>
+
+
+        <!-- LA LISTA DE LOS DESEOS -->
+
+        <li class="leer__libro">
+
+          <a class="leer__enlace" href="leer_cards_info/lista_deseos.html" aria-label="La lista de los deseos">
+
+            <picture class="leer__picture">
+
+              <source
+                srcset="media/leer/lista_deseos.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/leer/lista_deseos.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="leer__img"
+                src="media/leer/lista_deseos.png"
+                alt="Portada de La lista de los deseos"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </li>
+
+
+        <!-- NOSOTROS EN LA LUNA -->
+
+        <li class="leer__libro">
+
+          <a class="leer__enlace" href="leer_cards_info/luna.html" aria-label="Nosotros en la luna">
+
+            <picture class="leer__picture">
+
+              <source
+                srcset="media/leer/nosotros_luna.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/leer/nosotros_luna.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="leer__img"
+                src="media/leer/nosotros_luna.png"
+                alt="Portada de Nosotros en la luna"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </li>
+
+
+        <!-- PIXAR -->
+
+        <li class="leer__libro">
+
+          <a class="leer__enlace" href="leer_cards_info/pixar.html" aria-label="Pixar">
+
+            <picture class="leer__picture">
+
+              <source
+                srcset="media/leer/pixar.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/leer/pixar.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="leer__img"
+                src="media/leer/pixar.png"
+                alt="Portada del libro Pixar"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </li>
+
+
+        <!-- EL PRINCIPITO -->
+
+        <li class="leer__libro">
+
+  <a class="leer__enlace" href="leer_cards_info/principito.html" aria-label="El principito">
+
+    <picture class="leer__picture leer__picture--principito">
+
+      <source
+        srcset="media/leer/principito.avif"
+        type="image/avif"
+      >
+
+      <source
+        srcset="media/leer/principito.webp"
+        type="image/webp"
+      >
+
+      <img
+        class="leer__img"
+        src="media/leer/principito.png"
+        alt="Portada de El principito"
+        loading="lazy"
+      >
+
+    </picture>
+
+  </a>
+
+</li>
+
+
+        <!-- LA VOZ DORMIDA -->
+
+        <li class="leer__libro">
+
+          <a class="leer__enlace" href="leer_cards_info/voz_dormida.html" aria-label="La voz dormida">
+
+            <picture class="leer__picture leer__picture--voz">
+
+              <source
+                srcset="media/leer/voz_dormida.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/leer/voz_dormida.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="leer__img"
+                src="media/leer/voz_dormida.png"
+                alt="Portada de La voz dormida"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </li>
+
+      </ul>
+
+    </section>
+
+  </main>
+
+
+ <footer class="footer">
+    <div class="footer__inner">
+
+      <p class="footer__marca">JOMO</p>
+
+      <div class="footer__ventana">
+        <div class="footer__pista">
+          <div class="footer__texto">
+
+            <p class="footer__parrafo">
+              El teléfono se ha vuelto más que un accesorio. Es una herramienta potente que nos ayuda a llegar a un lugar, a saber qué tiempo hace ahora mismo, a poner una alarma o, en mi caso, a escuchar música. Eso no lo discutimos.
+            </p>
+
+            <p class="footer__parrafo">
+              Lo que discutimos es el resto. Las horas que se nos escapan en actividades que no nos llenan. Abrir una aplicación por inercia, sin saber siquiera para qué la hemos abierto.
+            </p>
+
+            <p class="footer__parrafo">
+              No me esconderé, no con vosotros: he llegado a pasar más de seis horas al día en redes sociales. He tenido semanas con una media de cinco horas de teléfono diarias, cuando podrían haber sido muchas menos.
+            </p>
+
+            <p class="footer__parrafo">
+              JOMO nace de la necesidad de desconectar para conectar. De recordar que ese tiempo puede ser nuestro: para aburrirnos, para pensar, para crear, para no hacer nada. Para ver películas y series, para leer, para explorar. Para compartir con uno mismo, con amigos y familia sin una pantalla en medio.
+            </p>
+
+            <p class="footer__parrafo">
+              Esta web no pretende que dejes el móvil para siempre. Es una colección de películas, series, libros, lugares y actividades para cuando quieras dejarlo un rato. Sin prisas, sin culpa y sin métricas.
+            </p>
+
+            <p class="footer__parrafo">
+              Porque quizá la pregunta no es cuánto tiempo pasamos conectados, sino qué hacemos con el tiempo que recuperamos.
+            </p>
+
+            <p class="footer__parrafo">
+              ¿Desconectamos para conectar?
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__contacto">
+        <a class="footer__enlace" href="mailto:jomo@conectamos.es">
+          jomo@conectamos.es
+        </a>
+
+        <a class="footer__enlace" href="#">
+          @jomo <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+
+</body>
+
+</html>
