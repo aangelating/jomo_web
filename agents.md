@@ -18,23 +18,29 @@ Este archivo define los agentes (roles de IA) que han trabajado en jomo_web y la
 - **Herramienta usada:** [nombre de la IA y modelo]
 - **Sesiones:** 1
 
-### Agente 2: Sistema de diseño
+### Agente 2: Lector de Figma
+- **Rol:** extraer del diseño real los colores, tipografías, medidas y estructura.
+- **Responsabilidades:** leer el Figma (frames "Guía visual" y "HOME - a") antes de escribir código, y corregir suposiciones erróneas.
+- **Herramienta usada:** Claude sonet 5.5
+- **Sesiones:** 1
+
+### Agente 3: Sistema de diseño
 - **Rol:** traducir el diseño de Figma (PEC 3) a CSS.
 - **Responsabilidades:** `css/variables.css`, reset, tipografía, header y footer en BEM.
 - **Herramienta usada:** [nombre de la IA y modelo]
-- **Sesiones:** 2
+- **Sesiones:** 1
 
-### Agente 3: Maquetadora de páginas
+### Agente 4: Maquetadora de páginas
 - **Rol:** construir las páginas HTML y sus componentes.
 - **Responsabilidades:** Inicio, Películas y series, Libros, Sobre el blog, fichas, tarjetas.
 - **Herramienta usada:** [nombre de la IA y modelo]
-- **Sesiones:** 3, 4, 6
+- **Sesiones:** 1, 2, 3
 
 ### Agente 4: Interacción con JavaScript
 - **Rol:** añadir comportamiento.
 - **Responsabilidades:** mapa interactivo (Leaflet), animaciones de aparición con `IntersectionObserver`, menú móvil.
 - **Herramienta usada:** [nombre de la IA y modelo]
-- **Sesiones:** 5, 6
+- **Sesiones:** 1, 2, 3
 
 ### Agente 5: Revisora de calidad
 - **Rol:** comprobar que se cumplen las buenas prácticas y los requisitos de la PEC.
