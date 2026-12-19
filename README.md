@@ -21,6 +21,7 @@ Proyecto de la **PEC 06: Proyecto con IA** (Diseño web). Es la segunda versión
 | Fichas individuales de películas | `ver_cards_info/` | Hechas |
 | Fichas individuales de series | `ver_cards_info/` | Hechas |
 | Leer (libros) | `libros.html` | Hecho. Biblioteca y fichas individuales terminadas. |
+| Fichas individuales de libros | `leer_cards_info/` | Hechas |
 | Explorar (lugares, con mapa) | `lugares.html` | Pendiente |
 | JOMO (sobre el blog) | `sobre.html` | Pendiente |
 
@@ -89,8 +90,11 @@ El apartado Leer está terminado. Incluye una biblioteca de libros y las fichas 
 - Se conserva el diseño general del proyecto, con el header, el footer y la navegación del apartado.
 - Las imágenes de las portadas se utilizan mediante elementos `<picture>`.
 - Las fichas incluyen el título, el autor, los datos principales, una sinopsis y la valoración personal.
+- Las fichas individuales están dentro de `leer_cards_info/`.
 
 He preparado las imágenes de las portadas y he añadido las direcciones y rutas de los archivos HTML que he creado para las fichas individuales.
+
+Durante la revisión se corrigieron las rutas relativas de las fichas para que pudieran acceder correctamente al CSS, JavaScript, imágenes y enlaces de navegación desde su subcarpeta.
 
 El apartado Leer queda completado y no tiene tareas pendientes.
 
@@ -125,6 +129,8 @@ jomo_web/
 │   ├── recien_llegados.html
 │   ├── this_is_us.html
 │   └── treinta_nueve.html
+├── leer_cards_info/
+│   └── fichas individuales de libros
 ├── css/
 │   └── index.css
 ├── js/
@@ -172,7 +178,7 @@ El proyecto se desarrolla con ayuda de herramientas de inteligencia artificial, 
 
 | Herramienta | Modelo | Para qué la usé |
 |---|---|---|
-| ChatGPT | GPT-6 | Documentación, revisión del diseño, estructura HTML, CSS, JavaScript y fichas individuales. |
+| ChatGPT | GPT-6 | Documentación, revisión del diseño, estructura HTML, CSS, JavaScript, fichas individuales y corrección de rutas relativas. |
 | Claude | Sonnet 5.5 | Lectura del diseño de Figma y extracción de sus características visuales. |
 
 El detalle de qué IA trabajó en cada sesión está en `PLAN.md`. Los roles y responsabilidades están descritos en `AGENTS.md`.
@@ -202,6 +208,7 @@ Algunos fragmentos de mis mensajes que más resultado dieron:
 - Apartado Ver: estructura HTML de la página principal, selección de películas y selección de series.
 - Fichas individuales de películas y series, siguiendo una estructura común.
 - Apartado Leer: biblioteca de libros y fichas individuales de información.
+- Corrección de rutas relativas en los HTML de las fichas individuales de libros.
 - Organización de las rutas relativas para imágenes y recursos.
 - Prompts reutilizables para la home y las fichas de información.
 
@@ -239,6 +246,7 @@ Algunos fragmentos de mis mensajes que más resultado dieron:
 - En el HTML de la home faltaban los scripts y las fuentes.
 - La imagen del libro tenía el `src` vacío (`media/`). Se corrigió en la versión entregada.
 - La primera estructura de la home propuesta no coincidía con el frame «HOME - a» y se rehízo.
+- En las fichas individuales de libros se detectaron rutas relativas incorrectas. Se revisaron y corrigieron para que los recursos pudieran cargarse desde la carpeta `leer_cards_info/`.
 
 ## Comparación con el proyecto manual
 
