@@ -14,13 +14,13 @@ Proyecto de la **PEC 06: Proyecto con IA** (Diseño web). Es la segunda versión
 
 | Página o apartado | Archivo | Estado |
 |---|---|---|
-| Home | `index.html` | Hecha (pendiente de revisión final contra Figma) |
+| Home | `index.html` | Hecha. Pendiente de algunos ajustes finales contra Figma. |
 | Ver (películas y series) | `ver.html` | Hecha |
 | Selección de películas | `peliculas_card.html` | Hecha |
 | Selección de series | `series_card.html` | Hecha |
 | Fichas individuales de películas | `ver_cards_info/` | Hechas |
 | Fichas individuales de series | `ver_cards_info/` | Hechas |
-| Leer (libros) | `libros.html` | Pendiente |
+| Leer (libros) | `libros.html` | Hecho. Biblioteca y fichas individuales terminadas. |
 | Explorar (lugares, con mapa) | `lugares.html` | Pendiente |
 | JOMO (sobre el blog) | `sobre.html` | Pendiente |
 
@@ -31,7 +31,7 @@ Proyecto de la **PEC 06: Proyecto con IA** (Diseño web). Es la segunda versión
 - JavaScript para las interacciones y animaciones de la web.
 - Leaflet y OpenStreetMap previstos para el mapa interactivo de la página Explorar.
 - Tipografías de Google Fonts: Instrument Serif, Instrument Sans e Inter.
-- Imágenes optimizadas en formatos AVIF, WebP y PNG/JPG, según el recurso.
+- Imágenes en formatos AVIF, WebP y PNG/JPG, según el recurso.
 
 ## Diseño
 
@@ -77,6 +77,23 @@ El apartado Ver permite acceder a una selección de películas y series mediante
 
 Las fichas incluyen información de cada obra, como título, datos principales, sinopsis, valoración y espacio para la opinión personal.
 
+Se han preparado nueve fichas de películas y diez fichas de series.
+
+## Apartado Leer: libros
+
+El apartado Leer está terminado. Incluye una biblioteca de libros y las fichas individuales de información de cada uno.
+
+- `libros.html` contiene la biblioteca de libros.
+- La biblioteca permite acceder a las fichas individuales.
+- Las fichas mantienen una estructura visual común.
+- Se conserva el diseño general del proyecto, con el header, el footer y la navegación del apartado.
+- Las imágenes de las portadas se utilizan mediante elementos `<picture>`.
+- Las fichas incluyen el título, el autor, los datos principales, una sinopsis y la valoración personal.
+
+He preparado las imágenes de las portadas y he añadido las direcciones y rutas de los archivos HTML que he creado para las fichas individuales.
+
+El apartado Leer queda completado y no tiene tareas pendientes.
+
 ## Estructura del repositorio
 
 ```text
@@ -119,7 +136,8 @@ jomo_web/
 │   ├── film_home.png
 │   ├── book_home.png
 │   ├── compass_home.png
-│   └── ver/
+│   ├── ver/
+│   └── leer/
 ├── prompts/
 │   ├── prompt-home.md
 │   └── prompt-ficha-informacion.md
@@ -141,13 +159,21 @@ jomo_web/
 
 **Nota sobre los archivos compartidos:** el proyecto utiliza `css/index.css` como hoja de estilos común y `js/index.js` como archivo JavaScript común. Las páginas comparten los estilos y comportamientos generales, en lugar de duplicar un CSS y un JS para cada página.
 
+## Organización del trabajo y control del proyecto
+
+El proyecto se desarrolla con ayuda de herramientas de inteligencia artificial, pero las decisiones y el control del trabajo corresponden a la responsable del proyecto.
+
+- **Código:** las IA proponen el código en la conversación. Yo lo reviso, lo adapto y decido qué incorporar al proyecto.
+- **Documentación:** creo, modifico y actualizo manualmente los archivos Markdown (`.md`), como `README.md`, `PLAN.md` y `AGENTS.md`. Las IA pueden proponer textos y contenidos para estos documentos.
+- **Control de versiones:** realizo manualmente las operaciones de Git, incluidos los commits y los envíos (`push`) al repositorio de GitHub.
+- **Decisiones finales:** superviso el proceso, reviso los resultados y decido qué propuestas de la IA se incorporan.
+
 ## Herramientas de IA usadas
 
 | Herramienta | Modelo | Para qué la usé |
 |---|---|---|
 | ChatGPT | GPT-6 | Documentación, revisión del diseño, estructura HTML, CSS, JavaScript y fichas individuales. |
 | Claude | Sonnet 5.5 | Lectura del diseño de Figma y extracción de sus características visuales. |
-| [Añadir si corresponde] | [Modelo] | [Indicar para qué se utilizó]. |
 
 El detalle de qué IA trabajó en cada sesión está en `PLAN.md`. Los roles y responsabilidades están descritos en `AGENTS.md`.
 
@@ -160,11 +186,11 @@ Los prompts completos y reutilizables están en la carpeta `prompts/`.
 
 Algunos fragmentos de mis mensajes que más resultado dieron:
 
-- *«No quiero que me toques el código directamente. Pásamelo escrito».*
-- *«Te paso el HTML, corrígelo y pásamelo entero. No me pases trozos. Que sea copiar y pegar».*
-- *«Pásame el CSS entero con root y todo para que el diseño sea exactamente como en la home-a del Figma».*
-- *«El punto quiero que sea una mancha difuminada, no puntitos».*
-- [Añadir aquí los prompts utilizados para las próximas páginas].
+- *«No quiero que me toques el código directamente. Pásamelo escrito»*.
+- *«Te paso el HTML, corrígelo y pásamelo entero. No me pases trozos. Que sea copiar y pegar»*.
+- *«Pásame el CSS entero con root y todo para que el diseño sea exactamente como en la home-a del Figma»*.
+- *«El punto quiero que sea una mancha difuminada, no puntitos»*.
+- *«Mantener el mismo formato de header y footer en todos los archivos HTML»*.
 
 ## Partes generadas con IA
 
@@ -175,36 +201,54 @@ Algunos fragmentos de mis mensajes que más resultado dieron:
 - JavaScript de la home (`js/index.js`): menú móvil, animaciones de imágenes con el scroll, texto del footer en bucle y validación de la newsletter.
 - Apartado Ver: estructura HTML de la página principal, selección de películas y selección de series.
 - Fichas individuales de películas y series, siguiendo una estructura común.
-- Organización de rutas relativas para imágenes y recursos.
+- Apartado Leer: biblioteca de libros y fichas individuales de información.
+- Organización de las rutas relativas para imágenes y recursos.
 - Prompts reutilizables para la home y las fichas de información.
 
 ## Cambios hechos manualmente y revisiones
 
-**Lo que detecté y pedí cambiar:**
+### Lo que detecté y pedí cambiar
 
 - La IA había supuesto la tipografía Timeless Serif. Mi Figma utiliza Instrument Serif, Instrument Sans e Inter, y señalé que había que corregirlo.
+- Detecté que la IA cambiaba en distintas ocasiones el formato del header y del footer entre diferentes archivos HTML. Pedí mantener la misma estructura y diseño común en todas las páginas.
 - Quise que cada página compartiera una estructura de estilos y scripts, en lugar de tener archivos duplicados.
 - Pedí cambiar los puntos del efecto hover por una mancha difuminada.
 - Pedí que los archivos de código se entregaran completos, para poder copiarlos, revisarlos y adaptarlos.
 - Durante el desarrollo de las fichas, indiqué que los botones visuales de películas y series debían mantenerse y que JOMO tenía que quedar centrado entre ellos.
-- [Añadir aquí los cambios concretos que realice manualmente en el código].
 
-**Lo que detectó la IA y revisé:**
+### Cambios realizados manualmente por mí
+
+- Corregí nombres de carpetas y archivos del repositorio:
+  - `promts` → `prompts`.
+  - `libos.html` → `libros.html`.
+  - `skill` → `skills`.
+  - `nombre_archivos.md` → `nombres-archivos.md`.
+  - `animaciones_scroll.md` → `animacion-scroll.md`.
+  - `agents.md` → `AGENTS.md`.
+  - `plan.md` → `PLAN.md`.
+- Eliminé el archivo antiguo `js/home.js`.
+- Asigné `home_first.png` y `home_second.png` a las dos fotografías del hero.
+- Preparé las imágenes de las portadas de los libros.
+- Añadí las direcciones y rutas de los archivos HTML que creé para las fichas individuales de los libros.
+- Creo y modifico manualmente los archivos de documentación Markdown (`.md`).
+- Realizo manualmente los commits y los envíos (`push`) al repositorio.
+
+### Lo que detectó la IA y revisé
 
 - Al leer el Figma, se comprobó que la paleta real era azul y marfil, no la paleta cálida que se había planteado inicialmente.
-- En el HTML de la home faltaban los scripts y las fuentes, y la imagen del libro tenía el `src` vacío (`media/`). Se corrigieron en la versión entregada.
+- En el HTML de la home faltaban los scripts y las fuentes.
+- La imagen del libro tenía el `src` vacío (`media/`). Se corrigió en la versión entregada.
 - La primera estructura de la home propuesta no coincidía con el frame «HOME - a» y se rehízo.
-- [Añadir otras correcciones después de comprobarlas].
 
 ## Comparación con el proyecto manual
 
 Esta sección recoge mi valoración personal del proceso. Debe completarse a partir de la comparación entre las dos versiones del proyecto.
 
-- **Qué ha sido más rápido con IA:** [Valorar si ha sido más rápido crear la estructura del repositorio, la documentación y las primeras versiones del código].
-- **Qué ha sido más difícil de controlar:** la IA hizo suposiciones sobre el diseño sin haber leído el Figma. Propuso una tipografía y una paleta que no correspondían al diseño real. La primera estructura de la home tampoco coincidía con el diseño. Fue necesario revisar y corregir esas propuestas.
-- **Qué partes del código he tenido que corregir:** [Añadir las correcciones realizadas en fuentes, colores, rutas, imágenes, scripts y otros elementos].
+- **Qué ha sido más rápido con IA:** la IA me ha ayudado a generar estructuras HTML y CSS, desarrollar las fichas y avanzar en tareas que habría tenido que realizar manualmente.
+- **Qué ha sido más difícil de controlar:** la IA hizo suposiciones sobre el diseño sin haber interpretado correctamente el Figma. Propuso una tipografía y una paleta que no correspondían al diseño real. También cambió varias veces el formato del header y el footer entre diferentes HTML. Fue necesario revisar y corregir esas propuestas.
+- **Qué partes del código he tenido que corregir:** he tenido que señalar diferencias en fuentes, colores, rutas, imágenes, scripts y estructura común de las páginas.
 - **Qué resultado visual es más fiel al diseño de la PEC 3:** [Completar después de comparar la web con el Figma].
-- **Qué he aprendido al comparar ambos procesos:** [Explicar qué aporta la IA y por qué es necesario entender, revisar y adaptar el código generado].
+- **Qué he aprendido al comparar ambos procesos:** la IA puede ayudarme a avanzar y resolver dudas, pero necesito entender, revisar y adaptar el código generado. Las decisiones finales de diseño siguen siendo mías.
 
 ## Documentación del proceso
 
