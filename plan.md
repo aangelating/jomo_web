@@ -42,3 +42,52 @@ lectura del Figma real (HOME - a), nuevo index.html, index.css (con :root) e ind
 revisar contra el Figma, alt del banner, URLs de Open Graph, y resto de páginas.
 detecté y corregí nombres mal escritos (`promts`, `libos.html`), renombré `skill` a `skills`, eliminé el `home.js` antiguo y asigné `home_first.png` y `home_second.png` a las dos fotos del hero. 
 
+### Sesión 2: [19 de diciembre de 2026]
+
+**IA utilizada:** ChatGPT — GPT-6.  
+**Hora de finalización:** 14:00
+
+- **Qué se hizo:** 
+He terminado el apartado «Ver», con sus páginas de películas y series y las fichas individuales de información.
+
+He preparado las fichas de las nueve películas y las diez series. Todas siguen una misma estructura visual y utilizan el diseño de ficha que ya habíamos definido.
+
+Las fichas mantienen:
+- El header y el footer comunes del proyecto.
+- El título JOMO en la zona central.
+- La navegación visual entre películas y series.
+- La imagen de cada película o serie mediante `<picture>`.
+- Los datos principales de cada obra.
+- La sinopsis.
+- La valoración personal mediante estrellas.
+
+Las imágenes de las fichas se encuentran en:
+- `media/ver/peliculas/info/`
+- `media/ver/series/series_card/`
+
+Las páginas individuales están dentro de `ver_cards_info/` y utilizan rutas relativas para acceder a los recursos compartidos.
+
+- **Revisado y cambiado por mí:**
+
+- La estructura inicial de navegación no reproducía completamente el diseño de Figma.
+- Faltaba el título JOMO en el centro de la navegación entre películas y series.
+- No quería un enlace de vuelta adicional. Quería conservar los botones visuales de películas y series de la página anterior.
+- El tamaño inicial del título de la ficha era demasiado grande.
+
+- **Ajustes incorporados a mi versión:**
+
+- He mantenido la navegación de películas y series dentro de las fichas.
+- He incorporado JOMO en el centro de esa navegación.
+- He conservado el header y el footer del resto del proyecto.
+- He organizado las imágenes de las fichas en sus carpetas correspondientes.
+- He mantenido la estructura HTML común para las fichas de películas y series.
+
+- **Pendiente:**
+
+- Revisar las fichas en el navegador y comprobar que todas las imágenes cargan correctamente.
+- Comprobar las rutas relativas de las imágenes, CSS, JavaScript y enlaces.
+- Revisar que el tamaño del título y el resto de proporciones coincidan con Figma.
+- Completar las opiniones personales de las fichas.
+- Revisar la home contra Figma.
+- Rellenar el `alt` de la primera foto del hero y las URL de Open Graph.
+- Crear las páginas `peliculas.html`, `libros.html`, `lugares.html` y `sobre.html`, cada una con su CSS y su JS.
