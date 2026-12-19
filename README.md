@@ -4,43 +4,47 @@ Blog personal minimalista de recomendaciones (películas y series, libros, lugar
 
 Proyecto de la **PEC 06: Proyecto con IA** (Diseño web). Es la segunda versión de mi proyecto, desarrollada con herramientas de IA y comparada con la versión manual.
 
-- **Diseño en Figma (PEC 3):** https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1
-- **Repositorio:** [PEGAR ENLACE DE GITHUB]
-- **Web publicada:** [PEGAR ENLACE SI LA PUBLICO]
+- **Diseño en Figma (PEC 3):** [Blog_diseño](https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1)
+- **Repositorio:** https://github.com/aangelating/jomo_web
+- **Web publicada:** [Añadir enlace cuando esté publicada]
 - **Entrega:** 22 de diciembre de 2026
-- **Última actualización:** 18 de diciembre de 2026
+- **Última actualización:** 19 de diciembre de 2026
 
 ## Estado del proyecto
 
-| Página | Archivo | Estado |
+| Página o apartado | Archivo | Estado |
 |---|---|---|
-| Home | `index.html` | Hecha (pendiente de revisión final contra el Figma) |
-| Ver (películas y series) | `peliculas.html` | [Pendiente / Hecha] |
-| Leer (libros) | `libros.html` | [Pendiente / Hecha] |
-| Explorar (lugares, con mapa) | `lugares.html` | [Pendiente / Hecha] |
-| JOMO (sobre el blog) | `sobre.html` | [Pendiente / Hecha] |
-| Fichas individuales | `fichas/` | [Pendiente / Hecha] |
+| Home | `index.html` | Hecha (pendiente de revisión final contra Figma) |
+| Ver (películas y series) | `ver.html` | Hecha |
+| Selección de películas | `peliculas_card.html` | Hecha |
+| Selección de series | `series_card.html` | Hecha |
+| Fichas individuales de películas | `ver_cards_info/` | Hechas |
+| Fichas individuales de series | `ver_cards_info/` | Hechas |
+| Leer (libros) | `libros.html` | Pendiente |
+| Explorar (lugares, con mapa) | `lugares.html` | Pendiente |
+| JOMO (sobre el blog) | `sobre.html` | Pendiente |
 
 ## Tecnologías
 
-- HTML semántico, un solo `h1` por página, `<picture>` para las imágenes.
-- CSS plano (sin Sass) con custom properties en `:root`, metodología BEM, sin `!important` y con unidades relativas (`px` solo en media queries).
-- JavaScript sin librerías para las interacciones de la home.
-- Mapa interactivo con Leaflet y OpenStreetMap (página Explorar, [pendiente]).
+- HTML semántico, un solo `h1` por página y uso de `<picture>` para las imágenes.
+- CSS plano (sin Sass), con custom properties en `:root` y metodología BEM.
+- JavaScript para las interacciones y animaciones de la web.
+- Leaflet y OpenStreetMap previstos para el mapa interactivo de la página Explorar.
 - Tipografías de Google Fonts: Instrument Serif, Instrument Sans e Inter.
+- Imágenes optimizadas en formatos AVIF, WebP y PNG/JPG, según el recurso.
 
 ## Diseño
 
-Colores y tipografías leídos del Figma (no son la paleta cálida ni la fuente Timeless Serif que se plantearon al inicio del proyecto):
+Los colores y las tipografías se han extraído del diseño de Figma. La paleta definitiva es azul y marfil, no la paleta cálida ni la tipografía Timeless Serif que se plantearon inicialmente.
 
 | Variable | Color | Uso |
 |---|---|---|
-| `--azul-marca` | `#4A88C4` | Logo, titulares, navegación activa |
-| `--azul-claro` | `#70B8FC` | Textos secundarios, acentos, enlaces inactivos |
+| `--azul-marca` | `#4A88C4` | Logo, titulares y navegación activa |
+| `--azul-claro` | `#70B8FC` | Textos secundarios, acentos y enlaces inactivos |
 | `--marfil` | `#FBF7EF` | Fondo de página, cabecera y pie |
 | `--blanco` | `#FFFFFF` | Fondo del hero |
 | `--azul-oscuro` | `#244F78` | Texto y controles |
-| `--negro-puntual` | `#141414` | Solo las comas del manifiesto |
+| `--negro-puntual` | `#141414` | Uso puntual en las comas del manifiesto |
 
 | Tipografía | Uso |
 |---|---|
@@ -48,34 +52,77 @@ Colores y tipografías leídos del Figma (no son la paleta cálida ni la fuente 
 | Instrument Sans | Texto, menú y etiquetas |
 | Inter | Pie, metadatos y newsletter |
 
-**Nota de accesibilidad:** el azul claro (`#70B8FC`) sobre marfil tiene poco contraste. Respeta el diseño original, pero conviene valorarlo en una revisión posterior.
+**Nota de accesibilidad:** el azul claro (`#70B8FC`) sobre marfil tiene poco contraste. Se mantiene para respetar el diseño original, pero conviene valorarlo en una revisión de accesibilidad.
 
 ## Interacciones de la home
 
-- **Imágenes que bajan con el scroll:** las tres imágenes pequeñas del manifiesto (peli, leer, explorar) se mueven al hacer scroll y se colocan sobre los apartados de abajo, que son enlaces a otras páginas.
-- **Mancha difuminada al pasar el ratón:** aparece una mancha azul marca por detrás de las imágenes PNG.
-- **Texto del footer en bucle:** baja de forma continua y se pausa al pasar el ratón.
-- **Menú móvil:** se abre y cierra con un botón, y se cierra con la tecla Escape.
-- **Newsletter:** valida el correo. Todavía no hay servidor, así que solo es una demostración.
-- Se respeta `prefers-reduced-motion`: con movimiento reducido las animaciones se desactivan.
+- **Imágenes que se mueven con el scroll:** las tres imágenes pequeñas del manifiesto (películas, libros y lugares) se desplazan al hacer scroll y se sitúan sobre los apartados inferiores, que enlazan con otras páginas.
+- **Mancha difuminada al pasar el ratón:** aparece una mancha azul por detrás de las imágenes.
+- **Texto del footer en bucle:** se mueve de forma continua y se pausa al pasar el ratón.
+- **Menú móvil:** se abre y se cierra mediante un botón, y también se cierra con la tecla Escape.
+- **Newsletter:** valida el correo electrónico. Todavía no tiene conexión con un servidor, por lo que funciona como demostración.
+- **Movimiento reducido:** se respeta la preferencia `prefers-reduced-motion` para desactivar las animaciones cuando el usuario lo solicita en su dispositivo.
+
+## Apartado Ver: películas y series
+
+El apartado Ver permite acceder a una selección de películas y series mediante tarjetas visuales.
+
+- `ver.html` presenta el apartado y permite elegir entre películas y series.
+- `peliculas_card.html` muestra las tarjetas de películas.
+- `series_card.html` muestra las tarjetas de series.
+- Las tarjetas utilizan imágenes en formatos AVIF, WebP y PNG/JPG.
+- Cada tarjeta permite acceder a su ficha individual.
+- Las fichas individuales comparten una estructura y un diseño común.
+- La navegación visual entre películas y series se mantiene también en las fichas, con los botones correspondientes y el título JOMO centrado entre ellos.
+
+Las fichas incluyen información de cada obra, como título, datos principales, sinopsis, valoración y espacio para la opinión personal.
 
 ## Estructura del repositorio
 
-```
+```text
 jomo_web/
 ├── index.html
-├── peliculas.html        [pendiente]
-├── libros.html           [pendiente]
-├── lugares.html          [pendiente]
-├── sobre.html            [pendiente]
-├── fichas/               [pendiente]
+├── ver.html
+├── peliculas_card.html
+├── series_card.html
+├── libros.html
+├── lugares.html
+├── sobre.html
+├── ver_cards_info/
+│   ├── benjamin_button.html
+│   ├── gran_torino.html
+│   ├── intocable.html
+│   ├── kung_fu_panda.html
+│   ├── manostijeras.html
+│   ├── mery_max.html
+│   ├── the_menu.html
+│   ├── razones_odiarte.html
+│   ├── vida_bella.html
+│   ├── anatomia_grey.html
+│   ├── cha_cha_cha.html
+│   ├── gilmore.html
+│   ├── king_the_land.html
+│   ├── kotaro.html
+│   ├── modern_family.html
+│   ├── omi.html
+│   ├── recien_llegados.html
+│   ├── this_is_us.html
+│   └── treinta_nueve.html
 ├── css/
 │   └── index.css
 ├── js/
 │   └── index.js
-├── media/ home_first.png, home_second.png, film_home.png, book_home.png,compass_home.png
+├── media/
+│   ├── favicon.svg
+│   ├── home_first.png
+│   ├── home_second.png
+│   ├── film_home.png
+│   ├── book_home.png
+│   ├── compass_home.png
+│   └── ver/
 ├── prompts/
-│   └── prompt-home.md
+│   ├── prompt-home.md
+│   └── prompt-ficha-informacion.md
 ├── skills/
 │   ├── bem.md
 │   ├── css-variables.md
@@ -83,7 +130,8 @@ jomo_web/
 │   ├── responsive.md
 │   ├── seo-og.md
 │   ├── nombres-archivos.md
-│   └── animacion-scroll.md
+│   ├── animacion-scroll.md
+│   └── fichas-informacion.md
 ├── AGENTS.md
 ├── PLAN.md
 ├── README.md
@@ -91,79 +139,93 @@ jomo_web/
 └── .gitattributes
 ```
 
-Cada página tiene su propio CSS y su propio JS, con el mismo nombre que el HTML (`index.html`, `index.css`, `index.js`).
+**Nota sobre los archivos compartidos:** el proyecto utiliza `css/index.css` como hoja de estilos común y `js/index.js` como archivo JavaScript común. Las páginas comparten los estilos y comportamientos generales, en lugar de duplicar un CSS y un JS para cada página.
 
 ## Herramientas de IA usadas
 
 | Herramienta | Modelo | Para qué la usé |
 |---|---|---|
-| [Nombre de la IA] | [Modelo] | [Ej.: estructura del repositorio, documentación, HTML, CSS y JS de la home] |
-| [Nombre de la IA] | [Modelo] | [Rellenar] |
+| ChatGPT | GPT-6 | Documentación, revisión del diseño, estructura HTML, CSS, JavaScript y fichas individuales. |
+| Claude | Sonnet 5.5 | Lectura del diseño de Figma y extracción de sus características visuales. |
+| [Añadir si corresponde] | [Modelo] | [Indicar para qué se utilizó]. |
 
-El detalle de qué IA trabajó en cada sesión está en `PLAN.md` y los roles en `AGENTS.md`.
+El detalle de qué IA trabajó en cada sesión está en `PLAN.md`. Los roles y responsabilidades están descritos en `AGENTS.md`.
 
 ## Prompts principales
 
-El prompt completo para reconstruir la home está en [`prompts/prompt-home.md`](prompts/prompt-home.md). Fragmentos de mis mensajes que más resultado dieron:
+Los prompts completos y reutilizables están en la carpeta `prompts/`.
 
-- *"No quiero que me toques el código directamente. Pásamelo escrito."*
-- *"Te paso el html, corrígelo y pásamelo entero. No me pases trozos. Que sea copiar y pegar."*
-- *"Pásame el css entero con root y todo para que el diseño sea exactamente como en la home-a del Figma."*
-- *"El punto quiero que sea una mancha difuminada, no puntitos."*
-- [Añade aquí los prompts de las próximas páginas]
+- [`prompts/prompt-home.md`](prompts/prompt-home.md): prompt para trabajar en la página de inicio.
+- [`prompts/prompt-ficha-informacion.md`](prompts/prompt-ficha-informacion.md): prompt para crear las fichas individuales.
+
+Algunos fragmentos de mis mensajes que más resultado dieron:
+
+- *«No quiero que me toques el código directamente. Pásamelo escrito».*
+- *«Te paso el HTML, corrígelo y pásamelo entero. No me pases trozos. Que sea copiar y pegar».*
+- *«Pásame el CSS entero con root y todo para que el diseño sea exactamente como en la home-a del Figma».*
+- *«El punto quiero que sea una mancha difuminada, no puntitos».*
+- [Añadir aquí los prompts utilizados para las próximas páginas].
 
 ## Partes generadas con IA
 
-- Estructura del repositorio y documentación inicial (`.gitignore`, `.gitattributes`, `PLAN.md`, `AGENTS.md`, `skills/`).
+- Estructura inicial del repositorio y documentación (`.gitignore`, `.gitattributes`, `PLAN.md`, `AGENTS.md` y `skills/`).
+- Lectura del diseño de Figma para extraer colores, tipografías y estructura.
 - Estructura HTML de la home.
-- CSS de la home (`css/index.css`): variables, base, componentes en BEM y responsive.
-- JavaScript de la home (`js/index.js`): animación de imágenes con el scroll, menú móvil, footer en bucle y validación de la newsletter.
-- Lectura del Figma para extraer colores, tipografías y medidas.
-- Borrador del prompt reutilizable (`prompts/prompt-home.md`).
-- [Añadir las partes de las próximas sesiones]
+- CSS de la home (`css/index.css`): variables, estilos generales, componentes con BEM y diseño responsive.
+- JavaScript de la home (`js/index.js`): menú móvil, animaciones de imágenes con el scroll, texto del footer en bucle y validación de la newsletter.
+- Apartado Ver: estructura HTML de la página principal, selección de películas y selección de series.
+- Fichas individuales de películas y series, siguiendo una estructura común.
+- Organización de rutas relativas para imágenes y recursos.
+- Prompts reutilizables para la home y las fichas de información.
 
-## Cambios hechos manualmente
+## Cambios hechos manualmente y revisiones
 
-**Lo que detecté yo al revisar:**
-- La IA había supuesto la tipografía Timeless Serif. Mi Figma usa Instrument Serif, Instrument Sans e Inter, y lo señalé.
-- Quise que cada página tuviera un único CSS y un único JS, con nombres iguales al HTML.
-- Pedí cambiar los puntos del hover por una mancha difuminada.
-- Pedí que los archivos se entregaran enteros, para copiar y pegar, sin trozos.
-- [Anotar aquí lo que revises y retoques tú: tamaños, espacios, textos, alt del banner...]
+**Lo que detecté y pedí cambiar:**
+
+- La IA había supuesto la tipografía Timeless Serif. Mi Figma utiliza Instrument Serif, Instrument Sans e Inter, y señalé que había que corregirlo.
+- Quise que cada página compartiera una estructura de estilos y scripts, en lugar de tener archivos duplicados.
+- Pedí cambiar los puntos del efecto hover por una mancha difuminada.
+- Pedí que los archivos de código se entregaran completos, para poder copiarlos, revisarlos y adaptarlos.
+- Durante el desarrollo de las fichas, indiqué que los botones visuales de películas y series debían mantenerse y que JOMO tenía que quedar centrado entre ellos.
+- [Añadir aquí los cambios concretos que realice manualmente en el código].
 
 **Lo que detectó la IA y revisé:**
-- Al leer el Figma, la IA encontró que la paleta real era azul y marfil, no la cálida que yo había indicado al principio.
-- En mi HTML faltaban los `<script>` y las fuentes, y la imagen del libro tenía el `src` vacío (`media/`). Se corrigió en la versión entregada.
-- La estructura de la home propuesta al inicio no coincidía con el frame "HOME - a" y se rehízo.
-- [Anotar si compruebas más cosas]
+
+- Al leer el Figma, se comprobó que la paleta real era azul y marfil, no la paleta cálida que se había planteado inicialmente.
+- En el HTML de la home faltaban los scripts y las fuentes, y la imagen del libro tenía el `src` vacío (`media/`). Se corrigieron en la versión entregada.
+- La primera estructura de la home propuesta no coincidía con el frame «HOME - a» y se rehízo.
+- [Añadir otras correcciones después de comprobarlas].
 
 ## Comparación con el proyecto manual
 
-> Borrador: sustituye o amplía con tu propia experiencia. La rúbrica pide tu valoración crítica, no la de la IA.
+Esta sección recoge mi valoración personal del proceso. Debe completarse a partir de la comparación entre las dos versiones del proyecto.
 
-- **Qué ha sido más rápido con IA:** [Ej.: montar la estructura del repositorio, la documentación y la primera versión del código de la home]
-- **Qué ha sido más difícil de controlar:** la IA suponía el diseño sin leerlo. Inventó una tipografía y una paleta que no eran las del Figma, y la primera estructura de la home tampoco coincidía con el diseño. Solo mejoró cuando pudo leer el Figma real. [Añadir más]
-- **Qué partes del código he tenido que corregir:** [Rellenar: fuentes y paleta, rutas de imágenes, `src` vacío, scripts que faltaban, y lo que retoques]
-- **Qué resultado visual es más fiel al diseño de la PEC 3:** [Rellenar tras comparar la web con el Figma]
-- **Qué he aprendido al comparar ambos procesos:** [Rellenar. Ideas de partida: la IA acelera, pero hay que darle el diseño real; entender el código es lo que permite revisarlo]
+- **Qué ha sido más rápido con IA:** [Valorar si ha sido más rápido crear la estructura del repositorio, la documentación y las primeras versiones del código].
+- **Qué ha sido más difícil de controlar:** la IA hizo suposiciones sobre el diseño sin haber leído el Figma. Propuso una tipografía y una paleta que no correspondían al diseño real. La primera estructura de la home tampoco coincidía con el diseño. Fue necesario revisar y corregir esas propuestas.
+- **Qué partes del código he tenido que corregir:** [Añadir las correcciones realizadas en fuentes, colores, rutas, imágenes, scripts y otros elementos].
+- **Qué resultado visual es más fiel al diseño de la PEC 3:** [Completar después de comparar la web con el Figma].
+- **Qué he aprendido al comparar ambos procesos:** [Explicar qué aporta la IA y por qué es necesario entender, revisar y adaptar el código generado].
 
 ## Documentación del proceso
 
-- [`PLAN.md`](PLAN.md): historial completo del proyecto, sesión por sesión.
-- [`AGENTS.md`](AGENTS.md): roles de IA que han trabajado en el proyecto.
-- [`skills/`](skills/): ajustes y reglas que cumple el proyecto (BEM, variables CSS, HTML, responsive, SEO y Open Graph, nombres de archivo y animación con scroll).
-- [`prompts/`](prompts/): prompts principales usados.
+- [`PLAN.md`](PLAN.md): historial del proyecto, sesión por sesión.
+- [`AGENTS.md`](AGENTS.md): roles de IA que han trabajado en el proyecto y reglas comunes.
+- [`skills/`](skills/): reglas y criterios del proyecto (BEM, variables CSS, HTML, responsive, SEO y Open Graph, nombres de archivo, animaciones con scroll y fichas de información).
+- [`prompts/`](prompts/): prompts principales utilizados.
 
 ## Buenas prácticas aplicadas
 
-- Nombres de archivo sin espacios, mayúsculas ni números.
+- Nombres de archivo sin espacios ni mayúsculas.
 - Un solo `h1` por página.
-- Metaetiquetas Open Graph y favicon.
-- BEM en las clases CSS y custom properties para colores, fuentes y tamaños.
+- HTML semántico.
+- Metodología BEM en las clases CSS.
+- Custom properties para centralizar variables de diseño.
 - Sin `!important` y con especificidad baja.
-- Unidades relativas (`px` solo en media queries).
-- Accesibilidad básica: foco visible, `aria-expanded` en el menú y respeto de `prefers-reduced-motion`.
+- Unidades relativas (px solo en media queries).
+- Imágenes adaptables mediante `<picture>` y formatos optimizados.
+- Metaetiquetas SEO, Open Graph y favicon.
+- Accesibilidad básica: foco visible, atributos ARIA cuando corresponden y respeto de `prefers-reduced-motion`.
 
 ## Cómo ver el proyecto
 
-Abre `index.html` en el navegador, o usa la extensión Live Server de VS Code. No necesita instalación.
+Abre `index.html` en el navegador o utiliza la extensión Live Server de Visual Studio Code. No necesita instalación de dependencias para visualizar la home.

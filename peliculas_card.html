@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Películas | JOMO</title>
+
+  <meta
+    name="description"
+    content="Una colección de películas recomendadas por JOMO. Desconectar para conectar."
+  >
+
+  <meta property="og:title" content="Películas | JOMO">
+  <meta
+    property="og:description"
+    content="Descubre nuestra selección de películas."
+  >
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="media/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/index.css">
+<script defer src="js/index.js"></script>
+<script defer src="js/peliculas_cards.js"></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="header">
+
+    <div class="header__inner">
+
+      <a class="header__logo" href="index.html" aria-label="JOMO, inicio">
+        JOMO
+      </a>
+
+      <button
+        class="header__toggle"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="nav-principal"
+      >
+        Menú
+      </button>
+
+      <nav class="nav" id="nav-principal" aria-label="Navegación principal">
+
+        <ul class="nav__lista">
+
+          <li class="nav__item">
+            <a class="nav__link" href="index.html">Home</a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link nav__link--activo" href="ver.html">Ver</a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="libros.html">Leer</a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="lugares.html">Explorar</a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="sobre.html">JOMO</a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+
+  <main class="ver-cards">
+
+    <section class="ver-cards__contenido">
+
+      <h1 class="ver-cards__titulo">JOMO</h1>
+
+      <p class="ver-cards__subtitulo">
+        Joy of Missing Out, desconectar para conectar
+      </p>
+
+    </section>
+
+    <!-- NAVEGACIÓN ENTRE PELÍCULAS Y SERIES -->
+
+    <nav
+      class="ver-cards__navegacion"
+      aria-label="Cambiar entre películas y series"
+    >
+
+      <a
+        class="ver-cards__categoria ver-cards__categoria--activo"
+        href="peliculas_card.html"
+        aria-label="Películas"
+        aria-current="page"
+      >
+
+        <picture class="ver-cards__picture">
+
+          <source
+            srcset="media/ver/boton_peliculas.avif"
+            type="image/avif"
+          >
+
+          <source
+            srcset="media/ver/boton_peliculas.webp"
+            type="image/webp"
+          >
+
+          <img
+            class="ver-cards__img"
+            src="media/ver/boton_peliculas.png"
+            alt="Películas"
+          >
+
+        </picture>
+
+      </a>
+
+      <a
+        class="ver-cards__categoria"
+        href="series_card.html"
+        aria-label="Series"
+      >
+
+        <picture class="ver-cards__picture">
+
+          <source
+            srcset="media/ver/boton_series.avif"
+            type="image/avif"
+          >
+
+          <source
+            srcset="media/ver/boton_series.webp"
+            type="image/webp"
+          >
+
+          <img
+            class="ver-cards__img"
+            src="media/ver/boton_series.png"
+            alt="Series"
+          >
+
+        </picture>
+
+      </a>
+
+    </nav>
+
+    <!-- COLECCIÓN DE PELÍCULAS -->
+
+    <section
+      class="ver-cards__coleccion ver-cards__coleccion--peliculas"
+      aria-label="Colección de películas"
+    >
+
+      <div class="ver-cards__lista">
+
+        <!-- BENJAMIN BUTTON -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/benjamis_button.html"
+            aria-label="Ver ficha de El curioso caso de Benjamin Button"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/peliculas/benjamisn_button.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/peliculas/benjamisn_button.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/peliculas/benjamisn_button.png"
+                alt="Carátula de El curioso caso de Benjamin Button"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+        <!-- EDUARDO MANOSTIJERAS -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/manostijeras.html"
+            aria-label="Ver ficha de Eduardo Manostijeras"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/peliculas/eduardo_manostijeras.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/peliculas/eduardo_manostijeras.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/peliculas/eduardo_manostijeras.png"
+                alt="Carátula de Eduardo Manostijeras"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+        <!-- GRAN TORINO -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/gran_torino.html"
+            aria-label="Ver ficha de Gran Torino"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/peliculas/gran_torino.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/peliculas/gran_torino.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/peliculas/gran_torino.png"
+                alt="Carátula de Gran Torino"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+        <!-- INTOCABLE -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/intocable.html"
+            aria-label="Ver ficha de Intocable"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/peliculas/intocable.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/peliculas/intocable.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/peliculas/intocable.png"
+                alt="Carátula de Intocable"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+        <!-- KUNG FU PANDA -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/kung_fu_panda.html"
+            aria-label="Ver ficha de Kung Fu Panda"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/peliculas/kung_fu_panda.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/peliculas/kung_fu_panda.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/peliculas/kung_fu_panda.png"
+                alt="Carátula de Kung Fu Panda"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+        <!-- MARY AND MAX -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/mery_max.html"
+            aria-label="Ver ficha de Mary and Max"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/peliculas/mary_and_max.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/peliculas/mary_and_max.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/peliculas/mary_and_max.png"
+                alt="Carátula de Mary and Max"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+        <!-- THE MENU -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/the_menu.html"
+            aria-label="Ver ficha de The Menu"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/peliculas/the_menu.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/peliculas/the_menu.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/peliculas/the_menu.png"
+                alt="Carátula de The Menu"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+        <!-- LA VIDA ES BELLA -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/vida_bella.html"
+            aria-label="Ver ficha de La vida es bella"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/peliculas/vida_bella.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/peliculas/vida_bella.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/peliculas/vida_bella.png"
+                alt="Carátula de La vida es bella"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+        <!-- 10 RAZONES PARA ODIARTE -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/razones_odiarte.html"
+            aria-label="Ver ficha de 10 razones para odiarte"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/peliculas/razones_odiarte.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/peliculas/razones_odiarte.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/peliculas/razones_odiarte.png"
+                alt="Carátula de 10 razones para odiarte"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer__inner">
+
+      <a class="footer__marca" href="index.html" aria-label="JOMO, inicio">
+        JOMO
+      </a>
+
+      <div class="footer__ventana">
+
+        <div class="footer__pista footer__pista--bucle">
+
+          <p class="footer__texto">
+            <span class="footer__parrafo">Desconectar para conectar.</span>
+            <span class="footer__parrafo">Menos ruido, más vida.</span>
+            <span class="footer__parrafo">Encuentra tiempo para ti.</span>
+            <span class="footer__parrafo">Disfruta de lo que te rodea.</span>
+            <span class="footer__parrafo">Sal de la pantalla.</span>
+            <span class="footer__parrafo">Descubre algo nuevo.</span>
+            <span class="footer__parrafo">Vive el momento.</span>
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="footer__contacto">
+
+        <a class="footer__enlace" href="mailto:jomo@conectamos.es">
+          jomo@conectamos.es
+        </a>
+
+        <a class="footer__enlace" href="#">
+          @jomo ↗
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+
+</html>

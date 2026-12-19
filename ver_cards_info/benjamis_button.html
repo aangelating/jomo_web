@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>El curioso caso de Benjamin Button · JOMO</title>
+
+  <meta
+    name="description"
+    content="El curioso caso de Benjamin Button: una historia sobre el tiempo, la vida y el amor."
+  >
+
+  <link rel="icon" href="../media/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../css/index.css">
+
+  <script src="../js/index.js" defer></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="header">
+    <div class="header__inner">
+
+      <a class="header__logo" href="../index.html">JOMO</a>
+
+      <button
+        class="header__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        Menú
+      </button>
+
+      <nav class="nav" id="menu" aria-label="Principal">
+        <ul class="nav__lista">
+          <li>
+            <a class="nav__link" href="../index.html">Home</a>
+          </li>
+          <li>
+            <a class="nav__link nav__link--activo" href="../ver.html" aria-current="page">Ver</a>
+          </li>
+          <li>
+            <a class="nav__link" href="../libros.html">Leer</a>
+          </li>
+          <li>
+            <a class="nav__link" href="../lugares.html">Explorar</a>
+          </li>
+          <li>
+            <a class="nav__link" href="../sobre.html">JOMO</a>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- CONTENIDO PRINCIPAL -->
+
+  <main id="contenido">
+
+    <section class="ficha">
+ <!-- TÍTULO CENTRAL -->
+
+        <p class="ver-cards__titulo">JOMO</p>
+
+        <!-- NAVEGACIÓN ENTRE PELÍCULAS Y SERIES -->
+
+        <nav class="ver__navegacion" aria-label="Elegir películas o series">
+
+          <a class="ver__enlace ver__enlace--peliculas" href="../peliculas_card.html">
+            <picture class="ver__boton">
+              <source srcset="../media/ver/boton_peliculas.avif" type="image/avif">
+              <source srcset="../media/ver/boton_peliculas.webp" type="image/webp">
+              <img
+                class="ver__boton-img"
+                src="../media/ver/boton_peliculas.png"
+                alt="Ver películas"
+              >
+            </picture>
+          </a>
+
+          <a class="ver__enlace ver__enlace--series" href="../series_card.html">
+            <picture class="ver__boton">
+              <source srcset="../media/ver/boton_series.avif" type="image/avif">
+              <source srcset="../media/ver/boton_series.webp" type="image/webp">
+              <img
+                class="ver__boton-img"
+                src="../media/ver/boton_series.png"
+                alt="Ver series"
+              >
+            </picture>
+          </a>
+
+        </nav>
+      <div class="ficha__contenido">
+       
+
+        <!-- FICHA DE LA PELÍCULA -->
+
+        <div class="ficha__principal">
+
+          <div class="ficha__imagen">
+
+            <picture class="ficha__picture">
+              <source
+                srcset="../media/ver/peliculas/info/el_curioso_caso_de_benjamin.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="../media/ver/peliculas/info/el_curioso_caso_de_benjamin.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ficha__img"
+                src="../media/ver/peliculas/info/el_curioso_caso_de_benjamin.jpg"
+                alt="Carátula de El curioso caso de Benjamin Button"
+              >
+            </picture>
+
+          </div>
+
+
+          <div class="ficha__informacion">
+
+            <h1 class="ficha__titulo">
+              El curioso caso de Benjamin Button
+            </h1>
+
+            <div class="ficha__datos">
+
+              <p class="ficha__dato">
+                2008 · Drama, romance y fantasía · Estados Unidos
+              </p>
+
+              <p class="ficha__dato">
+                Dirección: David Fincher · Duración: 168 min
+              </p>
+
+            </div>
+
+
+            <div class="ficha__sinopsis">
+
+              <h2 class="ficha__subtitulo">Sinopsis</h2>
+
+              <p class="ficha__texto">
+                Benjamin Button nace con el aspecto físico de una persona anciana
+                y, en lugar de envejecer, rejuvenece con el paso del tiempo.
+                Su vida se convierte en un viaje extraordinario en el que
+                descubre el amor, la pérdida y el significado del tiempo.
+              </p>
+
+            </div>
+
+
+            <div class="ficha__valoracion">
+
+              <h2 class="ficha__subtitulo">Mi valoración</h2>
+
+              <p class="ficha__estrellas" aria-label="4 de 5 estrellas">
+                ★★★★☆
+              </p>
+
+            </div>
+
+
+            <div class="ficha__opinion">
+              <p class="ficha__texto">
+                <!-- Añadir opinión personal. -->
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer__inner">
+
+      <p class="footer__marca">JOMO</p>
+
+      <div class="footer__ventana">
+        <div class="footer__pista">
+
+          <div class="footer__texto">
+
+            <p class="footer__parrafo">
+              El teléfono se ha vuelto más que un accesorio. Es una herramienta
+              potente que nos ayuda a llegar a un lugar, a saber qué tiempo hace
+              ahora mismo, a poner una alarma o, en mi caso, a escuchar música.
+              Eso no lo discutimos.
+            </p>
+
+            <p class="footer__parrafo">
+              Lo que discutimos es el resto. Las horas que se nos escapan en
+              actividades que no nos llenan. Abrir una aplicación por inercia,
+              sin saber siquiera para qué la hemos abierto.
+            </p>
+
+            <p class="footer__parrafo">
+              No me esconderé, no con vosotros: he llegado a pasar más de seis
+              horas al día en redes sociales. He tenido semanas con una media
+              de cinco horas de teléfono diarias, cuando podrían haber sido
+              muchas menos.
+            </p>
+
+            <p class="footer__parrafo">
+              JOMO nace de la necesidad de desconectar para conectar. De recordar
+              que ese tiempo puede ser nuestro: para aburrirnos, para pensar,
+              para crear, para no hacer nada. Para ver películas y series,
+              para leer, para explorar.
+            </p>
+
+            <p class="footer__parrafo">
+              Esta web no pretende que dejes el móvil para siempre. Es una
+              colección de películas, series, libros, lugares y actividades
+              para cuando quieras dejarlo un rato. Sin prisas, sin culpa
+              y sin métricas.
+            </p>
+
+            <p class="footer__parrafo">
+              Porque quizá la pregunta no es cuánto tiempo pasamos conectados,
+              sino qué hacemos con el tiempo que recuperamos.
+            </p>
+
+            <p class="footer__parrafo">
+              ¿Desconectamos para conectar?
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__contacto">
+
+        <a class="footer__enlace" href="mailto:jomo@conectamos.es">
+          jomo@conectamos.es
+        </a>
+
+        <a class="footer__enlace" href="#">
+          @jomo <span aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>

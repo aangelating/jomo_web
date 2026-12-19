@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Series | JOMO</title>
+
+  <meta
+    name="description"
+    content="Una colección de series recomendadas por JOMO. Desconectar para conectar."
+  >
+
+  <meta property="og:title" content="Series | JOMO">
+  <meta
+    property="og:description"
+    content="Descubre nuestra selección de series."
+  >
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="media/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/index.css">
+
+  <script src="js/index.js" defer></script>
+  <script src="js/series_cards.js" defer></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="header">
+
+    <div class="header__inner">
+
+      <a class="header__logo" href="index.html" aria-label="JOMO, inicio">
+        JOMO
+      </a>
+
+      <button
+        class="header__toggle"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="nav-principal"
+      >
+        Menú
+      </button>
+
+      <nav class="nav" id="nav-principal" aria-label="Navegación principal">
+
+        <ul class="nav__lista">
+
+          <li class="nav__item">
+            <a class="nav__link" href="index.html">Home</a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link nav__link--activo" href="ver.html">Ver</a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="libros.html">Leer</a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="lugares.html">Explorar</a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="sobre.html">JOMO</a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <!-- CONTENIDO PRINCIPAL -->
+
+  <main class="ver-cards">
+
+    <section class="ver-cards__contenido">
+
+      <h1 class="ver-cards__titulo">JOMO</h1>
+
+      <p class="ver-cards__subtitulo">
+        Joy of Missing Out, desconectar para conectar
+      </p>
+
+    </section>
+
+
+    <!-- NAVEGACIÓN ENTRE PELÍCULAS Y SERIES -->
+
+    <nav
+      class="ver-cards__navegacion"
+      aria-label="Cambiar entre películas y series"
+    >
+
+      <a
+        class="ver-cards__categoria"
+        href="peliculas_card.html"
+        aria-label="Películas"
+      >
+
+        <picture class="ver-cards__picture">
+
+          <source
+            srcset="media/ver/boton_peliculas.avif"
+            type="image/avif"
+          >
+
+          <source
+            srcset="media/ver/boton_peliculas.webp"
+            type="image/webp"
+          >
+
+          <img
+            class="ver-cards__img"
+            src="media/ver/boton_peliculas.png"
+            alt="Películas"
+          >
+
+        </picture>
+
+      </a>
+
+
+      <a
+        class="ver-cards__categoria ver-cards__categoria--activo"
+        href="series_card.html"
+        aria-label="Series"
+        aria-current="page"
+      >
+
+        <picture class="ver-cards__picture">
+
+          <source
+            srcset="media/ver/boton_series.avif"
+            type="image/avif"
+          >
+
+          <source
+            srcset="media/ver/boton_series.webp"
+            type="image/webp"
+          >
+
+          <img
+            class="ver-cards__img"
+            src="media/ver/boton_series.png"
+            alt="Series"
+          >
+
+        </picture>
+
+      </a>
+
+    </nav>
+
+
+    <!-- COLECCIÓN DE SERIES -->
+
+    <section
+      class="ver-cards__coleccion ver-cards__coleccion--series"
+      aria-label="Colección de series"
+    >
+
+      <div class="ver-cards__lista">
+
+
+        <!-- ANATOMÍA DE GREY -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/anatomia_grey.html"
+            aria-label="Ver ficha de Anatomía de Grey"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/series/anatomia_grey.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/series/anatomia_grey.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/series/anatomia_grey.png"
+                alt="Carátula de Anatomía de Grey"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+
+        <!-- CHA CHA CHA -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/cha_cha_cha.html"
+            aria-label="Ver ficha de Cha Cha Cha"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/series/cha_cha_cha.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/series/cha_cha_cha.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/series/cha_cha_cha.png"
+                alt="Carátula de Cha Cha Cha"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+
+        <!-- LAS CHICAS GILMORE -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/gilmor.html"
+            aria-label="Ver ficha de Las chicas Gilmore"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/series/chicas_gilmor.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/series/chicas_gilmor.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/series/chicas_gilmor.png"
+                alt="Carátula de Las chicas Gilmore"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+
+        <!-- KING THE LAND -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/king_the_land.html"
+            aria-label="Ver ficha de King the Land"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/series/king_the_land.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/series/king_the_land.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/series/king_the_land.png"
+                alt="Carátula de King the Land"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+
+        <!-- KOTARO VIVE SOLO -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/kotaro.html"
+            aria-label="Ver ficha de Kotaro vive solo"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/series/kotaro.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/series/kotaro.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/series/kotaro.png"
+                alt="Carátula de Kotaro vive solo"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+
+        <!-- MODERN FAMILY -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/modern_family.html"
+            aria-label="Ver ficha de Modern Family"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/series/modern_family.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/series/modern_family.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/series/modern_family.png"
+                alt="Carátula de Modern Family"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+
+        <!-- ONI -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/oni.html"
+            aria-label="Ver ficha de Oni"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/series/oni.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/series/oni.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/series/oni.png"
+                alt="Carátula de Oni"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+
+        <!-- RECIÉN LLEGADOS -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/recien_llegados.html"
+            aria-label="Ver ficha de Recién llegados"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/series/recien_llegados.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/series/recien_llegados.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/series/recien_llegados.png"
+                alt="Carátula de Recién llegados"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+
+        <!-- THIS IS US -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/this_is_us.html"
+            aria-label="Ver ficha de This Is Us"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/series/this_is_us.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/series/this_is_us.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/series/this_is_us.png"
+                alt="Carátula de This Is Us"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+
+        <!-- TREINTA Y NUEVE -->
+
+        <article class="ver-cards__card">
+
+          <a
+            class="ver-cards__enlace"
+            href="ver_cards_info/treinta_nueve.html"
+            aria-label="Ver ficha de Treinta y nueve"
+          >
+
+            <picture class="ver-cards__picture">
+
+              <source
+                srcset="media/ver/series/treinta_y_nueve.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="media/ver/series/treinta_y_nueve.webp"
+                type="image/webp"
+              >
+
+              <img
+                class="ver-cards__img"
+                src="media/ver/series/treinta_y_nueve.png"
+                alt="Carátula de Treinta y nueve"
+                loading="lazy"
+              >
+
+            </picture>
+
+          </a>
+
+        </article>
+
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer__inner">
+
+      <a class="footer__marca" href="index.html" aria-label="JOMO, inicio">
+        JOMO
+      </a>
+
+      <div class="footer__ventana">
+
+        <div class="footer__pista footer__pista--bucle">
+
+          <p class="footer__texto">
+            <span class="footer__parrafo">Desconectar para conectar.</span>
+            <span class="footer__parrafo">Menos ruido, más vida.</span>
+            <span class="footer__parrafo">Encuentra tiempo para ti.</span>
+            <span class="footer__parrafo">Disfruta de lo que te rodea.</span>
+            <span class="footer__parrafo">Sal de la pantalla.</span>
+            <span class="footer__parrafo">Descubre algo nuevo.</span>
+            <span class="footer__parrafo">Vive el momento.</span>
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="footer__contacto">
+
+        <a class="footer__enlace" href="mailto:jomo@conectamos.es">
+          jomo@conectamos.es
+        </a>
+
+        <a class="footer__enlace" href="#">
+          @jomo ↗
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+
+</html>

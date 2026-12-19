@@ -19,24 +19,24 @@
   --font-body: "Instrument Sans", system-ui, sans-serif;
   --font-meta: "Inter", system-ui, sans-serif;
 
-  /* Tamaños (px del Figma ÷ 16). Los clamp escalan hasta 1440 px */
-  --texto-portada: clamp(4rem, 9.03vw, 8.125rem);        /* 130px */
-  --texto-subtitulo: clamp(0.875rem, 1.39vw, 1.25rem);   /* 20px */
-  --texto-marca-cabecera: 4rem;                           /* 64px */
-  --texto-marca-pie: clamp(4rem, 6.94vw, 6.25rem);        /* 100px */
-  --texto-serif: clamp(2rem, 4.86vw, 4.375rem);           /* 70px */
-  --texto-sans: clamp(1.25rem, 2.78vw, 2.5rem);           /* 40px */
-  --texto-signo: clamp(1.75rem, 4.17vw, 3.75rem);         /* 60px */
-  --texto-categoria: clamp(1.75rem, 2.78vw, 2.5rem);      /* 40px */
-  --texto-base: 1rem;                                     /* 16px */
-  --texto-pequeno: 0.75rem;                               /* 12px */
+  /* Tamaños */
+  --texto-portada: clamp(4rem, 9.03vw, 8.125rem);
+  --texto-subtitulo: clamp(0.875rem, 1.39vw, 1.25rem);
+  --texto-marca-cabecera: 4rem;
+  --texto-marca-pie: clamp(4rem, 6.94vw, 6.25rem);
+  --texto-serif: clamp(2rem, 4.86vw, 4.375rem);
+  --texto-sans: clamp(1.25rem, 2.78vw, 2.5rem);
+  --texto-signo: clamp(1.75rem, 4.17vw, 3.75rem);
+  --texto-categoria: clamp(1.75rem, 2.78vw, 2.5rem);
+  --texto-base: 1rem;
+  --texto-pequeno: 0.75rem;
 
   /* Interlineado y tracking */
   --interlineado-titular: 1.1;
   --interlineado-subtitulo: 1.84;
-  --tracking-serif: -0.0457em;      /* -3,2px sobre 70px */
-  --tracking-sans: -0.08em;         /* -3,2px sobre 40px */
-  --tracking-subtitulo: 0.12em;     /* 12% */
+  --tracking-serif: -0.0457em;
+  --tracking-sans: -0.08em;
+  --tracking-subtitulo: 0.12em;
 
   /* Espacios */
   --espacio-1: 0.25rem;
@@ -58,6 +58,7 @@
 }
 
 /* ---------- BASE ---------- */
+
 *,
 *::before,
 *::after {
@@ -100,36 +101,9 @@ h2 {
   outline-offset: 0.25rem;
 }
 
-/* ---------- PUNTOS AL PASAR EL RATÓN ---------- */
-/* Salen por detrás de las imágenes PNG. --escala la pone el JS en las
-   imágenes que se mueven, para que los puntos no se agranden con ellas. */
-.hero__picture::before,
-.manifiesto__picture::before,
-.apartado__destino::before {
-  content: "";
-  position: absolute;
-  inset: calc(-1.25rem / var(--escala, 1));
-  z-index: -1;
-  background-image: radial-gradient(
-    var(--azul-marca) calc(0.14rem / var(--escala, 1)),
-    transparent calc(0.16rem / var(--escala, 1))
-  );
-  background-size: calc(0.9rem / var(--escala, 1)) calc(0.9rem / var(--escala, 1));
-  opacity: 0;
-  transform: scale(0.92);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  pointer-events: none;
-}
-
-.hero__picture:hover::before,
-.manifiesto__picture:hover::before,
-.apartado:hover .apartado__destino::before,
-.apartado:focus-visible .apartado__destino::before {
-  opacity: 1;
-  transform: scale(1);
-}
 
 /* ---------- HEADER ---------- */
+
 .header {
   position: sticky;
   top: 0;
@@ -226,6 +200,7 @@ h2 {
 }
 
 /* ---------- HERO ---------- */
+
 .hero {
   padding-block: var(--espacio-6);
   background-color: var(--blanco);
@@ -263,7 +238,8 @@ h2 {
   width: 100%;
 }
 
-/* Escritorio: composición del Figma (1440 x 1024) con porcentajes */
+/* Composición de Home en escritorio */
+
 @media (min-width: 768px) {
   .hero {
     padding-block: 0;
@@ -308,7 +284,142 @@ h2 {
   }
 }
 
+/* ---------- PÁGINA VER ---------- */
+
+.ver {
+  padding-block: var(--espacio-6);
+  background-color: var(--blanco);
+}
+
+.ver__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100% - 2 * var(--margen-pagina), var(--ancho-max));
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ver__titulo {
+  font-family: var(--font-display);
+  font-size: var(--texto-portada);
+  line-height: 1.1;
+  color: var(--azul-marca);
+}
+
+.ver__subtitulo {
+  margin-top: var(--espacio-2);
+  font-family: var(--font-body);
+  font-size: var(--texto-subtitulo);
+  line-height: var(--interlineado-subtitulo);
+  letter-spacing: var(--tracking-subtitulo);
+  color: var(--azul-claro);
+}
+
+/* Navegación entre películas y series */
+
+.ver__navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espacio-4);
+  margin-top: var(--espacio-6);
+}
+
+.ver__enlace {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  text-decoration: none;
+}
+
+/* Picture del botón */
+
+.ver__boton {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: clamp(8.5rem, 18vw, 13rem);
+}
+
+.ver__boton-img {
+  width: 100%;
+  height: auto;
+}
+
+/* Brillo azul difuminado detrás de los botones */
+
+.ver__enlace::before {
+  content: "";
+  position: absolute;
+  inset: -1rem;
+  z-index: 0;
+  border-radius: 50%;
+  background-color: var(--azul-marca);
+  filter: blur(2rem);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.ver__enlace:hover::before,
+.ver__enlace:focus-visible::before {
+  opacity: 0.55;
+  transform: scale(1);
+}
+
+/* Ilustración de la claqueta */
+
+.ver__picture {
+  display: block;
+  width: min(100%, 22rem);
+  margin-top: var(--espacio-5);
+}
+
+.ver__img {
+  width: 100%;
+}
+
+/* Composición de Ver en escritorio */
+
+@media (min-width: 768px) {
+  .ver {
+    padding-block: 4rem 5.5rem;
+  }
+
+  .ver__contenido {
+    width: 100%;
+    max-width: var(--ancho-max);
+    min-height: 36.5rem;
+  }
+
+  .ver__titulo {
+    font-size: clamp(4rem, 6.25vw, 6rem);
+  }
+
+  .ver__subtitulo {
+    margin-top: var(--espacio-2);
+  }
+
+  .ver__navegacion {
+    gap: 4rem;
+    margin-top: 3.25rem;
+  }
+
+  .ver__boton {
+    width: clamp(10rem, 17vw, 14rem);
+  }
+
+  .ver__picture {
+    width: clamp(18rem, 25vw, 22rem);
+    margin-top: 0.75rem;
+  }
+}
+
 /* ---------- MANIFIESTO ---------- */
+
 .manifiesto {
   padding-block: var(--espacio-6);
 }
@@ -357,7 +468,8 @@ h2 {
   font-size: var(--texto-sans);
 }
 
-/* Imágenes pequeñas dentro del texto: son las que viajan al hacer scroll */
+/* Imágenes que viajan al hacer scroll */
+
 .manifiesto__picture {
   position: relative;
   z-index: 5;
@@ -368,19 +480,19 @@ h2 {
 }
 
 .manifiesto__picture--peli {
-  width: clamp(2.5rem, 5.35vw, 4.8125rem);     /* 77px */
+  width: clamp(2.5rem, 5.35vw, 4.8125rem);
 }
 
 .manifiesto__picture--leer {
-  width: clamp(2.5rem, 5.69vw, 5.125rem);      /* 82px */
+  width: clamp(2.5rem, 5.69vw, 5.125rem);
 }
 
 .manifiesto__picture--explorar {
-  width: clamp(2.5rem, 5.07vw, 4.5625rem);     /* 73px */
+  width: clamp(2.5rem, 5.07vw, 4.5625rem);
 }
 
 .manifiesto__picture--aterrizada {
-  pointer-events: none; /* ya colocada: el clic pasa al enlace de debajo */
+  pointer-events: none;
 }
 
 .manifiesto__img {
@@ -402,6 +514,7 @@ h2 {
 }
 
 /* ---------- APARTADOS ---------- */
+
 .apartados {
   padding-top: var(--espacio-5);
 }
@@ -439,7 +552,6 @@ h2 {
 }
 
 @media (min-width: 768px) {
-  /* Espacio libre por donde bajan las imágenes (534px en el Figma) */
   .apartados {
     padding-top: 33.375rem;
   }
@@ -451,6 +563,7 @@ h2 {
 }
 
 /* ---------- NEWSLETTER ---------- */
+
 .newsletter {
   padding: 3.875rem var(--margen-pagina) 2.9375rem;
 }
@@ -514,6 +627,7 @@ h2 {
 }
 
 /* ---------- FOOTER ---------- */
+
 .footer {
   padding: var(--espacio-4) var(--margen-pagina);
   background-color: var(--marfil);
@@ -533,7 +647,8 @@ h2 {
   color: var(--azul-marca);
 }
 
-/* Ventana de 154px por la que baja el texto */
+/* Ventana por la que baja el texto */
+
 .footer__ventana {
   height: 9.625rem;
   overflow: hidden;
@@ -579,12 +694,16 @@ h2 {
 
 @keyframes footer-bajar {
   from {
-    transform: translateY(-50%);
+    transform: translateY(0);
   }
 
   to {
-    transform: translateY(0);
+    transform: translateY(-50%);
   }
+}
+
+.footer__ventana:hover .footer__pista--bucle {
+  animation-play-state: paused;
 }
 
 @media (min-width: 768px) {
@@ -613,10 +732,12 @@ h2 {
 }
 
 /* ---------- MENOS MOVIMIENTO ---------- */
+
 @media (prefers-reduced-motion: reduce) {
   .hero__picture::before,
   .manifiesto__picture::before,
-  .apartado__destino::before {
+  .apartado__destino::before,
+  .ver__enlace::before {
     transition: none;
   }
 
@@ -634,6 +755,7 @@ h2 {
   }
 }
 
+/* ---------- BRILLO AZUL EN IMÁGENES ---------- */
 
 .hero__picture::before,
 .manifiesto__picture::before,
@@ -658,3 +780,541 @@ h2 {
   opacity: 0.55;
   transform: scale(1);
 }
+/* ==========================================================
+   JOMO · PÁGINAS DE PELÍCULAS Y SERIES
+   ========================================================== */
+
+/* ---------- CONTENEDOR PRINCIPAL ---------- */
+
+.ver-cards {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--espacio-3);
+  overflow: hidden;
+  background-color: var(--blanco);
+}
+
+.ver-cards__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100% - 2 * var(--margen-pagina), var(--ancho-max));
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* ---------- TÍTULO ---------- */
+
+.ver-cards__titulo {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  line-height: 1;
+  color: var(--azul-marca);
+}
+
+.ver-cards__subtitulo {
+  margin-top: var(--espacio-1);
+  font-family: var(--font-body);
+  font-size: var(--texto-subtitulo);
+  line-height: var(--interlineado-subtitulo);
+  letter-spacing: var(--tracking-subtitulo);
+  color: var(--azul-claro);
+}
+
+/* ---------- BOTONES PELÍCULAS Y SERIES ---------- */
+
+.ver-cards__navegacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: none;
+  width: 100%;
+  margin-top: var(--espacio-3);
+}
+
+.ver-cards__categoria {
+  position: relative;
+  display: block;
+  width: clamp(6rem, 16vw, 9rem);
+  isolation: isolate;
+  text-decoration: none;
+}
+
+.ver-cards__categoria .ver-cards__picture {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+}
+
+.ver-cards__categoria .ver-cards__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- BRILLO AZUL DE LOS BOTONES ---------- */
+
+.ver-cards__categoria::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem;
+  z-index: 0;
+  border-radius: 50%;
+  background-color: var(--azul-marca);
+  filter: blur(1.5rem);
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+  pointer-events: none;
+}
+
+.ver-cards__categoria:hover::before,
+.ver-cards__categoria:focus-visible::before {
+  opacity: 0.5;
+  transform: scale(1);
+}
+
+/* ---------- ZONA DE LAS COLECCIONES ---------- */
+
+.ver-cards__coleccion {
+  flex: none;
+  width: 85%;
+  height: 23rem;
+  min-height: 0;
+  margin-top: var(--espacio-2);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+
+.ver-cards__coleccion::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- POSICIÓN DE LAS COLECCIONES ---------- */
+
+/* Películas: colección a la izquierda */
+
+.ver-cards__coleccion--peliculas {
+  align-self: flex-start;
+}
+
+/* Series: colección a la derecha */
+
+.ver-cards__coleccion--series {
+  align-self: flex-end;
+  margin-inline-start: auto;
+}
+
+/* ---------- LISTA DE CARÁTULAS ---------- */
+
+.ver-cards__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  width: 76.47%;
+}
+
+/* Películas: carátulas alineadas a la izquierda */
+
+.ver-cards__coleccion--peliculas .ver-cards__lista {
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+  align-items: flex-start;
+}
+
+/* Series: carátulas alineadas a la derecha */
+
+.ver-cards__coleccion--series .ver-cards__lista {
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+  align-items: flex-end;
+}
+
+/* ---------- TARJETAS ---------- */
+
+.ver-cards__card {
+  position: relative;
+  flex: none;
+  width: 100%;
+  transition: transform 0.8s ease;
+}
+
+.ver-cards__enlace {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+}
+
+.ver-cards__card .ver-cards__picture {
+  display: block;
+  width: 100%;
+}
+
+.ver-cards__card .ver-cards__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- ANIMACIÓN DE SELECCIÓN ---------- */
+
+/* Películas: desplazamiento hacia la derecha */
+
+.ver-cards__coleccion--peliculas
+.ver-cards__card--seleccionada {
+  z-index: 2;
+  transform: translateX(25%);
+}
+
+/* Series: desplazamiento hacia la izquierda */
+
+.ver-cards__coleccion--series
+.ver-cards__card--seleccionada {
+  z-index: 2;
+  transform: translateX(-25%);
+}
+
+/* ==========================================================
+   ESCRITORIO
+   ========================================================== */
+
+@media (min-width: 768px) {
+  .ver-cards {
+    padding-block: 2rem 3rem;
+  }
+
+  .ver-cards__contenido {
+    width: 100%;
+    max-width: var(--ancho-max);
+    padding-inline: var(--margen-pagina);
+  }
+
+  .ver-cards__titulo {
+    font-size: clamp(4rem, 6.25vw, 6rem);
+  }
+
+  .ver-cards__navegacion {
+    margin-top: var(--espacio-2);
+  }
+
+  .ver-cards__categoria {
+    width: clamp(7rem, 12vw, 9rem);
+  }
+
+  .ver-cards__coleccion {
+    width: 75%;
+    height: 23rem;
+    margin-top: var(--espacio-2);
+  }
+
+  .ver-cards__lista {
+    width: 73.33%;
+  }
+}
+
+/* ==========================================================
+   MOVIMIENTO REDUCIDO
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ver-cards__categoria::before,
+  .ver-cards__card {
+    transition: none;
+  }
+
+  .ver-cards__coleccion {
+    scroll-behavior: auto;
+  }
+
+  .ver-cards__coleccion--peliculas
+  .ver-cards__card--seleccionada,
+  .ver-cards__coleccion--series
+  .ver-cards__card--seleccionada {
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   JOMO · FICHAS DE PELÍCULAS Y SERIES
+   ========================================================== */
+
+/* ---------- CONTENEDOR PRINCIPAL ---------- */
+
+.ficha {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-block: var(--espacio-3) 4rem;
+  background-color: var(--blanco);
+}
+
+.ficha__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100% - 2 * var(--margen-pagina), var(--ancho-max));
+  margin-inline: auto;
+}
+
+/* ---------- TÍTULO CENTRAL JOMO ---------- */
+
+.ficha > .ver-cards__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 12vw, 6rem);
+  line-height: 1;
+  text-align: center;
+  color: var(--azul-marca);
+}
+
+/* ---------- NAVEGACIÓN PELÍCULAS Y SERIES ---------- */
+
+.ficha > .ver__navegacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: calc(100% - 2 * var(--margen-pagina));
+  margin: var(--espacio-1) auto var(--espacio-3);
+}
+
+.ver__enlace {
+  display: block;
+  width: clamp(5.5rem, 18vw, 8rem);
+  text-decoration: none;
+}
+
+.ver__boton {
+  display: block;
+  width: 100%;
+}
+
+.ver__boton-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- DISTRIBUCIÓN DE LA FICHA ---------- */
+
+.ficha__principal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-3);
+  width: 100%;
+}
+
+/* ---------- CARÁTULA ---------- */
+
+.ficha__imagen {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.ficha__picture {
+  display: block;
+  width: min(75%, 18rem);
+}
+
+.ficha__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ==========================================================
+   TARJETA DE INFORMACIÓN
+   ========================================================== */
+
+.ficha__informacion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 31rem;
+  padding: 2rem;
+  border: 0.12rem solid #D5E0E7;
+  border-radius: 0.8rem;
+  background-color: var(--crema);
+  text-align: center;
+}
+
+/* ---------- TÍTULO DE LA PELÍCULA ---------- */
+
+.ficha__titulo {
+  align-self: flex-start;
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: left;
+  color: var(--azul-marca);
+  
+}
+
+
+/* ---------- DATOS PRINCIPALES ---------- */
+
+.ficha__datos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  margin-top: 0.8rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid #D5E0E7;
+  text-align: left;
+}
+
+.ficha__dato {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--azul-oscuro);
+}
+
+.ficha__dato:first-child {
+  font-weight: 700;
+}
+
+.ficha__dato:last-child {
+  font-weight: 300;
+}
+
+/* ---------- SINOPSIS ---------- */
+
+.ficha__sinopsis {
+  width: 100%;
+  margin-top: 1.2rem;
+}
+
+.ficha__subtitulo {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+}
+
+.ficha__texto {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--azul-oscuro);
+}
+
+/* ---------- VALORACIÓN ---------- */
+
+.ficha__valoracion {
+  width: 100%;
+  margin-top: 1.3rem;
+}
+
+.ficha__estrellas {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.12rem;
+  color: var(--azul-oscuro);
+}
+
+/* ---------- OPINIÓN PERSONAL ---------- */
+
+.ficha__opinion {
+  width: 100%;
+  max-width: 16rem;
+  margin-top: 0.5rem;
+}
+
+.ficha__opinion .ficha__texto {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+
+/* ==========================================================
+   ESCRITORIO
+   ========================================================== */
+
+@media (min-width: 768px) {
+
+  .ficha {
+    padding-block: var(--espacio-3) 4rem;
+  }
+
+  .ficha > .ver-cards__titulo {
+    font-size: clamp(4.5rem, 8vw, 6rem);
+  }
+
+  .ficha > .ver__navegacion {
+    margin-top: var(--espacio-1);
+    margin-bottom: 4rem;
+  }
+
+  .ver__enlace {
+    width: clamp(7rem, 12vw, 9rem);
+  }
+
+  .ficha__contenido {
+    width: min(100% - 2 * var(--margen-pagina), 58rem);
+  }
+
+  .ficha__principal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(2rem, 8vw, 5rem);
+  }
+
+  .ficha__imagen {
+    justify-content: center;
+  }
+
+  .ficha__picture {
+    width: min(100%, 20rem);
+  }
+
+  .ficha__informacion {
+    min-height: 31rem;
+    padding: 2rem;
+  }
+
+  .ficha__titulo {
+    .ficha__titulo {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+  }
+
+}
+
+
+/* ==========================================================
+   MOVIMIENTO REDUCIDO
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ficha *,
+  .ficha *::before,
+  .ficha *::after {
+    scroll-behavior: auto;
+    transition: none;
+  }
+
+}
+

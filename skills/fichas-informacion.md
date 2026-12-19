@@ -1,0 +1,93 @@
+# Fichas de información · JOMO
+
+## Objetivo
+
+Crear las fichas individuales de películas y series manteniendo una estructura visual común.
+
+## Estructura general
+
+Cada ficha debe conservar:
+
+- El header compartido del proyecto.
+- El footer compartido del proyecto.
+- La navegación visual entre películas y series.
+- El título JOMO en el centro de esa navegación.
+- El contenido principal específico de cada película o serie.
+
+No se debe añadir un enlace de vuelta adicional. La navegación entre películas y series debe mantenerse como en el diseño de referencia.
+
+## HTML
+
+Cada ficha debe tener:
+
+- Un único `h1` con el título de la obra.
+- Una imagen principal dentro de un elemento `<picture>`.
+- Los datos principales de la obra.
+- Un apartado de sinopsis.
+- Un apartado de valoración personal.
+- Un apartado de opinión personal.
+
+Utilizar encabezados semánticos y mantener las clases con metodología BEM.
+
+## Imágenes
+
+Las imágenes deben utilizar `<picture>` con este orden:
+
+1. AVIF.
+2. WebP.
+3. Imagen de respaldo.
+
+Las rutas deben ser relativas a la ubicación de cada ficha.
+
+Carpeta de imágenes de películas:
+
+`media/ver/peliculas/info/`
+
+Carpeta de imágenes de series:
+
+`media/ver/series/series_card/`
+
+Comprobar que los nombres y extensiones coinciden con los archivos reales.
+
+## Navegación
+
+La navegación visual debe mantener los botones de películas y series.
+
+Los enlaces deben apuntar a las páginas de selección de cada categoría. Desde las fichas, las rutas deben tener en cuenta que los HTML están dentro de `ver_cards_info/`.
+
+## Contenido
+
+Incluir información relevante y contrastada:
+
+- Año o periodo de emisión.
+- Género.
+- País.
+- Dirección o creación.
+- Duración, en películas.
+- Temporadas y episodios, en series cuando corresponda.
+- Sinopsis.
+- Valoración personal.
+
+No inventar opiniones personales. Dejar el apartado preparado para que la responsable del proyecto escriba su propia opinión.
+
+No inventar plataformas disponibles ni datos que no estén confirmados.
+
+## Valoraciones
+
+Utilizar una escala de una a cinco estrellas.
+
+Mostrar la valoración con estrellas y añadir un `aria-label` que indique la puntuación.
+
+## Revisión
+
+Antes de dar una ficha por terminada, comprobar:
+
+- Que carga la imagen.
+- Que funcionan los enlaces.
+- Que las rutas relativas son correctas.
+- Que el header y el footer se mantienen.
+- Que solo existe un `h1`.
+- Que el contenido se adapta a móvil y escritorio.
+- Que el diseño coincide con Figma.
+
+La responsable del proyecto debe revisar y comprender el código antes de incorporarlo.
