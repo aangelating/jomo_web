@@ -39,6 +39,16 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 - Utilizar los formatos disponibles (AVIF, WebP y PNG/JPG).
 - No sustituir un elemento `<picture>` por un `<img>` aislado.
 
+### Rutas relativas
+
+- Comprobar la ubicación del archivo HTML antes de proponer o corregir una ruta.
+- Recordar que las rutas relativas se calculan desde la ubicación del HTML.
+- No asumir que una ruta que funciona desde la raíz del proyecto también funciona desde una subcarpeta.
+- Comprobar las rutas de CSS, JavaScript, imágenes y enlaces de navegación.
+- Mantener los nombres de archivo y carpetas exactamente como los proporciona la responsable del proyecto.
+- Antes de entregar una corrección, comprobar que las rutas corresponden a la estructura real del proyecto.
+- No modificar otras partes del HTML cuando la tarea solicitada sea únicamente corregir rutas.
+
 ## Agentes
 
 ### Agente 1: Arquitecta del repositorio
@@ -113,7 +123,7 @@ La IA proporciona el código en el chat. La responsable del proyecto lo revisa, 
 
 **Herramienta:** ChatGPT, mediante conversación.
 
-**Hora de finalización:** 16:30.
+**Hora de finalización:** 17:00.
 
 **Tareas realizadas:**
 
@@ -123,6 +133,9 @@ La IA proporciona el código en el chat. La responsable del proyecto lo revisa, 
 - Creación de las fichas individuales de los libros.
 - Adaptación de las fichas a partir de una estructura HTML de referencia.
 - Mantenimiento de la estructura común de las páginas.
+- Revisión de los HTML de las fichas individuales.
+- Corrección de las rutas relativas para acceder correctamente a los recursos compartidos desde la carpeta `leer_cards_info/`.
+- Adaptación de las rutas de CSS, JavaScript, imágenes y enlaces a otras páginas.
 
 **Cambios realizados manualmente por la responsable del proyecto:**
 
@@ -133,10 +146,17 @@ La IA proporciona el código en el chat. La responsable del proyecto lo revisa, 
 
 - La IA modificó en distintas ocasiones el formato del header y del footer entre diferentes archivos HTML. La responsable del proyecto señaló que ambos debían conservar la misma estructura y diseño en todas las páginas.
 - Se establece como regla común mantener el header y el footer sin modificaciones, salvo petición expresa de la responsable del proyecto.
+- Se detectaron errores en las rutas relativas de las fichas individuales. Se revisaron y corrigieron para que los archivos pudieran acceder a los recursos desde su ubicación dentro de `leer_cards_info/`.
+
+**Forma de trabajo:**
+
+La IA entrega los HTML completos en el chat para que la responsable del proyecto pueda copiarlos, revisarlos y adaptarlos. La IA no modifica directamente los archivos.
 
 **Estado al finalizar la sesión:**
 
-El apartado Leer está terminado. La biblioteca y las fichas individuales de información están completadas. No quedan tareas pendientes en este apartado.
+El apartado Leer está terminado. La biblioteca y las fichas individuales de información están completadas. También se han corregido las rutas relativas de los HTML de las fichas.
+
+No quedan tareas pendientes en este apartado.
 
 ## Forma de trabajo con IA
 
@@ -149,6 +169,7 @@ La IA debe:
 - Indicar el nombre y la ubicación de cada archivo.
 - Explicar brevemente las partes importantes del código.
 - Mantener la coherencia visual y estructural entre todas las páginas.
+- Comprobar las rutas relativas según la ubicación de cada HTML.
 - No modificar directamente los archivos del repositorio.
 - No crear ni modificar directamente los archivos de documentación Markdown (`.md`). Puede proporcionar el contenido completo para que la responsable lo revise y lo incorpore manualmente.
 - No realizar commits, `push` ni otras operaciones de Git. Puede explicar los pasos y proporcionar los comandos para que la responsable los ejecute manualmente.

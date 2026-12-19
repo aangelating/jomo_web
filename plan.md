@@ -101,7 +101,7 @@ Las páginas individuales están dentro de `ver_cards_info/` y utilizan rutas re
 ### Sesión 3: 19 de diciembre de 2026
 
 **IA utilizada:** ChatGPT — GPT-6.  
-**Hora de finalización:** 16:30.
+**Hora de finalización:** 17:00.
 
 ### Trabajo realizado
 
@@ -111,6 +111,8 @@ He terminado el apartado Leer, que incluye:
 - Las fichas individuales de cada libro.
 
 El apartado Leer queda terminado.
+
+También se ha realizado una revisión de los archivos HTML de las fichas individuales para corregir las rutas relativas de los recursos.
 
 ### Errores detectados por mí
 
@@ -136,6 +138,13 @@ Al revisar el diseño real de Figma se detectaron varias diferencias respecto al
 - Recibir los archivos completos para poder copiarlos, revisarlos y adaptarlos.
 - Mantener el mismo formato de header y footer en todos los archivos HTML, sin introducir cambios de estructura o diseño entre páginas.
 
+### Correcciones realizadas con IA
+
+- He utilizado ChatGPT para revisar las rutas relativas de los HTML de las fichas individuales de los libros.
+- Se han corregido las rutas que apuntaban a una ubicación incorrecta de los recursos.
+- Se han adaptado las rutas del CSS, JavaScript, imágenes y enlaces a otras páginas para que funcionen desde la carpeta `leer_cards_info/`.
+- Se ha mantenido la estructura de las fichas, sin modificar su diseño ni el contenido de los libros.
+
 ### Correcciones realizadas manualmente en el repositorio
 
 He corregido los siguientes nombres:
@@ -157,4 +166,6 @@ También realizo manualmente las operaciones de Git, incluidos los commits y los
 
 ### Estado al finalizar la sesión
 
-El apartado Leer está terminado. La biblioteca y las fichas individuales de información de los libros están completadas. No quedan tareas pendientes en este apartado.
+El apartado Leer está terminado. La biblioteca y las fichas individuales de información de los libros están completadas. También se han corregido las rutas relativas de los HTML de las fichas.
+
+No quedan tareas pendientes en este apartado.
