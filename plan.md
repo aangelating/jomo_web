@@ -312,3 +312,57 @@ El apartado Explorar tiene mapa general, mapas de país (España, Japón y Reino
 - Decidir en la próxima sesión si la estructura de encabezado (`h1` JOMO + subtítulo) se aplica también a fichas de libros/películas/series o solo a Explorar.
 - Comprobar las animaciones, el menú móvil y el diseño responsive.
 - Realizar la revisión manual final del proyecto y actualizar el README.
+
+### Sesión del 20 de diciembre de 2026 — Apartado JOMO y revisión responsive
+
+**IA utilizada:** ChatGPT — GPT-6.
+
+**Herramienta:** ChatGPT, mediante conversación.
+
+#### Trabajo realizado
+
+- Desarrollo del apartado JOMO en `jomo.html`, anteriormente llamado `sobre.html`.
+- Preparación de la libreta interactiva con cuatro imágenes: cubierta, página A, página B y contraportada.
+- Preparación de la interacción para pasar las páginas de la libreta.
+- Desarrollo del formulario de contacto.
+- Integración de la newsletter utilizando las clases y la estructura de la home.
+- Ajuste del movimiento de la cubierta de la libreta: se desplaza ligeramente hacia la izquierda antes de mostrar la siguiente imagen. El resto de las páginas cambia mediante una transición de opacidad.
+- Inicio de la revisión responsive de la página de inicio.
+- Revisión del movimiento de las imágenes del manifiesto mediante el scroll.
+
+#### Cambios realizados manualmente por mí
+
+- Ajuste de la estructura del formulario de contacto.
+- Agrupación del título y el texto del formulario en `.sobre__formulario--texto`.
+- Ajustes visuales del tamaño de las páginas de la libreta.
+- Revisión de las propuestas de código y detección de problemas visuales.
+
+#### Revisión responsive de la home
+
+Se ha comenzado a revisar la adaptación de `index.html` a dispositivos móviles.
+
+El primer ajuste solicitado ha sido colocar los tres apartados de la home en una fila horizontal, en lugar de mostrarlos en columna:
+
+- Películas y series.
+- Leer.
+- Explorar.
+
+Se ha preparado una primera propuesta de CSS para mostrar los tres apartados en tres columnas y reducir el tamaño de sus imágenes.
+
+**Estado:** pendiente de comprobar y ajustar visualmente. No se considera resuelto hasta confirmar que funciona correctamente.
+
+#### Incidencias y tareas pendientes
+
+- Continuar la revisión responsive de la home, paso a paso.
+- Conseguir que los tres apartados se muestren en una fila horizontal en móvil.
+- Comprobar el tamaño de las imágenes y los títulos de los apartados en pantallas pequeñas.
+- Revisar el comportamiento de los elementos generados mediante JavaScript en `.apartado__destino`.
+- Continuar ajustando el movimiento de las imágenes del manifiesto para retrasar su inicio y hacerlo más lento.
+- Revisar el responsive del resto de páginas.
+- Comprobar visualmente los cambios tanto en móvil como en escritorio.
+
+#### Forma de trabajo
+
+La IA entrega las propuestas y el código en el chat. La responsable del proyecto revisa, adapta y aplica manualmente los cambios.
+
+No se modifican archivos directamente ni se realizan operaciones de Git. La responsable del proyecto mantiene el control de los cambios y decide qué incorporar.

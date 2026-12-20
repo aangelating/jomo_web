@@ -62,6 +62,15 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 - Mantener una sola chincheta activa por país en esta entrega.
 - No inventar lugares, rutas, imágenes ni contenido.
 
+### Revisión responsive
+
+- Antes de modificar el responsive, revisar las reglas CSS existentes y su orden.
+- Comprobar si el comportamiento depende de CSS o de JavaScript.
+- No modificar un script que controla otro componente para solucionar un problema de maquetación.
+- No añadir reglas nuevas sin comprobar si entran en conflicto con otras reglas o media queries.
+- Probar la solución en el tamaño de pantalla correspondiente.
+- No considerar resuelto un problema hasta que la responsable confirme que funciona visualmente.
+
 ## Agentes
 
 ### Agente 1: Arquitecta del repositorio
@@ -303,3 +312,55 @@ La IA debe:
 - No realizar commits, `push` ni otras operaciones de Git. Puede explicar los pasos y proporcionar los comandos para que la responsable los ejecute manualmente.
 
 La responsable del proyecto debe poder entender, revisar y adaptar todo el código antes de incorporarlo.
+
+### Sesión del 20 de diciembre de 2026 — Apartado JOMO y revisión responsive
+
+**Agente utilizado:** Agente 4 (Maquetadora de páginas).
+
+**Herramienta:** ChatGPT — GPT-6.
+
+**Trabajo realizado:**
+
+- Desarrollo del apartado JOMO en `jomo.html`, anteriormente llamado `sobre.html`.
+- Preparación de la libreta interactiva con cuatro imágenes: cubierta, página A, página B y contraportada.
+- Preparación de la interacción para pasar las páginas de la libreta.
+- Desarrollo del formulario de contacto.
+- Integración de la newsletter utilizando las clases y la estructura de la home.
+- Ajuste del movimiento de la cubierta de la libreta: se desplaza ligeramente hacia la izquierda antes de mostrar la siguiente imagen. El resto de las páginas cambia mediante una transición de opacidad.
+- Inicio de la revisión responsive de la página de inicio.
+- Revisión del movimiento de las imágenes del manifiesto mediante el scroll.
+
+**Cambios realizados manualmente por la responsable del proyecto:**
+
+- Ajuste de la estructura del formulario de contacto.
+- Agrupación del título y el texto del formulario en `.sobre__formulario--texto`.
+- Ajustes visuales del tamaño de las páginas de la libreta.
+- Revisión de las propuestas de código y detección de problemas visuales.
+
+**Revisión responsive de la home:**
+
+Se ha comenzado a revisar la adaptación de `index.html` a dispositivos móviles.
+
+El primer ajuste solicitado ha sido colocar los tres apartados de la home en una fila horizontal, en lugar de mostrarlos en columna:
+
+- Películas y series.
+- Leer.
+- Explorar.
+
+Se preparó una primera propuesta de CSS para mostrar los tres apartados en tres columnas y reducir el tamaño de sus imágenes, pero la responsable del proyecto indicó que no había funcionado.
+
+**Incidencia pendiente:**
+
+- La disposición horizontal de los tres apartados de la home en móvil sigue sin resolverse.
+- Es necesario revisar el HTML, CSS y JavaScript relacionados con `.apartados`, `.apartados__lista`, `.apartado` y `.apartado__destino` antes de proponer otra solución.
+- No se debe modificar el JavaScript del manifiesto para intentar resolver este problema sin comprobar antes qué código controla los apartados.
+
+**Estado final:**
+
+El apartado JOMO está desarrollado, incluida la libreta interactiva, el formulario de contacto y la newsletter.
+
+La revisión responsive de la home está iniciada, pero no terminada. La disposición de los tres apartados en móvil continúa pendiente de revisión y comprobación visual.
+
+**Forma de trabajo:**
+
+La IA entrega las propuestas y el código en el chat. La responsable del proyecto revisa, adapta y aplica manualmente los cambios. No se modifican archivos directamente ni se realizan operaciones de Git.

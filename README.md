@@ -4,7 +4,7 @@ Blog personal minimalista de recomendaciones (películas y series, libros, lugar
 
 Proyecto de la **PEC 06: Proyecto con IA** (Diseño web). Es la segunda versión de mi proyecto, desarrollada con herramientas de IA y comparada con la versión manual.
 
-- **Diseño en Figma (PEC 3):** [Blog_diseño](https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1)
+- **Diseño en Figma (PEC 3):** [Blog_diseño](https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1&t=C7CNw8EYnha9PWyx-1)
 - **Repositorio:** https://github.com/aangelating/jomo_web
 - **Web publicada:** [Añadir enlace cuando esté publicada]
 - **Entrega:** 22 de diciembre de 2026
@@ -14,18 +14,18 @@ Proyecto de la **PEC 06: Proyecto con IA** (Diseño web). Es la segunda versión
 
 | Página o apartado | Archivo | Estado |
 |---|---|---|
-| Home | `index.html` | Hecha. Pendiente de revisión contra Figma (posición del texto del footer y tamaños), completar el `alt` de la primera foto del hero y completar URL de Open Graph. |
+| Home | `index.html` | Hecha. Pendiente de revisión contra Figma (posición del texto del footer y tamaños), completar el `alt` de la primera foto del hero y completar URL de Open Graph. Revisión responsive iniciada. |
 | Ver (películas y series) | `ver.html` | Hecha. Pendiente de revisión visual final. |
-| Selección de películas | `peliculas_card.html` | Hecha. Pendiente de revisar el footer común (`footer__marca` debe ser `<p>`). |
-| Selección de series | `series_card.html` | Hecha. Pendiente de aplicar la corrección del favicon (`media/favicon_jomo.svg`) y revisar el footer común (`footer__marca` debe ser `<p>`). |
+| Selección de películas | `peliculas_card.html` | Hecha. Pendiente de revisar el footer común (`footer__marca` debe ser un `<p>`). |
+| Selección de series | `series_card.html` | Hecha. Pendiente de aplicar la corrección del favicon (`media/favicon_jomo.svg`) y revisar el footer común (`footer__marca` debe ser un `<p>`). |
 | Fichas individuales de películas | `ver_cards_info/` | Hechas. Pendiente de revisión visual. |
 | Fichas individuales de series | `ver_cards_info/` | Hechas. Pendiente de revisión visual. |
 | Leer (libros) | `libros.html` | Hecho. Pendiente de revisión visual final. |
-| Fichas individuales de libros | `leer_cards_info/` | En revisión. Algunas fichas se han revisado/corregido y quedan otras por revisar. |
-| Explorar (mapa general) | `lugares.html` | En desarrollo avanzado. Tiene mapa general con chinchetas a España, Japón y Reino Unido. |
-| Explorar (mapas por país) | `lugares/españa.html`, `lugares/japon.html`, `lugares/reino_unido.html` | En desarrollo avanzado. Cada mapa tiene una sola chincheta activa (Bilbao, Kyoto y Oxford). |
-| Fichas individuales de lugares | `lugares/bilbao.html`, `lugares/kyoto.html`, `lugares/oxford.html` | En preparación/revisión. Bilbao y Oxford tienen `ficha--viaje`; Kyoto está pendiente de añadir esa clase. |
-| JOMO (sobre el blog) | `sobre.html` | Pendiente. Tiene header y footer comunes, pero el `main` está vacío y falta el `h1`. |
+| Fichas individuales de libros | `leer_cards_info/` | En revisión. Algunas fichas se han revisado y corregido; quedan otras por revisar. |
+| Explorar (mapa general) | `lugares.html` | Desarrollado. Tiene un mapa general con chinchetas a España, Japón y Reino Unido. |
+| Explorar (mapas por país) | `lugares/españa.html`, `lugares/japon.html`, `lugares/reino_unido.html` | Desarrollados. Cada mapa tiene una sola chincheta activa para esta entrega: Bilbao, Kyoto y Oxford. |
+| Fichas individuales de lugares | `lugares/españa/bilbao.html`, `lugares/japon/kyoto.html`, `lugares/reino_unido/oxford.html` | Preparadas y pendientes de revisión visual. Kyoto necesita comprobar la clase modificadora de la ficha. |
+| JOMO | `jomo.html` | Desarrollado. Incluye la libreta interactiva, el formulario de contacto y la newsletter. Pendiente de revisión visual y responsive. |
 
 ## Tecnologías
 
@@ -113,12 +113,16 @@ Queda pendiente revisar las demás fichas para comprobar que mantienen la estruc
 
 ## Apartado Explorar: lugares
 
-El apartado Explorar está en desarrollo avanzado.
+El apartado Explorar permite descubrir lugares a través de un mapa general y mapas de cada país.
 
 - `lugares.html` muestra el mapa general y enlaza a España, Japón y Reino Unido.
 - `lugares/españa.html`, `lugares/japon.html` y `lugares/reino_unido.html` muestran el mapa de cada país.
-- Solo hay una chincheta activa por país en esta entrega: Bilbao, Kyoto y Oxford.
-- Las fichas de lugar preparadas son `lugares/bilbao.html`, `lugares/kyoto.html` y `lugares/oxford.html`.
+- Para esta entrega habrá una sola chincheta activa por país:
+  - España: Bilbao.
+  - Japón: Kyoto.
+  - Reino Unido: Oxford.
+- Las fichas individuales preparadas son `lugares/españa/bilbao.html`, `lugares/japon/kyoto.html` y `lugares/reino_unido/oxford.html`.
+- No se desarrollarán fichas de otras ciudades para esta entrega.
 
 Las fichas de lugar mantienen:
 
@@ -126,9 +130,45 @@ Las fichas de lugar mantienen:
 - Encabezado con JOMO y subtítulo «Joy of Missing Out, desconectar para conectar».
 - Botón/enlace para volver a Explorar.
 - Imagen mediante `<picture>` con AVIF, WebP y PNG.
-- Tarjeta de información `ficha-viaje`.
+- Tarjeta de información con la estructura de ficha de viaje.
 
-Queda pendiente revisar visualmente Bilbao, Kyoto y Oxford y ajustar Kyoto para que use la clase `ficha--viaje` como las otras fichas de lugar.
+Queda pendiente revisar visualmente las tres fichas y comprobar que Kyoto utiliza la clase modificadora correspondiente, igual que las otras fichas de lugar.
+
+## Apartado JOMO
+
+El apartado JOMO se encuentra en `jomo.html` y presenta el concepto del blog mediante una libreta interactiva y dos formularios.
+
+### Libreta interactiva
+
+La libreta utiliza cuatro imágenes, preparadas en formatos AVIF, WebP y JPG:
+
+- Cubierta.
+- Página A.
+- Página B.
+- Contraportada.
+
+Al hacer clic en la libreta se pasa de una imagen a la siguiente. La cubierta tiene una animación de salida con un ligero desplazamiento hacia la izquierda; el resto de las páginas cambia mediante una transición de opacidad.
+
+### Formulario de contacto y newsletter
+
+- **Formulario de contacto:** incluye los campos Nombre, Correo y Mensaje, junto con el botón Enviar.
+- **Newsletter:** reutiliza las clases y la estructura de la newsletter de la home.
+
+El apartado está desarrollado, pero queda pendiente comprobar visualmente su comportamiento y adaptación a diferentes tamaños de pantalla.
+
+## Revisión responsive
+
+El 20 de diciembre se ha iniciado la revisión responsive de la página de inicio.
+
+El primer ajuste planteado es mostrar los tres apartados principales en una fila horizontal en móvil, en lugar de colocarlos en columna:
+
+- Películas y series.
+- Leer.
+- Explorar.
+
+Se ha preparado una primera propuesta de CSS para distribuirlos en tres columnas y reducir el tamaño de las imágenes.
+
+**Estado:** pendiente de comprobación y ajuste visual. La revisión responsive continuará paso a paso con el resto de los elementos y páginas.
 
 ## Estructura del repositorio
 
@@ -140,14 +180,17 @@ jomo_web/
 ├── series_card.html
 ├── libros.html
 ├── lugares.html
-├── sobre.html
+├── jomo.html
 ├── lugares/
-│   ├── bilbao.html
 │   ├── españa.html
 │   ├── japon.html
-│   ├── kyoto.html
-│   ├── oxford.html
-│   └── reino_unido.html
+│   ├── reino_unido.html
+│   ├── españa/
+│   │   └── bilbao.html
+│   ├── japon/
+│   │   └── kyoto.html
+│   └── reino_unido/
+│       └── oxford.html
 ├── ver_cards_info/
 │   ├── anatomia_grey.html
 │   ├── benjamis_button.html
@@ -185,7 +228,8 @@ jomo_web/
 │   ├── index.js
 │   ├── biblioteca.js
 │   ├── peliculas_cards.js
-│   └── series_cards.js
+│   ├── series_cards.js
+│   └── jomo.js
 ├── media/
 │   ├── favicon_jomo.svg
 │   ├── home_first.png
@@ -214,21 +258,23 @@ jomo_web/
 │   ├── responsive.md
 │   ├── rutas-relativas.md
 │   └── seo-og.md
-├── agents.md
-├── plan.md
+├── AGENTS.md
+├── PLAN.md
 ├── README.md
 ├── .gitignore
 └── .gitattributes
 ```
 
-**Nota sobre los archivos compartidos:** el proyecto utiliza `css/index.css` como hoja de estilos común y `js/index.js` como archivo JavaScript común. Algunas páginas también cargan scripts específicos (`biblioteca.js`, `series_cards.js`, etc.); conviene revisar cuáles se mantienen en la versión final. `js/home.js` lo eliminé porque estaba vacío (PENDIENTE DE CONFIRMAR su estado en Git).
+**Nota sobre los archivos compartidos:** el proyecto utiliza `css/index.css` como hoja de estilos común y `js/index.js` como archivo JavaScript común. Algunas páginas también cargan scripts específicos, como `biblioteca.js`, `peliculas_cards.js`, `series_cards.js` y `jomo.js`. Conviene revisar cuáles se mantienen en la versión final.
+
+El archivo antiguo `js/home.js` se eliminó porque estaba vacío.
 
 ## Organización del trabajo y control del proyecto
 
 El proyecto se desarrolla con ayuda de herramientas de inteligencia artificial, pero las decisiones y el control del trabajo corresponden a la responsable del proyecto.
 
 - **Código:** las IA proponen el código en la conversación. Yo lo reviso, lo adapto y decido qué incorporar al proyecto.
-- **Documentación:** creo, modifico y actualizo manualmente los archivos Markdown (`.md`), como `README.md`, `plan.md` y `agents.md`. Las IA pueden proponer textos y contenidos para estos documentos.
+- **Documentación:** creo, modifico y actualizo manualmente los archivos Markdown (`.md`), como `README.md`, `PLAN.md` y `AGENTS.md`. Las IA pueden proponer textos y contenidos para estos documentos.
 - **Control de versiones:** realizo manualmente las operaciones de Git, incluidos los commits y los envíos (`push`) al repositorio de GitHub.
 - **Decisiones finales:** superviso el proceso, reviso los resultados y decido qué propuestas de la IA se incorporan.
 
@@ -236,26 +282,26 @@ El proyecto se desarrolla con ayuda de herramientas de inteligencia artificial, 
 
 | Herramienta | Modelo | Para qué la usé |
 |---|---|---|
-| ChatGPT | GPT-6 | Documentación, revisión del diseño, estructura HTML, CSS, JavaScript, fichas individuales, corrección de rutas relativas y trabajo del apartado Explorar (incluida la ficha de Kyoto). |
+| ChatGPT | GPT-6 | Documentación, revisión del diseño, estructura HTML, CSS, JavaScript, fichas individuales, corrección de rutas relativas y trabajo de los apartados Explorar y JOMO. |
 | Claude | Sonnet 5.5 | Lectura del diseño de Figma y extracción de sus características visuales. |
 | Claude | Modelo no especificado en esta revisión | Revisión y corrección de algunas fichas individuales de libros del apartado Leer. |
 | OpenCode | Big Pickle | Revisión técnica del repositorio (estado de Git, rutas, favicon, estructura HTML/CSS) y propuesta de correcciones/documentación. No modificó archivos ni hizo commits. |
 
-El detalle de qué IA trabajó en cada sesión está en `plan.md`. Los roles y responsabilidades están descritos en `agents.md`.
+El detalle de qué IA trabajó en cada sesión está en `PLAN.md`. Los roles y responsabilidades están descritos en `AGENTS.md`.
 
 ## Prompts principales
 
 Los prompts completos y reutilizables están en la carpeta `prompts/`.
 
-- [`prompts/prompt-home.md`](prompts/prompt-home.md): prompt para trabajar en la página de inicio.
-- [`prompts/prompt-ficha-informacion.md`](prompts/prompt-ficha-informacion.md): prompt para crear las fichas individuales.
-- [`prompts/promt-bilbao.md`](prompts/promt-bilbao.md): prompt utilizado para la ficha de Bilbao / trabajo de Explorar.
-- [`prompts/promt-leer.md`](prompts/promt-leer.md): prompt utilizado para el apartado Leer.
+- [prompt-home.md](prompts/prompt-home.md): prompt para trabajar en la página de inicio.
+- [prompt-ficha-informacion.md](prompts/prompt-ficha-informacion.md): prompt para crear las fichas individuales.
+- [promt-bilbao.md](prompts/promt-bilbao.md): prompt utilizado para la ficha de Bilbao y el trabajo de Explorar.
+- [promt-leer.md](prompts/promt-leer.md): prompt utilizado para el apartado Leer.
 
 Algunos fragmentos de mis mensajes que más resultado dieron:
 
 - *«No quiero que me toques el código directamente. Pásamelo escrito»*.
-- *«Te paso el HTML, corrígelo y pásamelo entero. No me pases trozos.»*.
+- *«Te paso el HTML, corrígelo y pásamelo entero. No me pases trozos»*.
 - *«Pásame el CSS entero con root para que el diseño sea exactamente como en la home-a del Figma»*.
 - *«Mantener el mismo formato de header y footer en todos los archivos HTML»*.
 
@@ -267,7 +313,7 @@ Frases mías que me han funcionado en esta fase:
 
 ## Partes generadas con IA
 
-- Estructura inicial del repositorio y documentación (`.gitignore`, `.gitattributes`, `plan.md`, `agents.md` y `skills/`).
+- Estructura inicial del repositorio y documentación (`.gitignore`, `.gitattributes`, `PLAN.md`, `AGENTS.md` y `skills/`).
 - Lectura del diseño de Figma para extraer colores, tipografías y estructura.
 - Estructura HTML de la home.
 - CSS de la home (`css/index.css`): variables, estilos generales, componentes con BEM y diseño responsive.
@@ -279,9 +325,10 @@ Frases mías que me han funcionado en esta fase:
 - Revisión y corrección de algunas fichas de libros con Claude.
 - Organización de las rutas relativas para imágenes y recursos.
 - Revisión de los HTML del proyecto y del apartado Explorar (ChatGPT GPT-6).
-- Propuesta de estructura HTML para la ficha de Kyoto, basada en la plantilla de Bilbao.
+- Propuesta de estructura HTML para las fichas de Bilbao y Kyoto, utilizando una plantilla común.
 - Revisión técnica del repositorio con OpenCode (Big Pickle): comprobación de rutas, favicon, `h1` y coherencia de fichas de Explorar.
-- Propuesta de corrección de `css/index.css` y de ajustes HTML puntuales (entregadas en chat, sin aplicar en archivos).
+- Desarrollo del apartado JOMO: libreta interactiva, formulario de contacto y newsletter.
+- Propuestas de ajustes responsive para la home.
 - Prompts reutilizables para la home y las fichas de información.
 
 ## Cambios hechos manualmente y revisiones
@@ -304,7 +351,7 @@ Frases mías que me han funcionado en esta fase:
 - La primera estructura de la home propuesta no coincidía con el frame «HOME - a» y se rehízo.
 - En las fichas individuales de libros se detectaron rutas relativas incorrectas. Se revisaron y corrigieron para que los recursos pudieran cargarse desde `leer_cards_info/`.
 - Durante la revisión posterior con Claude se corrigieron algunas fichas de libros. Queda pendiente comprobar las demás.
-- En la revisión del 20 de diciembre (OpenCode / Big Pickle), se detectó que `series_card.html` mantiene el favicon antiguo, que `lugares/kyoto.html` no tiene `ficha--viaje`, que `peliculas_card.html` y `series_card.html` usan `footer__marca` como enlace, que `sobre.html` no tiene `h1` ni contenido en `main`, y que `skills/rutas-relativas.md` tenía un ejemplo de ruta que no coincide con la ubicación real de `lugares/bilbao.html`.
+- En la revisión del 20 de diciembre (OpenCode / Big Pickle), se detectó que `series_card.html` mantiene el favicon antiguo, que `lugares/japon/kyoto.html` necesita comprobar la clase modificadora de ficha, que `peliculas_card.html` y `series_card.html` usan `footer__marca` como enlace y que `skills/rutas-relativas.md` tenía un ejemplo de ruta que no coincide con la ubicación real de `lugares/bilbao.html`.
 
 ### Cambios realizados manualmente por mí
 
@@ -323,6 +370,9 @@ Frases mías que me han funcionado en esta fase:
 - Añadí manualmente JOMO y su subtítulo en las fichas de lugares, utilizando las clases comunes del apartado Explorar para mantener el centrado.
 - Añadí manualmente clases específicas a los elementos `<picture>` para facilitar la adaptación individual de las imágenes.
 - Añadí manualmente el favicon en las páginas que fui revisando.
+- Ajusté manualmente la estructura y algunos aspectos visuales del formulario de contacto del apartado JOMO.
+- Agrupé el título y el texto del formulario dentro de `.sobre__formulario--texto`.
+- Ajusté visualmente el tamaño de las páginas de la libreta.
 - Creo y modifico manualmente los archivos de documentación Markdown (`.md`).
 - Realizo manualmente los commits y los envíos (`push`) al repositorio.
 
@@ -338,8 +388,8 @@ Esta sección recoge mi valoración personal del proceso. La completaré y revis
 
 ## Documentación del proceso
 
-- [`plan.md`](plan.md): historial del proyecto, sesión por sesión.
-- [`agents.md`](agents.md): roles de IA que han trabajado en el proyecto y reglas comunes.
+- [PLAN.md](PLAN.md): historial del proyecto, sesión por sesión.
+- [AGENTS.md](AGENTS.md): roles de IA que han trabajado en el proyecto y reglas comunes.
 - [`skills/`](skills/): reglas y criterios del proyecto (BEM, variables CSS, HTML, responsive, SEO y Open Graph, nombres de archivo, animaciones con scroll y fichas).
 - [`prompts/`](prompts/): prompts principales utilizados.
 

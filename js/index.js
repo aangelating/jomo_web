@@ -59,8 +59,8 @@ function medir() {
     const a = pic.getBoundingClientRect();
     const b = destino.getBoundingClientRect();
 
-    const inicio = a.top + window.scrollY - window.innerHeight * 0.75; // empieza a moverse
-    const fin = b.top + b.height / 2 + window.scrollY - window.innerHeight * 0.5; // queda colocada
+  const inicio = a.top + window.scrollY - window.innerHeight * 0.50;
+const fin = b.top + b.height / 2 + window.scrollY - window.innerHeight * 0.2;
 
     return {
       pic,

@@ -34,8 +34,9 @@
   --texto-pequeno: 0.75rem;
 
   /* Interlineado y tracking */
-  --interlineado-titular: 1.1;
-  --interlineado-subtitulo: 1.84;
+  --interlineado-titular: 1.1rem;
+  --interlineado-subtitulo: 1.84rem;
+  --interlineado-manifiesto:.1875rem;
   --tracking-serif: -0.0457em;
   --tracking-sans: -0.08em;
   --tracking-subtitulo: 0.12em;
@@ -452,9 +453,10 @@ h2 {
 .manifiesto__sans {
   font-family: var(--font-body);
   font-size: var(--texto-sans);
-  line-height: var(--interlineado-titular);
+  line-height: var(--interlineado-manifiesto);
   letter-spacing: var(--tracking-sans);
   color: var(--azul-claro);
+
 }
 
 .manifiesto__signo {
@@ -941,9 +943,18 @@ h2 {
   position: relative;
   flex: none;
   width: 100%;
-  transition: transform 0.8s ease;
+  transition: transform 0.3s ease;
 }
 
+/* Películas: movimiento ligero hacia la derecha */
+.ver-cards__coleccion--peliculas .ver-cards__card--seleccionada {
+  transform: translateX(10rem);
+}
+
+/* Series: movimiento ligero hacia la izquierda */
+.ver-cards__coleccion--series .ver-cards__card--seleccionada {
+  transform: translateX(-10rem);
+}
 .ver-cards__enlace {
   display: block;
   width: 100%;
@@ -1841,4 +1852,342 @@ h2 {
     border-top: 1px solid var(--borde-suave);
     border-left: none;
   }
+}
+
+/* ========================================
+   APARTADO JOMO
+======================================== */
+
+
+/* ========================================
+   LIBRETA
+======================================== */
+
+.jomo__libreta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 3rem 0 5rem;
+  background-color: var(--blanco);
+}
+
+.jomo__libreta-boton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(80%, 24rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.jomo__libreta-boton:focus-visible {
+  outline: 0.15rem solid var(--azul-oscuro);
+  outline-offset: 0.4rem;
+}
+
+.jomo__pagina {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.jomo__pagina[hidden] {
+  display: none;
+}
+
+.jomo__imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+
+/* ========================================
+   ANIMACIÓN DE LA LIBRETA
+======================================== */
+
+/* Desaparición suave de las páginas */
+
+.jomo__pagina--oculta {
+  opacity: 0;
+}
+
+/* Movimiento exclusivo de la cubierta */
+
+.jomo__pagina--portada {
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+.jomo__pagina--portada.jomo__pagina--salida {
+  opacity: 0;
+  transform: translateX(-1.2rem);
+}
+
+
+/* ========================================
+   CONTACTO Y NEWSLETTER
+======================================== */
+
+.jomo__contacto {
+  display: grid;
+  padding: 3.75rem;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2rem;
+  width: min(100% - 2 * var(--margen-pagina), var(--ancho-max));
+  margin: 0 auto 5rem;
+}
+
+
+/* ========================================
+   FORMULARIO
+======================================== */
+
+.jomo__formulario {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  row-gap: 0;
+  column-gap: 2rem;
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: 0.9rem;
+  background-color: #70B8FC;
+  color: var(--blanco);
+}
+
+.jomo__formulario--texto {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.jomo__titulo {
+  margin: 0;
+  padding: 0;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight: 400;
+  line-height: 0.9;
+}
+
+.jomo__texto {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  font-size: clamp(0.85rem, 1.2vw, 1.1rem);
+  font-weight: 300;
+  line-height: 1.35;
+}
+
+.jomo__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  margin: 0.5rem 0 0;
+}
+
+.jomo__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  width: 100%;
+}
+
+.jomo__etiqueta {
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.jomo__input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 0.08rem solid rgb(255 255 255 / 65%);
+  border-radius: 0;
+  outline: none;
+  background-color: transparent;
+  color: var(--blanco);
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+}
+
+.jomo__input:focus {
+  border-bottom-color: var(--blanco);
+}
+
+.jomo__input--mensaje {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.jomo__boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 0.8rem;
+  min-width: 7.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background-color: var(--marfil);
+  color: var(--azul-oscuro);
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.jomo__boton::after {
+  content: "→";
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.jomo__boton:hover {
+  background-color: var(--blanco);
+}
+
+.jomo__respuesta {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.8rem;
+}
+
+
+/* ========================================
+   NEWSLETTER
+======================================== */
+
+.jomo__contacto .newsletter {
+  width: 100%;
+  margin: 0;
+}
+
+
+/* ========================================
+   TABLET Y ESCRITORIO
+======================================== */
+
+@media (min-width: 768px) {
+
+  .jomo__libreta {
+    padding: 3rem 0 5rem;
+  }
+
+  .jomo__libreta-boton {
+    width: min(45%, 24rem);
+  }
+
+  .jomo__contacto {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    margin-bottom: 5rem;
+  }
+
+  .jomo__formulario {
+    grid-template-columns: 1fr 1.2fr;
+    align-content: start;
+    row-gap: 0;
+    column-gap: 1.5rem;
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .jomo__formulario--texto {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .jomo__form {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 1rem;
+    margin: 0;
+  }
+
+}
+
+
+/* ========================================
+   MÓVIL
+======================================== */
+
+@media (max-width: 480px) {
+
+  .jomo__libreta {
+    padding: 2rem 0 4rem;
+  }
+
+  .jomo__libreta-boton {
+    width: min(80%, 18rem);
+  }
+
+  .jomo__formulario {
+    padding: 1.25rem;
+  }
+
+}
+
+
+/* ========================================
+   TAMAÑO DE LAS PÁGINAS INTERIORES
+======================================== */
+
+/* Página A y página B */
+
+.jomo__libreta-boton:has(.jomo__pagina--a:not([hidden])),
+.jomo__libreta-boton:has(.jomo__pagina--b:not([hidden])) {
+  width: min(95%, 46rem);
+}
+
+/* Contraportada */
+
+.jomo__libreta-boton:has(.jomo__pagina--contraportada:not([hidden])) {
+  width: min(60%, 22rem);
+}
+
+
+/* MÓVIL */
+
+@media (max-width: 480px) {
+
+  .jomo__libreta-boton:has(.jomo__pagina--a:not([hidden])),
+  .jomo__libreta-boton:has(.jomo__pagina--b:not([hidden])) {
+    width: min(100%, 90rem);
+  }
+
+  .jomo__libreta-boton:has(.jomo__pagina--contraportada:not([hidden])) {
+    width: min(65%, 14rem);
+  }
+
+}
+
+
+/* ========================================
+   RESPETAR PREFERENCIAS DE MOVIMIENTO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .jomo__pagina,
+  .jomo__pagina--portada {
+    transition: none;
+  }
+
 }
