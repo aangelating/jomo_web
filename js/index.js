@@ -41,56 +41,132 @@ if (pista && texto) {
   pista.appendChild(copia);
   pista.classList.add("footer__pista--bucle");
 }
+/* ---------- 3. IMÁGENES DEL MANIFIESTO ---------- */
 
-/* ---------- 3. IMÁGENES QUE BAJAN CON EL SCROLL ---------- */
 const imagenes = [...document.querySelectorAll("[data-vuelo]")];
-const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const reducirMovimiento = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+
+const esMovil = window.matchMedia("(max-width: 767px)");
 
 let datos = [];
 
-// Mide dónde está cada imagen y dónde está su hueco de destino
+/* ---------- COPIAS DE LAS IMÁGENES PARA MÓVIL ---------- */
+
+// Crea una copia de cada imagen dentro de su apartado móvil
+function crearCopiasMoviles() {
+  imagenes.forEach((imagen) => {
+    const destino = document.querySelector(
+      `[data-destino-movil="${imagen.dataset.vuelo}"]`
+    );
+
+    if (!destino || destino.querySelector(".apartado__imagen--movil")) {
+      return;
+    }
+
+    const copia = imagen.cloneNode(true);
+
+    // La copia no debe participar en la animación de escritorio
+    copia.removeAttribute("data-vuelo");
+    copia.className = "apartado__imagen--movil";
+
+    copia.setAttribute("aria-hidden", "true");
+
+    destino.appendChild(copia);
+  });
+}
+
+crearCopiasMoviles();
+
+
+/* ---------- MOVIMIENTO DE ESCRITORIO ---------- */
+
+// Mide dónde está cada imagen y dónde está su destino
 function medir() {
   imagenes.forEach((pic) => {
     pic.style.transform = "none";
   });
 
+  datos = [];
+
+  // En móvil no necesitamos calcular el recorrido
+  if (esMovil.matches) {
+    actualizar();
+    return;
+  }
+
   datos = imagenes.map((pic) => {
-    const destino = document.querySelector(`[data-destino="${pic.dataset.vuelo}"]`);
+    const destino = document.querySelector(
+      `[data-destino="${pic.dataset.vuelo}"]`
+    );
+
+    if (!destino) return null;
+
     const a = pic.getBoundingClientRect();
     const b = destino.getBoundingClientRect();
 
-  const inicio = a.top + window.scrollY - window.innerHeight * 0.50;
-const fin = b.top + b.height / 2 + window.scrollY - window.innerHeight * 0.2;
+    const inicio =
+      a.top + window.scrollY - window.innerHeight * 0.50;
+
+    const fin =
+      b.top + b.height / 2 + window.scrollY -
+      window.innerHeight * 0.2;
 
     return {
       pic,
-      // desplazamiento entre centros: la imagen queda centrada en su hueco
+
       dx: b.left + b.width / 2 - (a.left + a.width / 2),
       dy: b.top + b.height / 2 - (a.top + a.height / 2),
-      // escala para que la imagen quepa entera en el hueco
+
       escala: Math.min(b.width / a.width, b.height / a.height),
+
       inicio,
       fin: Math.max(fin, inicio + 1),
     };
-  });
+  }).filter(Boolean);
 
   actualizar();
 }
 
-// Convierte el scroll en un progreso de 0 a 1 y mueve cada imagen
+
+// Convierte el scroll en un progreso de 0 a 1
 function actualizar() {
+
+  // En móvil las imágenes originales permanecen arriba
+  if (esMovil.matches) {
+    imagenes.forEach((pic) => {
+      pic.style.transform = "none";
+      pic.classList.remove("manifiesto__picture--aterrizada");
+    });
+
+    return;
+  }
+
   datos.forEach(({ pic, dx, dy, escala, inicio, fin }) => {
-    let p = reducirMovimiento ? 1 : (window.scrollY - inicio) / (fin - inicio);
+
+    let p = reducirMovimiento.matches
+      ? 1
+      : (window.scrollY - inicio) / (fin - inicio);
+
     p = Math.min(Math.max(p, 0), 1);
 
-    const suave = p * p * (3 - 2 * p); // suaviza el principio y el final
+    const suave = p * p * (3 - 2 * p);
     const s = 1 + (escala - 1) * suave;
 
-    pic.style.transform = `translate(${dx * suave}px, ${dy * suave}px) scale(${s})`;
-    pic.style.setProperty("--escala", s); // para que los puntos del hover no crezcan
-    pic.classList.toggle("manifiesto__picture--aterrizada", p >= 1);
+    pic.style.transform =
+      `translate(${dx * suave}px, ${dy * suave}px) scale(${s})`;
+
+    pic.style.setProperty("--escala", s);
+
+    pic.classList.toggle(
+      "manifiesto__picture--aterrizada",
+      p >= 1
+    );
   });
 }
+
 
 if (imagenes.length) {
   let pendiente = false;
@@ -99,7 +175,9 @@ if (imagenes.length) {
     "scroll",
     () => {
       if (pendiente) return;
+
       pendiente = true;
+
       requestAnimationFrame(() => {
         actualizar();
         pendiente = false;
@@ -110,10 +188,13 @@ if (imagenes.length) {
 
   window.addEventListener("resize", medir);
   window.addEventListener("load", medir);
-  if (document.fonts) document.fonts.ready.then(medir);
+
+  if (document.fonts) {
+    document.fonts.ready.then(medir);
+  }
+
   medir();
 }
-
 /* ---------- 4. NEWSLETTER ---------- */
 const formulario = document.querySelector(".newsletter__formulario");
 

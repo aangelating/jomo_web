@@ -1508,7 +1508,7 @@ h2 {
 .chincheta_oxford {
   position: absolute;
   display: block;
-  width: 0.7rem;
+  width: 1.5rem;
   transform: translate(-50%, -100%);
   transform-origin: bottom center;
   transition: transform 0.3s ease;
@@ -2190,4 +2190,129 @@ h2 {
     transition: none;
   }
 
+}
+/* ==========================================================
+   AJUSTES RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 767px) {
+
+  /* ---------- MANIFIESTO ---------- */
+
+  /* Las imágenes originales permanecen en su posición
+     inicial. El movimiento se controla desde JavaScript. */
+
+
+  /* ---------- APARTADOS ---------- */
+
+  /* Ocultar los apartados originales */
+  .apartados:not(.apartados--movil) {
+    display: none;
+  }
+
+  /* Mostrar los apartados específicos para móvil */
+  .apartados--movil {
+    display: block;
+    padding-top: var(--espacio-5);
+  }
+
+  .apartados__lista--movil {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 0.75rem;
+    width: min(100% - 2 * var(--margen-pagina), 64.0625rem);
+    margin-inline: auto;
+  }
+
+  .apartado__destino--movil {
+    position: relative;
+    display: block;
+    width: min(100%, 6rem);
+    aspect-ratio: 284 / 294;
+    isolation: isolate;
+    margin-inline: auto;
+  }
+
+  /* Imágenes duplicadas para móvil */
+  .apartado__imagen--movil {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .apartado__imagen--movil .manifiesto__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .apartado__titulo {
+    margin-top: 0.75rem;
+    font-size: clamp(0.85rem, 3vw, 1.25rem);
+    line-height: 1.2;
+    text-align: center;
+  }
+
+
+  /* ---------- NEWSLETTER ---------- */
+
+  .newsletter {
+    padding: 2rem var(--margen-pagina);
+  }
+
+  .newsletter__formulario {
+    gap: 0.4rem;
+  }
+
+  .newsletter__etiqueta {
+    font-size: 0.85rem;
+  }
+
+  .newsletter__campo {
+    width: 9rem;
+    height: 1.5rem;
+    font-size: 0.8rem;
+  }
+
+  .newsletter__boton {
+    width: 3.5rem;
+    height: 1.5rem;
+    font-size: 0.8rem;
+  }
+
+
+  /* ---------- PELÍCULAS Y SERIES ---------- */
+
+  .ver-cards__coleccion {
+    width: 100%;
+  }
+
+  .ver-cards__lista {
+    width: 100%;
+  }
+
+  .ver-cards__coleccion--peliculas
+  .ver-cards__card--seleccionada,
+  .ver-cards__coleccion--series
+  .ver-cards__card--seleccionada {
+    transform: none;
+  }
+
+
+  /* ---------- FOOTER ---------- */
+
+  .footer__texto {
+    font-size: 0.8rem;
+  }
+}
+
+
+/* ---------- APARTADOS EN ESCRITORIO ---------- */
+
+@media (min-width: 768px) {
+  .apartados--movil {
+    display: none;
+  }
 }
