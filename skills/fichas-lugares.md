@@ -1,5 +1,13 @@
 # Fichas de lugares
 
+## Alcance de esta entrega
+
+Solo hay tres ciudades: Bilbao (España), Kyoto (Japón) y Oxford (Reino Unido). El resto de ciudades se han descartado.
+
+- Hay una sola chincheta activa por país en el mapa de cada país.
+- No se desarrollan fichas de otras ciudades.
+- Las fichas están en `lugares/bilbao.html`, `lugares/kyoto.html` y `lugares/oxford.html`.
+
 ## Estructura
 
 Las fichas individuales de lugares siguen la estructura general de las fichas de libros, películas y series.
@@ -8,9 +16,10 @@ Deben conservar:
 
 - Header común.
 - Navegación principal.
-- Título central JOMO.
+- Encabezado JOMO con las clases comunes `ver-cards__contenido`, `h1.ver-cards__titulo` (JOMO) y `p.ver-cards__subtitulo`.
 - Subtítulo «Joy of Missing Out, desconectar para conectar».
-- Imagen principal.
+- Botón o enlace para volver a Explorar.
+- Imagen principal dentro de `<picture>` (AVIF, WebP y PNG o JPG).
 - Información del lugar.
 - Footer común.
 
@@ -45,11 +54,12 @@ La propuesta de diseño para Bilbao utiliza:
 
 Los estilos específicos de las fichas de lugares deben utilizar clases modificadoras.
 
-Ejemplo:
+Clases reales del proyecto:
 
-`.ficha__principal--lugar`
+- `section.ficha.ficha--viaje`: la sección principal de las tres fichas.
+- `ficha__picture--bilbao`, `ficha__picture--kyoto` y `ficha__picture--oxford`: ajustes propios de cada imagen.
 
-De esta forma se evita modificar accidentalmente las fichas de libros, películas y series.
+De esta forma se evita modificar accidentalmente las fichas de libros, películas y series. Las tres fichas deben usar la misma clase `ficha--viaje`.
 
 ## Responsive
 
@@ -63,8 +73,9 @@ En pantallas pequeñas:
 
 Antes de dar una ficha por terminada:
 
-1. Comprobar las rutas.
+1. Comprobar las rutas (la ficha está en `lugares/`, así que sube un nivel con `../`).
 2. Comprobar las imágenes.
 3. Revisar el texto.
 4. Comparar el diseño con las decisiones aprobadas.
 5. Comprobar escritorio y móvil.
+6. Comprobar que la ficha usa `ficha--viaje` y un solo `h1`.

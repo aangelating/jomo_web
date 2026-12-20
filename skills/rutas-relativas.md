@@ -16,6 +16,14 @@ Las rutas relativas se calculan desde la ubicación del archivo HTML, no desde l
 
 No hay que asumir que todas las páginas necesitan las mismas rutas: dependen de su ubicación.
 
+## Páginas en la raíz del proyecto
+
+Las páginas de la raíz (`index.html`, `ver.html`, `peliculas_card.html`, `series_card.html`, `libros.html`, `lugares.html` y `jomo.html`) no suben ningún nivel:
+
+- CSS: `css/index.css`
+- JavaScript: `js/index.js`
+- Favicon: `media/favicon_jomo.svg`
+
 ## Ejemplo: páginas dentro de `leer_cards_info/`
 
 Las fichas individuales de libros están dentro de la carpeta `leer_cards_info/`.
@@ -29,7 +37,7 @@ Desde una ficha situada en esa carpeta, las rutas a recursos de la raíz del pro
 - Ver: `../ver.html`
 - Libros: `../libros.html`
 - Lugares: `../lugares.html`
-- Sobre: `../sobre.html`
+- JOMO: `../jomo.html`
 
 Las imágenes del apartado Leer se enlazan desde:
 
@@ -39,13 +47,13 @@ Las portadas se encuentran en:
 
 `../media/leer/leer_cover/`
 
+Las fichas de `ver_cards_info/` siguen la misma regla: suben un nivel (`../`).
+
 ## Ejemplo: páginas dentro de `lugares/`
 
-Las páginas del apartado Explorar están dentro de la carpeta `lugares/`.
+Las páginas del apartado Explorar están dentro de la carpeta `lugares/`, todas al mismo nivel y sin subcarpetas:
 
-Por ejemplo:
-
-- `lugares/españa.html`
+- `lugares/espana.html`
 - `lugares/japon.html`
 - `lugares/reino_unido.html`
 - `lugares/bilbao.html`
@@ -61,7 +69,7 @@ Desde un archivo situado en `lugares/`, las rutas a recursos de la raíz del pro
 - Ver: `../ver.html`
 - Libros: `../libros.html`
 - Lugares: `../lugares.html`
-- Sobre: `../sobre.html`
+- JOMO: `../jomo.html`
 
 Las imágenes del apartado Explorar se enlazan desde:
 
@@ -69,12 +77,14 @@ Las imágenes del apartado Explorar se enlazan desde:
 
 Ejemplos reales:
 
-- Mapa de España: `../media/explorar/españa.avif`
-- Imagen de Bilbao: `../media/explorar/españa/bilbao.avif`
+- Mapa de España: `../media/explorar/espana.avif`
+- Imagen de Bilbao: `../media/explorar/espana/bilbao.avif`
 - Imagen de Kyoto: `../media/explorar/japon/kyoto.avif`
 - Imagen de Oxford: `../media/explorar/reino_unido/oxford.avif`
 
-Si en el futuro una ficha se guarda dentro de una subcarpeta adicional (por ejemplo `lugares/españa/bilbao.html`), habrá que recalcular las rutas y subir dos niveles (`../../`).
+Las carpetas y los archivos no llevan ñ: se escribe `espana`, no `españa`.
+
+Si en el futuro una página se guarda dentro de una subcarpeta adicional, habrá que recalcular las rutas y subir un nivel más (`../../`).
 
 ## Imágenes
 
@@ -94,3 +104,12 @@ Ejemplo para una ficha dentro de `leer_cards_info/`:
   <source srcset="../media/leer/leer_cover/alquimista.webp" type="image/webp">
   <img src="../media/leer/leer_cover/alquimista.jpg" alt="Portada de El alquimista">
 </picture>
+```
+
+## Comprobación
+
+Antes de dar una página por terminada:
+
+1. Abrir la página con Live Server y comprobar que cargan el CSS, el JavaScript y las imágenes.
+2. Comprobar que cada enlace del menú lleva a la página correcta.
+3. Comprobar que la extensión de cada imagen coincide con la del archivo real (`.jpg` o `.jpeg`).

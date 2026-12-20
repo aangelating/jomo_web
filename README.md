@@ -12,27 +12,29 @@ Proyecto de la **PEC 06: Proyecto con IA** (Diseño web). Es la segunda versión
 
 ## Estado del proyecto
 
+Todas las páginas están desarrolladas. Ahora el proyecto está en fase de revisión final.
+
 | Página o apartado | Archivo | Estado |
 |---|---|---|
-| Home | `index.html` | Hecha. Pendiente de revisión contra Figma (posición del texto del footer y tamaños), completar el `alt` de la primera foto del hero y completar URL de Open Graph. Revisión responsive iniciada. |
-| Ver (películas y series) | `ver.html` | Hecha. Pendiente de revisión visual final. |
-| Selección de películas | `peliculas_card.html` | Hecha. Pendiente de revisar el footer común (`footer__marca` debe ser un `<p>`). |
-| Selección de series | `series_card.html` | Hecha. Pendiente de aplicar la corrección del favicon (`media/favicon_jomo.svg`) y revisar el footer común (`footer__marca` debe ser un `<p>`). |
-| Fichas individuales de películas | `ver_cards_info/` | Hechas. Pendiente de revisión visual. |
-| Fichas individuales de series | `ver_cards_info/` | Hechas. Pendiente de revisión visual. |
-| Leer (libros) | `libros.html` | Hecho. Pendiente de revisión visual final. |
-| Fichas individuales de libros | `leer_cards_info/` | En revisión. Algunas fichas se han revisado y corregido; quedan otras por revisar. |
-| Explorar (mapa general) | `lugares.html` | Desarrollado. Tiene un mapa general con chinchetas a España, Japón y Reino Unido. |
-| Explorar (mapas por país) | `lugares/españa.html`, `lugares/japon.html`, `lugares/reino_unido.html` | Desarrollados. Cada mapa tiene una sola chincheta activa para esta entrega: Bilbao, Kyoto y Oxford. |
-| Fichas individuales de lugares | `lugares/españa/bilbao.html`, `lugares/japon/kyoto.html`, `lugares/reino_unido/oxford.html` | Preparadas y pendientes de revisión visual. Kyoto necesita comprobar la clase modificadora de la ficha. |
-| JOMO | `jomo.html` | Desarrollado. Incluye la libreta interactiva, el formulario de contacto y la newsletter. Pendiente de revisión visual y responsive. |
+| Home | `index.html` | Hecha. Revisión responsive en móvil y escritorio realizada. Pendiente de comparar con Figma (posición del texto del footer y tamaños) y de completar las URL de Open Graph al publicar. |
+| Ver (películas y series) | `ver.html` | Hecha. |
+| Selección de películas | `peliculas_card.html` | Hecha. |
+| Selección de series | `series_card.html` | Hecha. |
+| Fichas individuales de películas | `ver_cards_info/` | Hechas (9 fichas). |
+| Fichas individuales de series | `ver_cards_info/` | Hechas (10 fichas). |
+| Leer (libros) | `libros.html` | Hecho. |
+| Fichas individuales de libros | `leer_cards_info/` | Hechas (10 fichas). Cuatro se revisaron y corrigieron con Claude; todas pasaron la auditoría de rutas y navegación con OpenCode. |
+| Explorar (mapa general) | `lugares.html` | Hecho. Mapa general con chinchetas a España, Japón y Reino Unido. |
+| Explorar (mapas por país) | `lugares/espana.html`, `lugares/japon.html`, `lugares/reino_unido.html` | Hechos. Cada mapa tiene una sola chincheta activa para esta entrega: Bilbao, Kyoto y Oxford. |
+| Fichas individuales de lugares | `lugares/bilbao.html`, `lugares/kyoto.html`, `lugares/oxford.html` | Hechas. Las tres usan la misma clase modificadora de ficha de viaje. |
+| JOMO | `jomo.html` | Hecho. Incluye la libreta interactiva, el formulario de contacto y la newsletter. |
 
 ## Tecnologías
 
 - HTML semántico, un solo `h1` por página y uso de `<picture>` para las imágenes.
 - CSS plano (sin Sass), con custom properties en `:root` y metodología BEM.
 - JavaScript para las interacciones y animaciones de la web.
-- Leaflet y OpenStreetMap estaban previstos en la planificación para el mapa interactivo. La implementación actual de Explorar utiliza mapas en imagen y chinchetas con enlaces.
+- Los mapas de Explorar son imágenes con chinchetas que enlazan a otras páginas. Se planteó usar Leaflet y OpenStreetMap, pero se descartó.
 - Tipografías de Google Fonts: Instrument Serif, Instrument Sans e Inter.
 - Imágenes en formatos AVIF, WebP y PNG/JPG, según el recurso.
 
@@ -59,12 +61,12 @@ Los colores y las tipografías se han extraído del diseño de Figma. La paleta 
 
 ## Interacciones de la home
 
-- **Imágenes que se mueven con el scroll:** las tres imágenes pequeñas del manifiesto (películas, libros y lugares) se desplazan al hacer scroll y se sitúan sobre los apartados inferiores, que enlazan con otras páginas.
+- **Imágenes que se mueven con el scroll:** en escritorio, las tres imágenes pequeñas del manifiesto (películas, libros y lugares) se desplazan al hacer scroll y se sitúan sobre los apartados inferiores, que enlazan con otras páginas. En móvil permanecen en su sitio y aparecen copias en los apartados inferiores.
 - **Mancha difuminada al pasar el ratón:** aparece una mancha azul por detrás de las imágenes.
 - **Texto del footer en bucle:** se mueve de forma continua y se pausa al pasar el ratón.
 - **Menú móvil:** se abre y se cierra mediante un botón, y también se cierra con la tecla Escape.
 - **Newsletter:** valida el correo electrónico. Todavía no tiene conexión con un servidor, por lo que funciona como demostración.
-- **Movimiento reducido:** se respeta la preferencia `prefers-reduced-motion` para desactivar las animaciones cuando el usuario lo solicita en su dispositivo.
+- **Movimiento reducido:** se respeta la preferencia `prefers-reduced-motion` en las animaciones de la home y del footer. Está pendiente en la biblioteca de Leer y en los tiempos de espera de la libreta de JOMO.
 
 ## Apartado Ver: películas y series
 
@@ -109,30 +111,28 @@ Las fichas en las que se han realizado correcciones son:
 - `biblioteca.html` (La biblioteca de la medianoche)
 - `canciones_paula.html`
 
-Queda pendiente revisar las demás fichas para comprobar que mantienen la estructura, el diseño y las rutas correctas.
+Las demás fichas se comprobaron después con la auditoría de rutas y navegación hecha con OpenCode (Big Pickle).
 
 ## Apartado Explorar: lugares
 
 El apartado Explorar permite descubrir lugares a través de un mapa general y mapas de cada país.
 
 - `lugares.html` muestra el mapa general y enlaza a España, Japón y Reino Unido.
-- `lugares/españa.html`, `lugares/japon.html` y `lugares/reino_unido.html` muestran el mapa de cada país.
-- Para esta entrega habrá una sola chincheta activa por país:
+- `lugares/espana.html`, `lugares/japon.html` y `lugares/reino_unido.html` muestran el mapa de cada país.
+- Para esta entrega hay una sola chincheta activa por país:
   - España: Bilbao.
   - Japón: Kyoto.
   - Reino Unido: Oxford.
-- Las fichas individuales preparadas son `lugares/españa/bilbao.html`, `lugares/japon/kyoto.html` y `lugares/reino_unido/oxford.html`.
-- No se desarrollarán fichas de otras ciudades para esta entrega.
+- Las fichas individuales son `lugares/bilbao.html`, `lugares/kyoto.html` y `lugares/oxford.html`.
+- No se desarrollan fichas de otras ciudades para esta entrega.
 
 Las fichas de lugar mantienen:
 
 - Header y footer comunes.
 - Encabezado con JOMO y subtítulo «Joy of Missing Out, desconectar para conectar».
 - Botón/enlace para volver a Explorar.
-- Imagen mediante `<picture>` con AVIF, WebP y PNG.
+- Imagen mediante `<picture>` con AVIF, WebP y JPG.
 - Tarjeta de información con la estructura de ficha de viaje.
-
-Queda pendiente revisar visualmente las tres fichas y comprobar que Kyoto utiliza la clase modificadora correspondiente, igual que las otras fichas de lugar.
 
 ## Apartado JOMO
 
@@ -151,24 +151,19 @@ Al hacer clic en la libreta se pasa de una imagen a la siguiente. La cubierta ti
 
 ### Formulario de contacto y newsletter
 
-- **Formulario de contacto:** incluye los campos Nombre, Correo y Mensaje, junto con el botón Enviar.
-- **Newsletter:** reutiliza las clases y la estructura de la newsletter de la home.
-
-El apartado está desarrollado, pero queda pendiente comprobar visualmente su comportamiento y adaptación a diferentes tamaños de pantalla.
+- **Formulario de contacto:** incluye los campos Nombre, Correo y Mensaje, junto con el botón Enviar. Todavía no está conectado a ningún servidor, por lo que funciona como demostración de diseño.
+- **Newsletter:** reutiliza las clases y la estructura de la newsletter de la home. Valida el correo y también es una demostración.
 
 ## Revisión responsive
 
-El 20 de diciembre se ha iniciado la revisión responsive de la página de inicio.
+El 20 de diciembre se revisó la adaptación de la home a móvil y escritorio.
 
-El primer ajuste planteado es mostrar los tres apartados principales en una fila horizontal en móvil, en lugar de colocarlos en columna:
+- Los tres apartados principales (Películas y series, Leer y Explorar) se muestran en una fila horizontal en móvil.
+- Los apartados de escritorio y de móvil son dos versiones distintas, y el CSS decide cuál se ve.
+- En escritorio, las imágenes del manifiesto se mueven con el scroll. En móvil se quedan en su sitio y aparecen copias en los apartados.
+- Se redujo el tamaño de la newsletter y del texto del footer en pantallas pequeñas, y se ajustó el espacio de las carátulas de películas y series.
 
-- Películas y series.
-- Leer.
-- Explorar.
-
-Se ha preparado una primera propuesta de CSS para distribuirlos en tres columnas y reducir el tamaño de las imágenes.
-
-**Estado:** pendiente de comprobación y ajuste visual. La revisión responsive continuará paso a paso con el resto de los elementos y páginas.
+El resultado se comprobó visualmente en móvil y escritorio.
 
 ## Estructura del repositorio
 
@@ -182,15 +177,12 @@ jomo_web/
 ├── lugares.html
 ├── jomo.html
 ├── lugares/
-│   ├── españa.html
+│   ├── espana.html
 │   ├── japon.html
 │   ├── reino_unido.html
-│   ├── españa/
-│   │   └── bilbao.html
-│   ├── japon/
-│   │   └── kyoto.html
-│   └── reino_unido/
-│       └── oxford.html
+│   ├── bilbao.html
+│   ├── kyoto.html
+│   └── oxford.html
 ├── ver_cards_info/
 │   ├── anatomia_grey.html
 │   ├── benjamis_button.html
@@ -238,13 +230,14 @@ jomo_web/
 │   ├── book_home.png
 │   ├── compass_home.png
 │   ├── explorar/
+│   ├── jomo/
 │   ├── leer/
-│   ├── sobre/
 │   └── ver/
 ├── prompts/
 │   ├── prompt-ficha-informacion.md
 │   ├── prompt-home.md
 │   ├── promt-bilbao.md
+│   ├── promt-jomo.md
 │   └── promt-leer.md
 ├── skills/
 │   ├── animacion-scroll.md
@@ -265,7 +258,7 @@ jomo_web/
 └── .gitattributes
 ```
 
-**Nota sobre los archivos compartidos:** el proyecto utiliza `css/index.css` como hoja de estilos común y `js/index.js` como archivo JavaScript común. Algunas páginas también cargan scripts específicos, como `biblioteca.js`, `peliculas_cards.js`, `series_cards.js` y `jomo.js`. Conviene revisar cuáles se mantienen en la versión final.
+**Nota sobre los archivos compartidos:** el proyecto utiliza `css/index.css` como hoja de estilos común y `js/index.js` como archivo JavaScript común. Algunas páginas también cargan scripts específicos: `biblioteca.js` (libros), `peliculas_cards.js` y `series_cards.js` (selección de películas y series) y `jomo.js` (JOMO).
 
 El archivo antiguo `js/home.js` se eliminó porque estaba vacío.
 
@@ -282,10 +275,9 @@ El proyecto se desarrolla con ayuda de herramientas de inteligencia artificial, 
 
 | Herramienta | Modelo | Para qué la usé |
 |---|---|---|
-| ChatGPT | GPT-6 | Documentación, revisión del diseño, estructura HTML, CSS, JavaScript, fichas individuales, corrección de rutas relativas y trabajo de los apartados Explorar y JOMO. |
-| Claude | Sonnet 5.5 | Lectura del diseño de Figma y extracción de sus características visuales. |
-| Claude | Modelo no especificado en esta revisión | Revisión y corrección de algunas fichas individuales de libros del apartado Leer. |
-| OpenCode | Big Pickle | Revisión técnica del repositorio (estado de Git, rutas, favicon, estructura HTML/CSS) y propuesta de correcciones/documentación. No modificó archivos ni hizo commits. |
+| ChatGPT | GPT-6 | Documentación, revisión del diseño, estructura HTML, CSS, JavaScript, fichas individuales, corrección de rutas relativas, apartados Explorar y JOMO y ajustes responsive de la home. |
+| Claude | Sonnet 5.5 | Lectura del diseño de Figma y extracción de sus características visuales, revisión y corrección de algunas fichas de libros, y preparación y revisión de la auditoría final del proyecto. |
+| OpenCode | Big Pickle | Auditoría en solo lectura del proyecto: HTML y navegación, CSS, JavaScript, responsive, documentación y Git. No modificó archivos ni hizo commits. |
 
 El detalle de qué IA trabajó en cada sesión está en `PLAN.md`. Los roles y responsabilidades están descritos en `AGENTS.md`.
 
@@ -297,6 +289,7 @@ Los prompts completos y reutilizables están en la carpeta `prompts/`.
 - [prompt-ficha-informacion.md](prompts/prompt-ficha-informacion.md): prompt para crear las fichas individuales.
 - [promt-bilbao.md](prompts/promt-bilbao.md): prompt utilizado para la ficha de Bilbao y el trabajo de Explorar.
 - [promt-leer.md](prompts/promt-leer.md): prompt utilizado para el apartado Leer.
+- [promt-jomo.md](prompts/promt-jomo.md): prompt utilizado para el apartado JOMO.
 
 Algunos fragmentos de mis mensajes que más resultado dieron:
 
@@ -326,10 +319,10 @@ Frases mías que me han funcionado en esta fase:
 - Organización de las rutas relativas para imágenes y recursos.
 - Revisión de los HTML del proyecto y del apartado Explorar (ChatGPT GPT-6).
 - Propuesta de estructura HTML para las fichas de Bilbao y Kyoto, utilizando una plantilla común.
-- Revisión técnica del repositorio con OpenCode (Big Pickle): comprobación de rutas, favicon, `h1` y coherencia de fichas de Explorar.
 - Desarrollo del apartado JOMO: libreta interactiva, formulario de contacto y newsletter.
-- Propuestas de ajustes responsive para la home.
-- Prompts reutilizables para la home y las fichas de información.
+- Propuestas de ajustes responsive para la home, incluida la versión móvil de los apartados.
+- Prompts reutilizables para la home, las fichas de información y los demás apartados.
+- Auditoría de calidad del proyecto con OpenCode (Big Pickle), en solo lectura, y preparación de los mensajes y revisión de sus respuestas con Claude.
 
 ## Cambios hechos manualmente y revisiones
 
@@ -350,8 +343,14 @@ Frases mías que me han funcionado en esta fase:
 - La imagen del libro tenía el `src` vacío (`media/`). Se corrigió en la versión entregada.
 - La primera estructura de la home propuesta no coincidía con el frame «HOME - a» y se rehízo.
 - En las fichas individuales de libros se detectaron rutas relativas incorrectas. Se revisaron y corrigieron para que los recursos pudieran cargarse desde `leer_cards_info/`.
-- Durante la revisión posterior con Claude se corrigieron algunas fichas de libros. Queda pendiente comprobar las demás.
-- En la revisión del 20 de diciembre (OpenCode / Big Pickle), se detectó que `series_card.html` mantiene el favicon antiguo, que `lugares/japon/kyoto.html` necesita comprobar la clase modificadora de ficha, que `peliculas_card.html` y `series_card.html` usan `footer__marca` como enlace y que `skills/rutas-relativas.md` tenía un ejemplo de ruta que no coincide con la ubicación real de `lugares/bilbao.html`.
+- La auditoría con OpenCode (Big Pickle) detectó fallos que corregí yo:
+  - Las 19 fichas de `ver_cards_info/` tenían dos `h1`. Ahora tienen uno.
+  - El footer no era igual en todas las páginas. Ahora lo es.
+  - Cinco imágenes estaban enlazadas como `.jpg` y los archivos reales eran `.jpeg`.
+  - El `alt` de la imagen del hero era un texto provisional.
+  - El `aria-label` del menú no era igual en todas las páginas.
+  - `series_card.html` mantenía el favicon antiguo, `peliculas_card.html` y `series_card.html` usaban `footer__marca` como enlace, y la ficha de Kyoto no tenía la clase de ficha de viaje.
+- La auditoría marcó también un fallo que no lo era: el favicon correcto es `media/favicon_jomo.svg`. El contexto que le di a la IA decía `.jpg` por error.
 
 ### Cambios realizados manualmente por mí
 
@@ -371,8 +370,11 @@ Frases mías que me han funcionado en esta fase:
 - Añadí manualmente clases específicas a los elementos `<picture>` para facilitar la adaptación individual de las imágenes.
 - Añadí manualmente el favicon en las páginas que fui revisando.
 - Ajusté manualmente la estructura y algunos aspectos visuales del formulario de contacto del apartado JOMO.
-- Agrupé el título y el texto del formulario dentro de `.sobre__formulario--texto`.
+- Agrupé el título y el texto del formulario dentro de `.jomo__formulario--texto`.
 - Ajusté visualmente el tamaño de las páginas de la libreta.
+- Apliqué manualmente los cambios de la revisión responsive de la home y los comprobé en móvil y escritorio.
+- Corregí los `h1` duplicados, el footer, las rutas `.jpeg`, el `alt` del hero y el `aria-label` del menú tras la auditoría.
+- Actualicé `README.md`, `PLAN.md`, `AGENTS.md` y `skills/` después de la auditoría.
 - Creo y modifico manualmente los archivos de documentación Markdown (`.md`).
 - Realizo manualmente los commits y los envíos (`push`) al repositorio.
 
@@ -395,17 +397,24 @@ Esta sección recoge mi valoración personal del proceso. La completaré y revis
 
 ## Buenas prácticas aplicadas
 
-- Nombres de archivo sin espacios ni mayúsculas.
+- Nombres de archivo sin espacios, sin tildes y en minúsculas (salvo `README.md`, `PLAN.md` y `AGENTS.md`).
 - Un solo `h1` por página.
 - HTML semántico.
 - Metodología BEM en las clases CSS.
 - Custom properties para centralizar variables de diseño.
 - Sin `!important` y con especificidad baja.
-- Unidades relativas (px solo en media queries).
+- Unidades relativas (px solo en media queries, con unas pocas excepciones anotadas en `skills/css-variables.md`).
 - Imágenes adaptables mediante `<picture>` y formatos optimizados.
-- Metaetiquetas SEO, Open Graph y favicon.
-- Accesibilidad básica: foco visible, atributos ARIA cuando corresponden y respeto de `prefers-reduced-motion`.
+- Metaetiquetas SEO y favicon en todas las páginas. Las etiquetas de Open Graph con la dirección real de la web se completarán al publicar.
+- Accesibilidad básica: foco visible, atributos ARIA cuando corresponden y respeto de `prefers-reduced-motion` en las animaciones principales.
+
+## Limitaciones conocidas
+
+- La newsletter y el formulario de contacto son demostraciones: no envían datos a ningún servidor.
+- Open Graph: las direcciones completas (`og:url` y `og:image`) se añadirán cuando la web esté publicada.
+- `prefers-reduced-motion` está pendiente en la biblioteca de Leer y en los tiempos de espera de la libreta.
+- La paleta se mantiene fiel al Figma aunque el azul claro tiene poco contraste sobre marfil.
 
 ## Cómo ver el proyecto
 
-Abre `index.html` en el navegador o utiliza la extensión Live Server de Visual Studio Code. No necesita instalación de dependencias para visualizar la web.
+Abre `index.html` en el navegador o utiliza la extensión Live Server de Visual Studio Code. No necesita instalación de dependencias. Hace falta conexión a internet para cargar las fuentes y los iconos.

@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Crear las fichas individuales de películas y series manteniendo una estructura visual común.
+Crear las fichas individuales de películas y series manteniendo una estructura visual común. Hay 9 fichas de películas y 10 de series, todas dentro de `ver_cards_info/`.
 
 ## Estructura general
 
@@ -20,14 +20,14 @@ No se debe añadir un enlace de vuelta adicional. La navegación entre película
 
 Cada ficha debe tener:
 
-- Un único `h1` con el título de la obra.
+- Un único `h1` por página, igual en las 19 fichas.
 - Una imagen principal dentro de un elemento `<picture>`.
 - Los datos principales de la obra.
 - Un apartado de sinopsis.
 - Un apartado de valoración personal.
 - Un apartado de opinión personal.
 
-Utilizar encabezados semánticos y mantener las clases con metodología BEM.
+Utilizar encabezados semánticos en orden (`h1`, `h2`) y mantener las clases con metodología BEM.
 
 ## Imágenes
 
@@ -37,7 +37,7 @@ Las imágenes deben utilizar `<picture>` con este orden:
 2. WebP.
 3. Imagen de respaldo.
 
-Las rutas deben ser relativas a la ubicación de cada ficha.
+Las rutas deben ser relativas a la ubicación de cada ficha (suben un nivel: `../media/...`).
 
 Carpeta de imágenes de películas:
 
@@ -47,13 +47,13 @@ Carpeta de imágenes de series:
 
 `media/ver/series/series_card/`
 
-Comprobar que los nombres y extensiones coinciden con los archivos reales.
+Comprobar que los nombres y las extensiones coinciden con los archivos reales. Algunas imágenes de respaldo son `.jpeg` y no `.jpg` (por ejemplo `gilmor`, `oni`, `this_is_us`, `intocable` y `eduardo_manostijeras`).
 
 ## Navegación
 
 La navegación visual debe mantener los botones de películas y series.
 
-Los enlaces deben apuntar a las páginas de selección de cada categoría. Desde las fichas, las rutas deben tener en cuenta que los HTML están dentro de `ver_cards_info/`.
+Los enlaces deben apuntar a las páginas de selección de cada categoría: `../peliculas_card.html` y `../series_card.html`.
 
 ## Contenido
 
