@@ -1,329 +1,319 @@
-# PLAN.md: historial del proyecto
+# AGENTS.md: roles de IA en el proyecto
+
+Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y las reglas que todos deben respetar.
 
-Registro de todo lo que se ha hecho, en orden. Se actualiza al final de cada sesión.
+## Reglas comunes para cualquier IA
 
-## Datos del proyecto
+1. **Antes de empezar**, leer `PLAN.md`, `README.md` y los archivos de `skills/`.
+2. **No modificar archivos directamente:** entregar el código por escrito, indicando el nombre de cada archivo.
+3. Explicar brevemente qué hace cada parte, utilizando un lenguaje sencillo. La persona responsable viene de Bellas Artes y animación 2D y no tiene experiencia previa en programación.
+4. Respetar las buenas prácticas: nombres de archivo sin espacios, mayúsculas ni números; un solo `h1` por página; metodología BEM; custom properties; sin `!important`; unidades relativas (px solo en media queries).
+5. **Al final de cada sesión**, entregar un resumen de 5 líneas con lo realizado y lo que queda pendiente para la siguiente IA.
+6. La persona responsable revisa, corrige y decide el resultado final.
+7. No inventar contenido, rutas, nombres de archivos, valoraciones ni decisiones de diseño. Si falta información, preguntar antes de continuar.
+8. **La documentación Markdown (`.md`) es responsabilidad de la persona responsable:** ella crea, modifica y actualiza manualmente los archivos `.md`. La IA puede proponer textos o indicar qué apartados conviene actualizar, pero no debe modificar esos archivos directamente.
+9. **Los commits y las operaciones de Git son responsabilidad de la persona responsable:** ella realiza manualmente los commits y los envíos al repositorio. La IA puede proporcionar los comandos necesarios y explicar su función, pero no debe ejecutar commits ni modificar el repositorio directamente.
 
-- **Proyecto:** jomo_web, blog personal minimalista de recomendaciones
-- **Asignatura:** Diseño web, PEC 06 (proyecto con IA)
-- **Entrega:** 22 de diciembre de 2026
-- **Diseño en Figma:** [https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1&t=fAv18TbPaaaVSN5n-1](https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1&t=fAv18TbPaaaVSN5n-1)
-- **Repositorio:** [https://github.com/aangelating/jomo_web](https://github.com/aangelating/jomo_web)
+## Reglas de estructura y diseño
 
-## Decisiones tomadas
+### Header y footer
 
-| Decisión | Motivo |
-| --- | --- |
-| CSS plano con custom properties (sin Sass) | Más fácil de entender y revisar sin experiencia previa |
-| Metodología BEM | Requisito del proyecto, clases predecibles |
-| Paleta azul/marfil (#4A88C4, #70B8FC, #FBF7EF, #FFFFFF, #244F78) | Es la del Figma real. La paleta cálida inicial era un error del contexto |
-| Fuentes Instrument Serif, Instrument Sans e Inter (Google Fonts) | Son las del Figma. Timeless Serif descartada |
-| Un CSS y un JS compartidos para todo el proyecto (`css/index.css` y `js/index.js`) | Facilita el mantenimiento y evita duplicar estilos y comportamientos |
-| Imágenes en `media/` dentro de elementos `<picture>` | Requisito mío; permite utilizar distintos formatos de imagen |
-| Mapas en imagen con chinchetas que enlazan a cada país y ciudad | Se planteó Leaflet + OpenStreetMap, pero se descartó. La solución implementada es más sencilla y encaja con el diseño |
-| Mantener el mismo header y footer en todas las páginas | Para conservar una estructura visual común y evitar diferencias entre archivos HTML |
-| Gestión manual de documentación y Git | Yo creo y modifico los archivos `.md` y realizo manualmente los commits y los envíos al repositorio |
-| Fichas de lugares en Explorar | Las fichas de Bilbao, Kyoto y Oxford mantienen encabezado JOMO centrado, `section.ficha.ficha--viaje` y estilos específicos limitados para no afectar a otras fichas |
+- Mantener la misma estructura HTML y el mismo diseño del header y del footer en todas las páginas.
+- Utilizar como referencia el header y el footer de una página ya terminada.
+- No modificar su estructura, clases, contenido ni navegación al crear nuevas páginas, salvo que la responsable del proyecto lo solicite expresamente.
+- Antes de entregar un HTML completo, comprobar que el header y el footer conservan el formato común del proyecto.
+- No introducir variaciones entre páginas por iniciativa propia.
+- Mantener `footer__marca` como `<p>`, no como enlace, salvo indicación expresa.
 
-## Plan por sesiones
+### CSS y JavaScript
 
-- [x] Sesión 1: base del repositorio (Git, documentación)
-- [x] Sesión 2: sistema de diseño (variables, base, header y footer)
-- [x] Sesión 3: Inicio y componente tarjeta
-- [x] Sesión 4: Películas y series, Libros y fichas
-- [x] Sesión 5: Lugares con mapas en imagen y chinchetas
-- [x] Sesión 6: JOMO, animaciones, menú móvil y responsive
-- [ ] Open Graph: pendiente hasta publicar la web (hace falta la URL real)
-- [ ] Sesión 7: revisión manual (en curso) y README final
+- Mantener la organización de archivos compartidos del proyecto.
+- Utilizar `css/index.css` como hoja de estilos común.
+- Utilizar `js/index.js` como archivo JavaScript común.
+- No crear archivos CSS o JS adicionales sin que sea necesario y sin consultarlo previamente.
+- Respetar las custom properties y las clases BEM existentes.
+- Cuando una página o ficha necesite estilos propios, utilizar clases modificadoras para limitar su aplicación y evitar que afecten a otras páginas.
+- Comprobar visualmente los cambios antes de considerarlos terminados.
 
-## Historial
+### Imágenes
 
-> **Nota:** este historial recoge lo que se hizo en cada sesión tal como ocurrió. Algunos nombres cambiaron después: `sobre.html` pasó a `jomo.html`, `lugares/españa/bilbao.html` pasó a `lugares/bilbao.html`, y la ficha `biblioteca_medianoche` corresponde al archivo `leer_cards_info/biblioteca.html`. Leaflet se descartó y los mapas son imágenes con chinchetas.
+- Utilizar elementos `<picture>` para las imágenes.
+- Respetar los nombres de archivo y las rutas proporcionadas.
+- Utilizar los formatos disponibles (AVIF, WebP y PNG/JPG).
+- No sustituir un elemento `<picture>` por un `<img>` aislado.
+- Mantener el orden de los formatos: AVIF, WebP y, por último, PNG o JPG como alternativa.
+- Comprobar que las rutas de las imágenes corresponden a su ubicación real.
 
-### Sesión 1: 18 de diciembre de 2026
+### Rutas relativas
 
-- **IA usada:** Claude Sonnet 5.5.
-- **Qué se hizo:**
-  - Creación de `.gitignore`, `.gitattributes`, `PLAN.md`, `AGENTS.md`, `skills/` y esqueleto del README.
-  - Primera versión de la home con CSS y JS en archivos separados.
-  - Lectura del Figma real (HOME - a).
-  - Creación de un nuevo `index.html`, `index.css` (con `:root`) e `index.js`.
-  - Desarrollo de la animación de imágenes con scroll, puntos al hover, footer en bucle, menú móvil y newsletter.
-- **Revisado y cambiado por mí:**
-  - La IA supuso Timeless Serif y una paleta cálida que no estaban en mi Figma. Lo corregí aportando las fuentes reales.
-  - Detecté y corregí nombres mal escritos (`promts`, `libos.html`).
-  - Renombré `skill` a `skills`.
-  - Eliminé el `home.js` antiguo.
-  - Asigné `home_first.png` y `home_second.png` a las dos fotos del hero.
+- Comprobar la ubicación del archivo HTML antes de proponer o corregir una ruta.
+- Recordar que las rutas relativas se calculan desde la ubicación del HTML.
+- No asumir que una ruta que funciona desde la raíz del proyecto también funciona desde una subcarpeta.
+- Comprobar las rutas de CSS, JavaScript, imágenes y enlaces de navegación.
+- Mantener los nombres de archivo y carpetas exactamente como los proporciona la responsable del proyecto.
+- Antes de entregar una corrección, comprobar que las rutas corresponden a la estructura real del proyecto.
+- No modificar otras partes del HTML cuando la tarea solicitada sea únicamente corregir rutas.
 
-### Sesión 2: 19 de diciembre de 2026
+### Fichas de lugares (Explorar)
 
-**IA utilizada:** ChatGPT — GPT-6.
-**Hora de finalización:** 14:00.
+- Mantener la estructura común aprobada: header, encabezado JOMO, subtítulo, navegación para volver a Explorar, imagen, tarjeta de información y footer.
+- Usar el encabezado con `ver-cards__contenido`, `h1.ver-cards__titulo` (JOMO) y `p.ver-cards__subtitulo`.
+- En las fichas de viaje usar `section.ficha.ficha--viaje` para limitar estilos específicos.
+- Mantener una sola chincheta activa por país en esta entrega.
+- No inventar lugares, rutas, imágenes ni contenido.
 
-#### Qué se hizo
+### Revisión responsive
 
-He terminado el apartado «Ver», con sus páginas de películas y series y las fichas individuales de información.
+- Antes de modificar el responsive, revisar las reglas CSS existentes y su orden.
+- Comprobar si el comportamiento depende de CSS o de JavaScript.
+- No modificar un script que controla otro componente para solucionar un problema de maquetación.
+- No añadir reglas nuevas sin comprobar si entran en conflicto con otras reglas o media queries.
+- Probar la solución en el tamaño de pantalla correspondiente.
+- No considerar resuelto un problema hasta que la responsable confirme que funciona visualmente.
 
-He preparado las fichas de las nueve películas y las diez series. Todas siguen una misma estructura visual y utilizan el diseño de ficha que ya habíamos definido.
+### Revisión y auditoría
 
-Las fichas mantienen:
+- Las auditorías se hacen en modo solo lectura: no se modifican archivos ni se ejecutan comandos de Git que escriban.
+- Cada problema debe llevar evidencia (archivo, línea o salida de un comando). Si algo no se puede comprobar, se marca como NO COMPROBADO.
+- La IA que audita propone los arreglos; la responsable decide cuáles aplica y los aplica manualmente.
 
-- El header y el footer comunes del proyecto.
-- El título JOMO en la zona central.
-- La navegación visual entre películas y series.
-- La imagen de cada película o serie mediante `<picture>`.
-- Los datos principales de cada obra.
-- La sinopsis.
-- La valoración personal mediante estrellas.
+## Agentes
 
-Las imágenes de las fichas se encuentran en:
+### Agente 1: Arquitecta del repositorio
 
-- `media/ver/peliculas/info/`
-- `media/ver/series/series_card/`
+- **Rol:** configurar Git, la documentación y la estructura de carpetas.
+- **Responsabilidades:** `.gitignore`, `.gitattributes`, `PLAN.md`, `AGENTS.md`, `skills/` y esqueleto de `README.md`.
+- **Gestión manual:** la responsable del proyecto crea y modifica los archivos `.md` y realiza manualmente los commits y los envíos al repositorio.
+- **Herramienta usada:** trabajo manual y Claude Sonnet 5.5.
+- **Sesiones:** 1.
 
-Las páginas individuales están dentro de `ver_cards_info/` y utilizan rutas relativas para acceder a los recursos compartidos.
+### Agente 2: Lectora de Figma
 
-#### Revisado y cambiado por mí
+- **Rol:** extraer del diseño real los colores, las tipografías, las medidas y la estructura.
+- **Responsabilidades:** leer el Figma (frames «Guía visual» y «HOME - a») antes de escribir código y corregir posibles suposiciones erróneas.
+- **Herramienta usada:** Claude Sonnet 5.5.
+- **Sesiones:** 1.
 
-- La estructura inicial de navegación no reproducía completamente el diseño de Figma.
-- Faltaba el título JOMO en el centro de la navegación entre películas y series.
-- No quería un enlace de vuelta adicional. Quería conservar los botones visuales de películas y series de la página anterior.
-- El tamaño inicial del título de la ficha era demasiado grande.
+### Agente 3: Sistema de diseño
 
-#### Ajustes incorporados a mi versión
+- **Rol:** traducir el diseño de Figma (PEC 3) a CSS.
+- **Responsabilidades:** variables CSS, reset, tipografía, header y footer con metodología BEM.
+- **Herramienta usada:** Claude Sonnet 5.5.
+- **Sesiones:** 1.
 
-- He mantenido la navegación de películas y series dentro de las fichas.
-- He incorporado JOMO en el centro de esa navegación.
-- He conservado el header y el footer del resto del proyecto.
-- He organizado las imágenes de las fichas en sus carpetas correspondientes.
-- He mantenido la estructura HTML común para las fichas de películas y series.
+### Agente 4: Maquetadora de páginas
 
-#### Pendiente al finalizar esa sesión
+- **Rol:** construir las páginas HTML y sus componentes.
+- **Responsabilidades:** Inicio, películas y series, libros, lugares, JOMO (`jomo.html`), fichas individuales y tarjetas.
+- **Herramienta usada:** Claude Sonnet 5.5 y ChatGPT GPT-6.
+- **Sesiones:** 1, 2, 3, 4, 5 y 20 de diciembre de 2026 (JOMO).
 
-En ese momento quedaban por revisar las rutas relativas, las proporciones visuales, las opiniones personales y algunos ajustes de la home, además de crear las páginas que faltaban. Estas tareas se fueron revisando durante el desarrollo posterior.
+### Agente 5: Interacción con JavaScript
 
-### Sesión 3: 19 de diciembre de 2026
+- **Rol:** añadir comportamiento e interactividad.
+- **Responsabilidades:** menú móvil, animación de las imágenes del manifiesto con el scroll, texto del footer en bucle, validación de la newsletter, selección de tarjetas de películas y series, biblioteca de libros y libreta interactiva de JOMO. Los mapas de Explorar son imágenes con chinchetas que enlazan a otras páginas (Leaflet se planteó y se descartó).
+- **Herramienta usada:** Claude Sonnet 5.5 y ChatGPT GPT-6.
+- **Sesiones:** 1, 2, 3 y 20 de diciembre de 2026 (JOMO y responsive).
 
-**IA utilizada:** ChatGPT — GPT-6.
-**Hora de finalización:** 17:00.
+### Agente 6: Revisora de calidad
 
-#### Trabajo realizado
+- **Rol:** comprobar que se cumplen las buenas prácticas y los requisitos de la PEC, sin modificar archivos.
+- **Responsabilidades:** validar HTML, revisar BEM, responsive, Open Graph, accesibilidad básica, rutas, favicon, coherencia estructural, documentación y Git.
+- **Herramienta usada:** OpenCode (Big Pickle), en modo solo lectura.
+- **Sesiones:** 20 de diciembre de 2026 (revisión técnica puntual y auditoría por fases).
 
-He terminado el apartado Leer, que incluye:
+### Agente 7: Revisora de fichas de información
 
-- La biblioteca de libros.
-- Las tarjetas de información de los libros.
-- Las fichas individuales de cada libro.
+- **Rol:** revisar y corregir detalles de las fichas individuales.
+- **Responsabilidades:** comprobar y corregir aspectos de las fichas de información de los libros, respetando la estructura común y las rutas del proyecto.
+- **Herramienta usada:** Claude Sonnet 5.5.
+- **Sesiones:** 4.
 
-También se ha realizado una revisión de los archivos HTML de las fichas individuales para corregir las rutas relativas de los recursos.
+### Agente 8: Coordinadora de la auditoría
 
-#### Errores detectados por mí
+- **Rol:** preparar y revisar la auditoría de calidad del proyecto.
+- **Responsabilidades:** redactar los mensajes por fases para OpenCode (Big Pickle), revisar sus respuestas, detectar fallos o datos erróneos en ellas y proponer el texto de las correcciones de documentación para que la responsable los aplique manualmente.
+- **Herramienta usada:** Claude Sonnet 5.5.
+- **Sesiones:** 20 de diciembre de 2026 (auditoría).
 
-- La IA supuso que la tipografía utilizada en el diseño era Timeless Serif. Sin embargo, mi diseño de Figma utiliza Instrument Serif, Instrument Sans e Inter.
-- Detecté que la IA cambiaba en distintas ocasiones el formato del header y del footer entre diferentes archivos HTML. Tuve que señalar que ambos debían mantener la misma estructura y diseño común en todas las páginas.
+## Sesiones de trabajo
 
-#### Errores detectados por la IA y revisados por mí
+> **Nota:** esta sección recoge lo que se hizo en cada sesión tal como ocurrió. Algunos nombres cambiaron después: `sobre.html` pasó a `jomo.html`, `lugares/españa/bilbao.html` pasó a `lugares/bilbao.html`, y la ficha `biblioteca_medianoche` corresponde al archivo `leer_cards_info/biblioteca.html`. Leaflet se descartó y los mapas son imágenes con chinchetas.
 
-Al revisar el diseño real de Figma se detectaron varias diferencias respecto al contexto inicial:
+### Sesión del 19 de diciembre de 2026: apartado Ver
 
-- La paleta real utiliza azul y marfil, no los tonos cálidos que se habían supuesto inicialmente.
-- En mi HTML faltaban los scripts y las fuentes.
-- La imagen del libro tenía el atributo `src` vacío.
-
-#### Cambios realizados manualmente por mí
-
-- He preparado las imágenes de las portadas de los libros para utilizarlas en el apartado Leer.
-- He añadido las direcciones y rutas de los archivos HTML que he creado para las fichas individuales de los libros.
-
-#### Cambios de diseño que solicité
-
-- Sustituir los puntos del efecto hover por una mancha difuminada.
-- Mantener un único archivo CSS y un único archivo JS compartidos para todo el proyecto.
-- Recibir los archivos completos para poder copiarlos, revisarlos y adaptarlos.
-- Mantener el mismo formato de header y footer en todos los archivos HTML, sin introducir cambios de estructura o diseño entre páginas.
-
-#### Correcciones realizadas con IA
-
-- He utilizado ChatGPT para revisar las rutas relativas de los HTML de las fichas individuales de los libros.
-- Se han corregido las rutas que apuntaban a una ubicación incorrecta de los recursos.
-- Se han adaptado las rutas del CSS, JavaScript, imágenes y enlaces a otras páginas para que funcionen desde la carpeta `leer_cards_info/`.
-- Se ha mantenido la estructura de las fichas, sin modificar su diseño ni el contenido de los libros.
-
-#### Correcciones realizadas manualmente en el repositorio
-
-He corregido los siguientes nombres:
-
-- `promts` → `prompts`
-- `libos.html` → `libros.html`
-- `skill` → `skills`
-- `nombre_archivos.md` → `nombres-archivos.md`
-- `animaciones_scroll.md` → `animacion-scroll.md`
-- `agents.md` → `AGENTS.md`
-- `plan.md` → `PLAN.md`
-
-También he eliminado el archivo antiguo `js/home.js` y he asignado `home_first.png` y `home_second.png` a las dos fotografías del hero.
-
-#### Gestión manual de documentación y control de versiones
-
-La documentación Markdown (`.md`) es responsabilidad mía. Creo, modifico y actualizo manualmente archivos como `README.md`, `PLAN.md` y `AGENTS.md`. Las IA pueden proponer textos y contenidos, pero yo decido qué incorporar.
-
-También realizo manualmente las operaciones de Git, incluidos los commits y los envíos (`push`) al repositorio de GitHub. Las IA pueden proporcionarme los comandos y explicarme cómo utilizarlos, pero no realizan estas operaciones.
-
-#### Estado al finalizar la sesión
-
-El apartado Leer está terminado. La biblioteca y las fichas individuales de información de los libros están completadas. También se han corregido las rutas relativas de los HTML de las fichas.
-
-No quedan tareas pendientes en este apartado.
-
-### Sesión 4: 19 de diciembre de 2026
-
-**IA utilizadas:** ChatGPT — GPT-6 y Claude Sonnet 5.5.
-**Hora de finalización:** 22:00.
-
-#### Trabajo realizado
-
-He terminado el apartado Explorar y la preparación de las imágenes de `media/` para las tarjetas de información.
-
-Durante esta sesión he trabajado en la ficha individual de Bilbao, tomando como referencia la estructura HTML de las fichas de libros.
-
-La ficha de Bilbao mantiene:
-
-- El header y el footer comunes del proyecto.
-- El título central JOMO.
-- El subtítulo «Joy of Missing Out, desconectar para conectar».
-- La imagen principal de Bilbao.
-- La información de la ciudad.
-- Los apartados «Sitios que visitar» y «Sitios donde comer».
-
-También he preparado una propuesta de distribución para los contenidos de la ficha:
-
-- Imagen en el lado izquierdo.
-- Información en el lado derecho.
-- Nombre de la ciudad como título.
-- País Vasco como subtítulo más pequeño y azul.
-- Textos justificados.
-- Dos columnas para los lugares que visitar y los sitios donde comer.
-- Una línea fina azul para separar ambas columnas.
-
-Además, he utilizado Claude para revisar y corregir algunos detalles de las fichas de información de los libros ubicadas en `leer_cards_info/`.
-
-Las fichas revisadas hasta ahora son:
-
-- `alquimista`
-- `archivos_disney`
-- `biblioteca_medianoche`
-- `canciones_paula`
-
-Queda pendiente revisar las demás fichas de libros.
-
-#### Errores detectados por mí
-
-- Detecté que la primera propuesta de la imagen de navegación no respetaba el sistema de imágenes del proyecto.
-- Señalé que todas las imágenes debían mantener el elemento `<picture>` con sus tres formatos: AVIF, WebP y PNG.
-- Corregí la ubicación de la imagen de navegación para que utilizara la carpeta `media/explorar/`.
-
-#### Cambios realizados manualmente por mí
-
-- He actualizado la ruta de la imagen de navegación a `media/explorar/`.
-- He incorporado los formatos AVIF, WebP y PNG para la imagen de navegación.
-- He revisado el HTML de Bilbao y he proporcionado la versión actualizada sobre la que continuar trabajando.
-- He mantenido las rutas de las imágenes de Bilbao dentro de `media/explorar/españa/`.
-
-#### Cambios de diseño que solicité
-
-- Mantener el header y el footer iguales a los del resto de páginas.
-- Mantener JOMO y su subtítulo central.
-- Separar visualmente «Bilbao» y «País Vasco».
-- Mostrar «País Vasco» más pequeño y en azul.
-- Justificar los textos normalmente.
-- Colocar «Sitios que visitar» y «Sitios donde comer» en dos columnas.
-- Separar los apartados mediante una línea fina del azul del proyecto.
-- Hacer más grande la imagen lateral.
-- Ampliar únicamente los contenedores de los lugares, sin agrandar el resto de la información.
-
-#### Correcciones y propuestas realizadas con ChatGPT
-
-- Se ha preparado el HTML de la ficha de Bilbao.
-- Se han adaptado las rutas relativas al archivo `lugares/españa/bilbao.html`.
-- Se han propuesto estilos CSS específicos para la ficha de lugares.
-- Se ha propuesto una distribución en dos columnas para los apartados de lugares.
-- Se ha propuesto una adaptación responsive para pantallas pequeñas.
-- Se ha propuesto ampliar la anchura de los contenedores de los lugares sin modificar el tamaño de la imagen ni de la introducción.
-
-#### Correcciones realizadas con Claude
-
-- Se han revisado y corregido algunos detalles de las fichas individuales de libros de `leer_cards_info/`.
-- Las fichas corregidas hasta ahora son `alquimista`, `archivos_disney`, `biblioteca_medianoche` y `canciones_paula`.
-- Queda pendiente revisar el resto de las fichas.
-
-#### Estado al finalizar la sesión
-
-He terminado el apartado Explorar y la preparación de las imágenes de `media/` para las tarjetas de información.
-
-La ficha de Bilbao tiene preparada su estructura HTML y una primera propuesta de estilos CSS. Queda revisar visualmente los tamaños y la distribución de los contenedores para confirmar que el resultado coincide con el diseño que quiero.
-
-Las cuatro fichas de libros indicadas anteriormente han recibido correcciones con Claude. La revisión de las demás fichas de `leer_cards_info/` sigue pendiente.
-
-### Sesión 5: 20 de diciembre de 2026
-
-**IA utilizada:** ChatGPT — GPT-6 y OpenCode — Big Pickle.
-**Hora de finalización:** 02:30 (revisión con ChatGPT finalizada a la 01:30).
-
-#### Trabajo realizado
-
-- He revisado todos los HTML del proyecto.
-- He revisado el apartado Explorar y las fichas individuales de lugares.
-- He preparado la ficha HTML de Kyoto utilizando Bilbao como plantilla.
-- En una revisión técnica posterior con OpenCode (Big Pickle), se comprobó el estado de Git, las rutas, los favicon, los `h1` y la coherencia del apartado Explorar.
-
-#### Cambios realizados manualmente por mí
-
-- He añadido manualmente JOMO y su subtítulo en las fichas de lugares, utilizando las clases comunes `ver-cards__contenido`, `ver-cards__titulo` y `ver-cards__subtitulo` para mantener el centrado.
-- He añadido manualmente clases específicas a los elementos `<picture>` para facilitar la adaptación individual de las imágenes.
-- He añadido manualmente el favicon en las páginas que he ido revisando.
-- He eliminado `js/home.js` porque estaba vacío.
-
-#### Problemas detectados por mí
-
-- Detecté que había que revisar la coherencia de los HTML del apartado Explorar y de las fichas de lugares.
-- Detecté que algunas páginas necesitaban ajustes manuales de encabezado, imagen y favicon durante la revisión.
-
-#### Problemas detectados por la IA y revisados por mí
-
-- En una revisión técnica posterior (OpenCode / Big Pickle, sin modificar archivos), se detectó que `series_card.html` mantiene el favicon antiguo (`media/favicon.png`) en vez de `media/favicon_jomo.svg`.
-- Se detectó que `lugares/kyoto.html` no incluye la clase `ficha--viaje` en la sección principal (Bilbao y Oxford sí).
-- Se detectó que `sobre.html` no tiene `h1` y su `<main>` está vacío.
-- Se detectó que `peliculas_card.html` y `series_card.html` usan `footer__marca` como enlace en lugar de `<p>`.
-- Se detectó que `skills/rutas-relativas.md` incluye un ejemplo de ruta que no coincide con la ubicación real de `lugares/bilbao.html`.
-- Se detectó que `css/index.css` necesita una corrección para evitar que los estilos de ficha de viaje afecten a otras fichas y para revisar variables/duplicados (corrección propuesta en chat, no aplicada).
-
-#### Estado al finalizar la sesión
-
-El apartado Explorar tiene mapa general, mapas de país (España, Japón y Reino Unido) y fichas de Bilbao, Kyoto y Oxford preparadas. Queda revisar detalles de coherencia y hacer una revisión visual.
-
-#### Pendiente (estado a 20 de diciembre de 2026)
-
-- [x] Añadir `ficha--viaje` en `lugares/kyoto.html`.
-- [x] Corregir el favicon de `series_card.html` (`media/favicon_jomo.svg`).
-- [x] Cambiar `footer__marca` a `<p>` en `peliculas_card.html` y `series_card.html`.
-- [x] Sustituir `sobre.html` por `jomo.html` (contenido y `h1` incluidos).
-- [x] Rellenar el `alt` de las imágenes de la home.
-- [x] Un solo `h1` por página.
-- [x] Animaciones, menú móvil y responsive revisados visualmente en móvil y escritorio.
-- [x] Todos los HTML dados por terminados. Solo se tocan para correcciones.
-- [ ] Revisar la home contra el Figma (posición del texto del footer y tamaños).
-- [ ] Aplicar y revisar visualmente la corrección de `css/index.css` propuesta en chat.
-- [ ] Añadir las URL de Open Graph cuando la web esté publicada.
-- [ ] Realizar la revisión manual final y actualizar el README.
-
-### Sesión del 20 de diciembre de 2026: apartado JOMO y revisión responsive
-
-**IA utilizada:** ChatGPT — GPT-6.
+**Agente utilizado:** ChatGPT GPT-6.
 
 **Herramienta:** ChatGPT, mediante conversación.
 
-#### Trabajo realizado
+**Hora de finalización:** 14:00.
+
+**Tareas realizadas:**
+
+- Preparación del HTML de las fichas individuales de películas.
+- Preparación del HTML de las fichas individuales de series.
+- Adaptación de la estructura de las fichas a partir del HTML de referencia de Benjamin Button.
+- Organización de las rutas relativas de imágenes y recursos.
+- Mantenimiento de la navegación visual entre películas y series.
+- Preparación de una estructura común para las fichas de información.
+
+**Forma de trabajo:**
+
+La IA proporciona el código en el chat. La responsable del proyecto lo revisa, realiza los ajustes que considera necesarios y decide qué incorporar. No se modifican archivos directamente.
+
+### Sesión del 19 de diciembre de 2026: apartado Leer
+
+**Agente utilizado:** ChatGPT GPT-6.
+
+**Herramienta:** ChatGPT, mediante conversación.
+
+**Hora de finalización:** 17:00.
+
+**Tareas realizadas:**
+
+- Desarrollo del apartado Leer.
+- Preparación de la biblioteca de libros.
+- Preparación de las tarjetas de información.
+- Creación de las fichas individuales de los libros.
+- Adaptación de las fichas a partir de una estructura HTML de referencia.
+- Mantenimiento de la estructura común de las páginas.
+- Revisión de los HTML de las fichas individuales.
+- Corrección de las rutas relativas para acceder correctamente a los recursos compartidos desde la carpeta `leer_cards_info/`.
+- Adaptación de las rutas de CSS, JavaScript, imágenes y enlaces a otras páginas.
+
+**Cambios realizados manualmente por la responsable del proyecto:**
+
+- Preparación de las imágenes de las portadas de los libros.
+- Incorporación de las direcciones y rutas de los archivos HTML creados para las fichas individuales.
+
+**Incidencias detectadas durante el trabajo:**
+
+- La IA modificó en distintas ocasiones el formato del header y del footer entre diferentes archivos HTML. La responsable del proyecto señaló que ambos debían conservar la misma estructura y diseño en todas las páginas.
+- Se establece como regla común mantener el header y el footer sin modificaciones, salvo petición expresa de la responsable del proyecto.
+- Se detectaron errores en las rutas relativas de las fichas individuales. Se revisaron y corrigieron para que los archivos pudieran acceder a los recursos desde su ubicación dentro de `leer_cards_info/`.
+
+**Forma de trabajo:**
+
+La IA entrega los HTML completos en el chat para que la responsable del proyecto pueda copiarlos, revisarlos y adaptarlos. La IA no modifica directamente los archivos.
+
+**Estado al finalizar la sesión:**
+
+El apartado Leer está terminado. La biblioteca y las fichas individuales de información están completadas. También se han corregido las rutas relativas de los HTML de las fichas.
+
+No quedan tareas pendientes en este apartado.
+
+### Sesión del 19 de diciembre de 2026: apartado Explorar y revisión de fichas
+
+**Agentes utilizados:** ChatGPT GPT-6 y Claude Sonnet 5.5.
+
+**Herramientas:** ChatGPT y Claude, mediante conversación.
+
+**Hora de finalización:** 22:00.
+
+**Tareas realizadas con ChatGPT GPT-6:**
+
+- Preparación del HTML de la ficha de Bilbao.
+- Propuesta de estilos CSS específicos para fichas de lugares.
+- Adaptación de la distribución de los apartados de información.
+- Preparación de imágenes para las tarjetas de información.
+- Adaptación de las rutas relativas al archivo `lugares/españa/bilbao.html`.
+
+**Tareas realizadas con Claude:**
+
+- Revisión y corrección de algunos detalles de las fichas individuales de libros ubicadas en `leer_cards_info/`.
+- Fichas revisadas hasta ahora:
+  - `alquimista`
+  - `archivos_disney`
+  - `biblioteca_medianoche`
+  - `canciones_paula`
+
+Queda pendiente revisar las demás fichas.
+
+**Cambios realizados manualmente por la responsable del proyecto:**
+
+- Actualización de la ruta de la imagen de navegación a `media/explorar/`.
+- Incorporación de los formatos AVIF, WebP y PNG para la imagen de navegación.
+- Revisión del HTML de Bilbao y preparación de una versión actualizada.
+- Mantenimiento de las rutas de las imágenes de Bilbao dentro de `media/explorar/españa/`.
+
+**Incidencias detectadas durante el trabajo:**
+
+- La primera propuesta de la imagen de navegación no respetaba el sistema de imágenes del proyecto.
+- La responsable del proyecto señaló que todas las imágenes debían mantener el elemento `<picture>` con sus tres formatos: AVIF, WebP y PNG.
+- Se recordó la importancia de comprobar las rutas relativas según la ubicación de cada HTML.
+- Se estableció que los estilos específicos de cada ficha deben limitarse mediante clases modificadoras para evitar cambios no deseados en otras páginas.
+
+**Forma de trabajo:**
+
+Las IA proponen y entregan el código en el chat. La responsable del proyecto lo revisa, adapta y copia manualmente. Las IA no modifican directamente los archivos del repositorio.
+
+La responsable del proyecto realiza manualmente los cambios en Markdown y las operaciones de Git.
+
+**Reglas nuevas:**
+
+- Mantener el sistema `<picture>` con AVIF, WebP y PNG.
+- Respetar las rutas relativas según la ubicación de cada HTML.
+- No modificar el header ni el footer comunes sin autorización.
+- Limitar los estilos específicos de una ficha mediante clases modificadoras para evitar cambios en otras páginas.
+- Comprobar los cambios visualmente antes de considerarlos terminados.
+
+**Estado al finalizar la sesión:**
+
+La ficha de Bilbao tiene preparada su estructura HTML y una primera propuesta de estilos CSS. Queda revisar visualmente los tamaños y la distribución de los contenedores.
+
+Claude ha revisado y corregido algunos detalles de cuatro fichas de libros. Queda pendiente revisar las demás fichas de `leer_cards_info/`.
+
+### Sesión del 20 de diciembre de 2026: revisión de Explorar y HTML
+
+**Agente utilizado:** Agente 4 (Maquetadora de páginas) / revisión de HTML.
+
+**Herramienta:** ChatGPT — GPT-6.
+
+**Hora de finalización:** 01:30.
+
+**Tareas realizadas:**
+
+- Revisión de todos los HTML.
+- Revisión del apartado Explorar y de las fichas individuales de lugares.
+- Preparación del HTML de Kyoto utilizando Bilbao como plantilla.
+
+**Cambios realizados manualmente por la responsable del proyecto:**
+
+- Añadió manualmente JOMO y su subtítulo en las fichas de lugares, utilizando las clases comunes `ver-cards__contenido`, `ver-cards__titulo` y `ver-cards__subtitulo`.
+- Añadió manualmente clases específicas a los elementos `<picture>` para facilitar la adaptación individual de las imágenes.
+- Añadió manualmente el favicon en las páginas que fue revisando.
+- Eliminó `js/home.js` porque estaba vacío.
+
+**Forma de trabajo:**
+
+La IA entregó propuestas y código en el chat. La responsable del proyecto revisó, adaptó y copió manualmente. No se modificaron archivos directamente.
+
+### Sesión del 20 de diciembre de 2026: revisión técnica puntual (OpenCode)
+
+**Agente utilizado:** Agente 6 (Revisora de calidad).
+
+**Herramienta:** OpenCode — Big Pickle.
+
+**Hora de finalización:** 02:30.
+
+**Tareas realizadas:**
+
+- Revisión del estado de Git desde el último commit (solo comandos de consulta).
+- Comprobación de rutas locales, favicon, `h1` y estructura común en HTML.
+- Revisión de coherencia del apartado Explorar (Bilbao, Kyoto y Oxford).
+- Propuesta de correcciones en chat (HTML/CSS/documentación), sin modificar archivos.
+
+**Forma de trabajo:**
+
+No se modificaron archivos ni se ejecutaron comandos Git de escritura. La responsable del proyecto decide qué incorporar.
+
+### Sesión del 20 de diciembre de 2026: apartado JOMO y revisión responsive
+
+**Agente utilizado:** Agente 4 (Maquetadora de páginas).
+
+**Herramienta:** ChatGPT — GPT-6.
+
+**Trabajo realizado:**
 
 - Desarrollo del apartado JOMO en `jomo.html`, anteriormente llamado `sobre.html`.
 - Preparación de la libreta interactiva con cuatro imágenes: cubierta, página A, página B y contraportada.
@@ -334,50 +324,48 @@ El apartado Explorar tiene mapa general, mapas de país (España, Japón y Reino
 - Inicio de la revisión responsive de la página de inicio.
 - Revisión del movimiento de las imágenes del manifiesto mediante el scroll.
 
-#### Cambios realizados manualmente por mí
+**Cambios realizados manualmente por la responsable del proyecto:**
 
 - Ajuste de la estructura del formulario de contacto.
 - Agrupación del título y el texto del formulario en `.jomo__formulario--texto`.
 - Ajustes visuales del tamaño de las páginas de la libreta.
 - Revisión de las propuestas de código y detección de problemas visuales.
 
-#### Revisión responsive de la home
+**Revisión responsive de la home:**
 
-Se ha comenzado a revisar la adaptación de `index.html` a dispositivos móviles.
+Se comenzó a revisar la adaptación de `index.html` a dispositivos móviles.
 
-El primer ajuste solicitado ha sido colocar los tres apartados de la home en una fila horizontal, en lugar de mostrarlos en columna:
+El primer ajuste solicitado fue colocar los tres apartados de la home en una fila horizontal, en lugar de mostrarlos en columna:
 
 - Películas y series.
 - Leer.
 - Explorar.
 
-Se ha preparado una primera propuesta de CSS para mostrar los tres apartados en tres columnas y reducir el tamaño de sus imágenes.
+La primera propuesta de CSS para mostrar los tres apartados en tres columnas no funcionó, según indicó la responsable del proyecto. Se replanteó en la sesión siguiente.
 
-#### Incidencias y tareas pendientes en ese momento
+**Incidencia detectada en ese momento:**
 
-- Continuar la revisión responsive de la home, paso a paso.
-- Comprobar el tamaño de las imágenes y los títulos de los apartados en pantallas pequeñas.
-- Revisar el comportamiento de los elementos generados mediante JavaScript en `.apartado__destino`.
-- Continuar ajustando el movimiento de las imágenes del manifiesto para retrasar su inicio y hacerlo más lento.
-- Revisar el responsive del resto de páginas.
-- Comprobar visualmente los cambios tanto en móvil como en escritorio.
+- Antes de proponer otra solución había que revisar el HTML, CSS y JavaScript relacionados con `.apartados`, `.apartados__lista`, `.apartado` y `.apartado__destino`.
+- No se debía modificar el JavaScript del manifiesto para resolver este problema sin comprobar antes qué código controla los apartados.
 
-#### Forma de trabajo
+**Estado al finalizar la sesión:**
 
-La IA entrega las propuestas y el código en el chat. La responsable del proyecto revisa, adapta y aplica manualmente los cambios.
+El apartado JOMO está desarrollado, incluida la libreta interactiva, el formulario de contacto y la newsletter. La revisión responsive de la home estaba iniciada y se continuó en la sesión siguiente.
 
-No se modifican archivos directamente ni se realizan operaciones de Git. La responsable del proyecto mantiene el control de los cambios y decide qué incorporar.
+**Forma de trabajo:**
 
-### Revisión responsive de la home: 20 de diciembre de 2026
+La IA entrega las propuestas y el código en el chat. La responsable del proyecto revisa, adapta y aplica manualmente los cambios. No se modifican archivos directamente ni se realizan operaciones de Git.
 
-**IA utilizada:** ChatGPT — GPT-6.
+### Sesión del 20 de diciembre de 2026: revisión responsive de la home
+
+**Agente utilizado:** Agente 4 (Maquetadora de páginas) y Agente 5 (Interacción con JavaScript).
+
+**Herramienta:** ChatGPT — GPT-6.
 
 **Archivos revisados:** `index.html`, `css/index.css` y `js/index.js`.
 
-#### Trabajo realizado
+**Trabajo realizado:**
 
-- Inicio de la revisión responsive de la página de inicio.
-- Revisión de la sección de apartados para mostrar las tres opciones en una fila horizontal en móvil: Películas y series, Leer y Explorar.
 - Detección de que las imágenes del manifiesto solo aparecen una vez en el HTML y se desplazan mediante JavaScript hacia los apartados.
 - Planteamiento de una segunda versión de los apartados para móvil, con destinos independientes para las imágenes (atributo `data-destino-movil`).
 - Preparación de CSS para mostrar los apartados originales en escritorio y los nuevos en móvil.
@@ -385,51 +373,62 @@ No se modifican archivos directamente ni se realizan operaciones de Git. La resp
 - Comportamiento definido: en escritorio, las imágenes originales mantienen su movimiento; en móvil, permanecen en su sitio y las copias aparecen en los apartados inferiores.
 - Ajustes adicionales: reducir la newsletter, ampliar el espacio de las carátulas de películas y series, eliminar el desplazamiento lateral de las carátulas seleccionadas en móvil y reducir el texto del footer en pantallas pequeñas.
 
-#### Estado
+**Cambios realizados manualmente por la responsable del proyecto:**
 
-La IA entregó las propuestas en el chat. Los cambios los revisé y apliqué yo manualmente. Comprobado visualmente en móvil y escritorio: por ahora se ve bien.
+- Revisión y aplicación manual de las propuestas de HTML, CSS y JavaScript.
+- Comprobación visual en móvil y escritorio: por ahora se ve bien.
 
-#### Forma de trabajo
+**Forma de trabajo:**
 
-La IA proporciona las propuestas de código en el chat. Yo reviso, adapto y aplico manualmente los cambios. No se modifican archivos directamente ni se realizan operaciones de Git.
+La IA entrega las propuestas y el código en el chat. La responsable del proyecto revisa, adapta y aplica manualmente los cambios. No se modifican archivos directamente ni se realizan operaciones de Git.
 
-### Auditoría y revisión de calidad: 20 de diciembre de 2026
+### Sesión del 20 de diciembre de 2026: auditoría y revisión de calidad
 
-**IA utilizadas:** Claude Sonnet 5.5 y OpenCode — Big Pickle.
+**Agentes utilizados:** Agente 8 (Coordinadora de la auditoría) y Agente 6 (Revisora de calidad).
 
-#### Trabajo realizado
+**Herramientas:** Claude Sonnet 5.5 y OpenCode — Big Pickle.
 
-- Claude preparó los mensajes de auditoría por fases y revisó las respuestas de OpenCode (Big Pickle).
-- OpenCode (Big Pickle) auditó el proyecto en modo solo lectura, sin modificar archivos ni hacer operaciones de Git:
+**Tareas realizadas:**
+
+- Claude preparó los mensajes de auditoría por fases y revisó las respuestas de OpenCode.
+- OpenCode (Big Pickle) auditó el proyecto en modo solo lectura:
   - Fase 1: HTML y navegación (42 páginas) y una re-revisión posterior.
   - Fase 2: CSS, JavaScript y responsive (revisión estática, sin navegador).
   - Fase 3: documentación (README, PLAN, AGENTS, skills y prompts).
   - Fase 4: Git y entrega (pendiente de resultado).
 
-#### Problemas detectados por la IA y corregidos por mí
+**Cambios realizados manualmente por la responsable del proyecto:**
 
-- Las 19 fichas de `ver_cards_info/` tenían dos `h1`. Ahora tienen uno.
-- El footer era distinto entre páginas. Ahora es el mismo.
-- Cinco imágenes enlazadas como `.jpg` eran `.jpeg`. Corregidas.
-- El `alt` de la imagen del hero era un texto provisional. Actualizado.
-- El `aria-label` del menú no era igual en todas las páginas. Unificado.
-- El favicon correcto es `media/favicon_jomo.svg`. El contexto inicial de la auditoría decía `.jpg` por error y por eso se había marcado como fallo.
-- `.DS_Store` está incluido en `.gitignore`.
+- Corrección de los `h1` duplicados en las fichas, del footer, de las rutas `.jpeg`, del `alt` del hero y del `aria-label` del menú.
+- Confirmación de que el favicon correcto es `media/favicon_jomo.svg`.
+- Actualización manual de `PLAN.md` y `AGENTS.md`.
 
-#### Detectado y pendiente de decidir o aplicar
+**Incidencias detectadas durante el trabajo:**
 
-- El formulario de contacto de `jomo.html` no tiene JavaScript que muestre una confirmación al enviar.
-- `prefers-reduced-motion` no se respeta en la biblioteca de Leer ni en la libreta de JOMO.
-- Hay 10 `console.log` de depuración en `js/peliculas_cards.js` y `js/series_cards.js`.
-- Hay colores y medidas en `px` fuera de `:root` y de las media queries en `css/index.css`.
-- Las zonas táctiles de las chinchetas y de algunos campos de formulario son pequeñas.
-- Los JPG de Kyoto y Oxford pesan 11 MB cada uno. Decido no tocarlos: no superan el límite de GitHub.
-- Open Graph y `[URL-DE-TU-WEB]`: pendiente de publicar la web.
+- El contexto inicial de la auditoría indicaba el favicon como `.jpg` por error. La responsable lo corrigió y el fallo dejó de contar.
+- La primera respuesta de Big Pickle mezclaba conteos y gravedades. Se pidió verificar cada conteo con un comando y separar un problema por fila.
 
-#### Estado
+**Forma de trabajo:**
 
-Todos los HTML están terminados. Estoy en la fase de revisión. Quedan el README final, las URL de Open Graph y, si da tiempo, las mejoras detectadas en la Fase 2.
+La IA audita y propone. La responsable del proyecto decide qué se corrige, aplica los cambios manualmente y realiza los commits y los envíos. No se modificaron archivos ni se hicieron operaciones de Git desde la IA.
 
-#### Forma de trabajo
+## Forma de trabajo con IA
 
-La IA audita y propone. Yo decido qué se corrige, aplico los cambios manualmente y hago los commits y los push.
+La IA debe:
+
+- Leer primero la documentación y las reglas del proyecto.
+- Utilizar los archivos existentes como referencia antes de proponer cambios.
+- Respetar el diseño original de Figma.
+- Entregar los archivos completos cuando se solicite código HTML, CSS o JavaScript.
+- Indicar el nombre y la ubicación de cada archivo.
+- Explicar brevemente las partes importantes del código.
+- Mantener la coherencia visual y estructural entre todas las páginas.
+- Comprobar las rutas relativas según la ubicación de cada HTML.
+- Mantener los elementos `<picture>` y los formatos de imagen disponibles.
+- Limitar los estilos específicos mediante clases modificadoras cuando corresponda.
+- Recomendar una comprobación visual antes de dar por terminado un cambio.
+- No modificar directamente los archivos del repositorio.
+- No crear ni modificar directamente los archivos de documentación Markdown (`.md`). Puede proporcionar el contenido completo para que la responsable lo revise y lo incorpore manualmente.
+- No realizar commits, `push` ni otras operaciones de Git. Puede explicar los pasos y proporcionar los comandos para que la responsable los ejecute manualmente.
+
+La responsable del proyecto debe poder entender, revisar y adaptar todo el código antes de incorporarlo.
