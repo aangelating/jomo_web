@@ -12,11 +12,16 @@
     content="Los archivos de Walt Disney: un recorrido visual por la historia y el proceso creativo de la animación Disney."
   >
 
-  <link rel="icon" href="../../media/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Los archivos de Walt Disney · JOMO">
+  <meta property="og:description" content="Los archivos de Walt Disney: un recorrido visual por la historia y el proceso creativo de la animación Disney.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="[URL-DE-TU-WEB]/fichas/archivos-disney.html">
+  <meta property="og:image" content="[URL-DE-TU-WEB]/media/leer/leer_cover/archivos_disney.jpg">
+
+  <link rel="icon" href="../media/favicon_jomo.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif&display=swap"
     rel="stylesheet"
@@ -30,13 +35,17 @@
 <body>
 
   <!-- HEADER -->
-
   <header class="header">
     <div class="header__inner">
 
       <a class="header__logo" href="../index.html">JOMO</a>
 
-      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <button
+        class="header__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
         Menú
       </button>
 
@@ -54,35 +63,50 @@
   </header>
 
   <!-- CONTENIDO PRINCIPAL -->
-
   <main id="contenido">
 
-    <section class="ficha">
+    <article class="ficha">
 
-      <p class="ver-cards__titulo">JOMO</p>
+      <!-- MARCA Y SUBTÍTULO (no es h1: el título de la página es el del libro) -->
+      <div class="ver-cards__contenido">
+        <p class="ver-cards__titulo">JOMO</p>
+        <p class="ver-cards__subtitulo">
+          Joy of Missing Out, desconectar para conectar
+        </p>
+      </div>
 
-      <nav class="ver__navegacion" aria-label="Elegir libros">
+      <!-- VOLVER A LA BIBLIOTECA -->
+      <nav class="ver__navegacion" aria-label="Volver a los libros">
         <a class="ver__enlace ver__enlace--peliculas" href="../libros.html">
           <picture class="ver__boton">
             <source srcset="../media/leer/biblioteca_button.avif" type="image/avif">
             <source srcset="../media/leer/biblioteca_button.webp" type="image/webp">
-            <img class="ver__boton-img" src="../media/leer/biblioteca_button.png" alt="Volver a la biblioteca">
+            <img
+              class="ver__boton-img"
+              src="../media/leer/biblioteca_button.png"
+              alt="Volver a la biblioteca de libros"
+            >
           </picture>
         </a>
       </nav>
 
       <div class="ficha__contenido">
-
         <div class="ficha__principal">
 
+          <!-- PORTADA -->
           <div class="ficha__imagen">
             <picture class="ficha__picture">
               <source srcset="../media/leer/leer_cover/archivos_disney.avif" type="image/avif">
               <source srcset="../media/leer/leer_cover/archivos_disney.webp" type="image/webp">
-              <img class="ficha__img" src="../media/leer/leer_cover/archivos_disney.jpg" alt="Portada de Los archivos de Walt Disney">
+              <img
+                class="ficha__img"
+                src="../media/leer/leer_cover/archivos_disney.jpg"
+                alt="Portada de Los archivos de Walt Disney"
+              >
             </picture>
           </div>
 
+          <!-- INFORMACIÓN -->
           <div class="ficha__informacion">
 
             <h1 class="ficha__titulo">Los archivos de Walt Disney</h1>
@@ -106,23 +130,27 @@
 
             <div class="ficha__valoracion">
               <h2 class="ficha__subtitulo">Mi valoración</h2>
-              <p class="ficha__estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
-            </div>
-
-            <div class="ficha__opinion">
-              <p class="ficha__texto">
-                <!-- Añadir opinión personal. -->
+              <p class="ficha__estrellas">
+                <span role="img" aria-label="5 de 5 estrellas">★★★★★</span>
               </p>
             </div>
 
+            <!-- Cuando escribas tu opinión, quita las marcas de comentario:
+            <div class="ficha__opinion">
+              <p class="ficha__texto">Escribe aquí tu opinión personal.</p>
+            </div>
+            -->
+
           </div>
+
         </div>
       </div>
-    </section>
+
+    </article>
+
   </main>
 
   <!-- FOOTER -->
-
   <footer class="footer">
     <div class="footer__inner">
 
@@ -156,7 +184,8 @@
               JOMO nace de la necesidad de desconectar para conectar. De recordar
               que ese tiempo puede ser nuestro: para aburrirnos, para pensar,
               para crear, para no hacer nada. Para ver películas y series,
-              para leer, para explorar.
+              para leer, para explorar. Para compartir con uno mismo, con amigos
+              y familia sin una pantalla en medio.
             </p>
 
             <p class="footer__parrafo">
@@ -171,7 +200,9 @@
               sino qué hacemos con el tiempo que recuperamos.
             </p>
 
-            <p class="footer__parrafo">¿Desconectamos para conectar?</p>
+            <p class="footer__parrafo">
+              ¿Desconectamos para conectar?
+            </p>
 
           </div>
         </div>

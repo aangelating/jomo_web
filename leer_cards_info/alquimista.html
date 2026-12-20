@@ -12,11 +12,16 @@
     content="El alquimista, de Paulo Coelho: un viaje sobre los sueños, el destino y el descubrimiento personal."
   >
 
-  <link rel="icon" href="../../media/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="El alquimista · JOMO">
+  <meta property="og:description" content="El alquimista, de Paulo Coelho: un viaje sobre los sueños, el destino y el descubrimiento personal.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="[URL-DE-TU-WEB]/fichas/alquimista.html">
+  <meta property="og:image" content="[URL-DE-TU-WEB]/media/leer/leer_cover/alquimista.jpg">
+
+  <link rel="icon" href="../media/favicon_jomo.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif&display=swap"
     rel="stylesheet"
@@ -30,7 +35,6 @@
 <body>
 
   <!-- HEADER -->
-
   <header class="header">
     <div class="header__inner">
 
@@ -47,42 +51,32 @@
 
       <nav class="nav" id="menu" aria-label="Principal">
         <ul class="nav__lista">
-          <li>
-            <a class="nav__link" href="../index.html">Home</a>
-          </li>
-          <li>
-            <a class="nav__link" href="../ver.html">Ver</a>
-          </li>
-          <li>
-            <a class="nav__link nav__link--activo" href="../libros.html" aria-current="page">Leer</a>
-          </li>
-          <li>
-            <a class="nav__link" href="../lugares.html">Explorar</a>
-          </li>
-          <li>
-            <a class="nav__link" href="../sobre.html">JOMO</a>
-          </li>
+          <li><a class="nav__link" href="../index.html">Home</a></li>
+          <li><a class="nav__link" href="../ver.html">Ver</a></li>
+          <li><a class="nav__link nav__link--activo" href="../libros.html" aria-current="page">Leer</a></li>
+          <li><a class="nav__link" href="../lugares.html">Explorar</a></li>
+          <li><a class="nav__link" href="../sobre.html">JOMO</a></li>
         </ul>
       </nav>
 
     </div>
   </header>
 
-
   <!-- CONTENIDO PRINCIPAL -->
-
   <main id="contenido">
 
-    <section class="ficha">
+    <article class="ficha">
 
-      <!-- TÍTULO CENTRAL -->
+      <!-- MARCA Y SUBTÍTULO (no es h1: el título de la página es el del libro) -->
+      <div class="ver-cards__contenido">
+        <p class="ver-cards__titulo">JOMO</p>
+        <p class="ver-cards__subtitulo">
+          Joy of Missing Out, desconectar para conectar
+        </p>
+      </div>
 
-      <p class="ver-cards__titulo">JOMO</p>
-
-      <!-- NAVEGACIÓN ENTRE LIBROS -->
-
-      <nav class="ver__navegacion" aria-label="Elegir libros">
-
+      <!-- VOLVER A LA BIBLIOTECA -->
+      <nav class="ver__navegacion" aria-label="Volver a los libros">
         <a class="ver__enlace ver__enlace--peliculas" href="../libros.html">
           <picture class="ver__boton">
             <source srcset="../media/leer/biblioteca_button.avif" type="image/avif">
@@ -90,65 +84,40 @@
             <img
               class="ver__boton-img"
               src="../media/leer/biblioteca_button.png"
-              alt="El alquimista"
+              alt="Volver a la biblioteca de libros"
             >
           </picture>
         </a>
-
       </nav>
 
       <div class="ficha__contenido">
-
-        <!-- FICHA DEL LIBRO -->
-
         <div class="ficha__principal">
 
+          <!-- PORTADA -->
           <div class="ficha__imagen">
-
             <picture class="ficha__picture">
-              <source
-                srcset="../media/leer/leer_cover/alquimista.avif"
-                type="image/avif"
-              >
-
-              <source
-                srcset="../media/leer/leer_cover/alquimista.webp"
-                type="image/webp"
-              >
-
+              <source srcset="../media/leer/leer_cover/alquimista.avif" type="image/avif">
+              <source srcset="../media/leer/leer_cover/alquimista.webp" type="image/webp">
               <img
                 class="ficha__img"
                 src="../media/leer/leer_cover/alquimista.jpg"
                 alt="Portada de El alquimista, de Paulo Coelho"
               >
             </picture>
-
           </div>
 
-
+          <!-- INFORMACIÓN -->
           <div class="ficha__informacion">
 
-            <h1 class="ficha__titulo">
-              El alquimista
-            </h1>
+            <h1 class="ficha__titulo">El alquimista</h1>
 
             <div class="ficha__datos">
-
-              <p class="ficha__dato">
-                1988 · Novela · Brasil
-              </p>
-
-              <p class="ficha__dato">
-                Autor: Paulo Coelho
-              </p>
-
+              <p class="ficha__dato">1988 · Novela · Brasil</p>
+              <p class="ficha__dato">Autor: Paulo Coelho</p>
             </div>
 
-
             <div class="ficha__sinopsis">
-
               <h2 class="ficha__subtitulo">Sinopsis</h2>
-
               <p class="ficha__texto">
                 Santiago, un joven pastor andaluz, emprende un viaje hacia
                 las pirámides de Egipto en busca de un tesoro. Durante el
@@ -157,49 +126,38 @@
                 descubrir que el verdadero tesoro puede estar más cerca
                 de lo que imagina.
               </p>
-
             </div>
-
 
             <div class="ficha__valoracion">
-
               <h2 class="ficha__subtitulo">Mi valoración</h2>
-
-              <p class="ficha__estrellas" aria-label="4 de 5 estrellas">
-                ★★★★☆
+              <p class="ficha__estrellas">
+                <span role="img" aria-label="4 de 5 estrellas">★★★★☆</span>
               </p>
-
             </div>
 
-
+            <!-- Cuando escribas tu opinión, quita las marcas de comentario:
             <div class="ficha__opinion">
-              <p class="ficha__texto">
-                <!-- Añadir opinión personal. -->
-              </p>
+              <p class="ficha__texto">Escribe aquí tu opinión personal.</p>
             </div>
+            -->
 
           </div>
 
         </div>
-
       </div>
 
-    </section>
+    </article>
 
   </main>
 
-
   <!-- FOOTER -->
-
   <footer class="footer">
-
     <div class="footer__inner">
 
       <p class="footer__marca">JOMO</p>
 
       <div class="footer__ventana">
         <div class="footer__pista">
-
           <div class="footer__texto">
 
             <p class="footer__parrafo">
@@ -226,7 +184,8 @@
               JOMO nace de la necesidad de desconectar para conectar. De recordar
               que ese tiempo puede ser nuestro: para aburrirnos, para pensar,
               para crear, para no hacer nada. Para ver películas y series,
-              para leer, para explorar.
+              para leer, para explorar. Para compartir con uno mismo, con amigos
+              y familia sin una pantalla en medio.
             </p>
 
             <p class="footer__parrafo">
@@ -250,19 +209,11 @@
       </div>
 
       <div class="footer__contacto">
-
-        <a class="footer__enlace" href="mailto:jomo@conectamos.es">
-          jomo@conectamos.es
-        </a>
-
-        <a class="footer__enlace" href="#">
-          @jomo <span aria-hidden="true">↗</span>
-        </a>
-
+        <a class="footer__enlace" href="mailto:jomo@conectamos.es">jomo@conectamos.es</a>
+        <a class="footer__enlace" href="#">@jomo <span aria-hidden="true">↗</span></a>
       </div>
 
     </div>
-
   </footer>
 
 </body>

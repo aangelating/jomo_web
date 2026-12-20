@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Bilbao · Explorar · JOMO</title>
+
+  <meta
+    name="description"
+    content="Descubre Bilbao a través de sus museos, sus calles, sus lugares históricos y su gastronomía."
+  >
+
+  <link rel="icon" href="../media/favicon_jomo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../css/index.css">
+  <script src="../js/index.js" defer></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="header">
+    <div class="header__inner">
+
+      <a class="header__logo" href="../index.html">JOMO</a>
+
+      <button
+        class="header__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        Menú
+      </button>
+
+      <nav class="nav" id="menu" aria-label="Principal">
+        <ul class="nav__lista">
+          <li>
+            <a class="nav__link" href="../index.html">Home</a>
+          </li>
+          <li>
+            <a class="nav__link" href="../ver.html">Ver</a>
+          </li>
+          <li>
+            <a class="nav__link" href="../libros.html">Leer</a>
+          </li>
+          <li>
+            <a
+              class="nav__link nav__link--activo"
+              href="../lugares.html"
+              aria-current="page"
+            >
+              Explorar
+            </a>
+          </li>
+          <li>
+            <a class="nav__link" href="../sobre.html">JOMO</a>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+
+  <main id="contenido">
+
+    <section class="ficha ficha--viaje">
+
+      <!-- TÍTULO CENTRAL -->
+
+      <section class="ver-cards__contenido">
+
+        <h1 class="ver-cards__titulo">JOMO</h1>
+
+        <p class="ver-cards__subtitulo">
+          Joy of Missing Out, desconectar para conectar
+        </p>
+
+      </section>
+
+      <!-- NAVEGACIÓN A EXPLORAR -->
+
+      <nav class="ver__navegacion" aria-label="Volver a explorar">
+        <a
+          class="ver__enlace ver__enlace--peliculas"
+          href="../lugares.html"
+        >
+          <picture class="ver__boton">
+            <source
+              srcset="../media/explorar/explorar.avif"
+              type="image/avif"
+            >
+            <source
+              srcset="../media/explorar/explorar.webp"
+              type="image/webp"
+            >
+            <img
+              class="ver__boton-img"
+              src="../media/explorar/explorar.png"
+              alt="Volver al mapa de lugares"
+            >
+          </picture>
+        </a>
+      </nav>
+
+      <!-- CONTENIDO DE BILBAO -->
+
+      <div class="ficha__contenido">
+
+        <div class="ficha__principal">
+
+          <!-- IMAGEN DE BILBAO -->
+
+          <div class="ficha__imagen--bilbao">
+            <picture class="ficha__picture--bilbao">
+              <source
+                srcset="../media/explorar/espana/bilbao.avif"
+                type="image/avif"
+              >
+              <source
+                srcset="../media/explorar/espana/bilbao.webp"
+                type="image/webp"
+              >
+              <img
+                class="ficha__img"
+                src="../media/explorar/espana/bilbao.png"
+                alt="Vista de Bilbao"
+              >
+            </picture>
+          </div>
+
+          <!-- TARJETA DE INFORMACIÓN -->
+
+          <article class="ficha-viaje">
+
+            <!-- ENCABEZADO DE LA TARJETA -->
+
+            <header class="ficha-viaje__encabezado">
+
+              <h2 class="ficha-viaje__titulo">Bilbao</h2>
+
+              <p class="ficha-viaje__localidad">País Vasco</p>
+
+              <p class="ficha-viaje__introduccion">
+                Ciudad del País Vasco que combina arquitectura contemporánea,
+                tradición, cultura y gastronomía. Pasear por sus calles,
+                descubrir sus museos y disfrutar de su cocina son algunas
+                de las mejores formas de conocerla.
+              </p>
+
+            </header>
+
+            <!-- LUGARES -->
+
+            <div class="ficha-viaje__lugares">
+
+              <!-- SITIOS QUE VISITAR -->
+
+              <section class="ficha-viaje__columna">
+
+                <h3 class="ficha-viaje__subtitulo">
+                  Sitios que visitar
+                </h3>
+
+                <div class="ficha-viaje__lista">
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Museo Guggenheim Bilbao
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Museo de arte moderno y contemporáneo diseñado por
+                      el arquitecto Frank Gehry. Su arquitectura es uno
+                      de los grandes símbolos de Bilbao.
+                    </p>
+                  </article>
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Museo de Bellas Artes de Bilbao
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Museo que reúne obras de diferentes épocas y estilos,
+                      desde pintura clásica hasta arte moderno y contemporáneo.
+                    </p>
+                  </article>
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Casco Viejo
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      El corazón histórico de Bilbao. Sus calles peatonales
+                      reúnen comercios tradicionales, edificios históricos,
+                      bares y pequeñas plazas.
+                    </p>
+                  </article>
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Mercado de la Ribera
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Mercado tradicional situado junto a la ría de Bilbao,
+                      con puestos de productos frescos y espacios gastronómicos.
+                    </p>
+                  </article>
+
+                </div>
+
+              </section>
+
+              <!-- SITIOS DONDE COMER -->
+
+              <section class="ficha-viaje__columna">
+
+                <h3 class="ficha-viaje__subtitulo">
+                  Sitios donde comer
+                </h3>
+
+                <div class="ficha-viaje__lista">
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      La Taberna de Zarate
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Establecimiento que has seleccionado para descubrir
+                      la gastronomía local.
+                    </p>
+                  </article>
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Tahona Jardines
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Panadería y pastelería situada en el Casco Viejo
+                      de Bilbao.
+                    </p>
+                  </article>
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Amatxi Tortillas
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Establecimiento especializado en tortillas
+                      de patata.
+                    </p>
+                  </article>
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Mercado de la Ribera
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Además de ser un mercado tradicional, cuenta con
+                      espacios gastronómicos donde degustar diferentes
+                      productos y platos.
+                    </p>
+                  </article>
+
+                </div>
+
+              </section>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+    <div class="footer__inner">
+
+      <p class="footer__marca">JOMO</p>
+
+      <div class="footer__ventana">
+        <div class="footer__pista">
+          <div class="footer__texto">
+
+            <p class="footer__parrafo">
+              El teléfono se ha vuelto más que un accesorio. Es una herramienta
+              potente que nos ayuda a llegar a un lugar, a saber qué tiempo hace
+              ahora mismo, a poner una alarma o, en mi caso, a escuchar música.
+              Eso no lo discutimos.
+            </p>
+
+            <p class="footer__parrafo">
+              Lo que discutimos es el resto. Las horas que se nos escapan en
+              actividades que no nos llenan. Abrir una aplicación por inercia,
+              sin saber siquiera para qué la hemos abierto.
+            </p>
+
+            <p class="footer__parrafo">
+              No me esconderé, no con vosotros: he llegado a pasar más de seis
+              horas al día en redes sociales. He tenido semanas con una media
+              de cinco horas de teléfono diarias, cuando podrían haber sido
+              muchas menos.
+            </p>
+
+            <p class="footer__parrafo">
+              JOMO nace de la necesidad de desconectar para conectar. De recordar
+              que ese tiempo puede ser nuestro: para aburrirnos, para pensar,
+              para crear, para no hacer nada. Para ver películas y series,
+              para leer, para explorar.
+            </p>
+
+            <p class="footer__parrafo">
+              Esta web no pretende que dejes el móvil para siempre. Es una
+              colección de películas, series, libros, lugares y actividades
+              para cuando quieras dejarlo un rato. Sin prisas, sin culpa
+              y sin métricas.
+            </p>
+
+            <p class="footer__parrafo">
+              Porque quizá la pregunta no es cuánto tiempo pasamos conectados,
+              sino qué hacemos con el tiempo que recuperamos.
+            </p>
+
+            <p class="footer__parrafo">
+              ¿Desconectamos para conectar?
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__contacto">
+        <a class="footer__enlace" href="mailto:jomo@conectamos.es">
+          jomo@conectamos.es
+        </a>
+
+        <a class="footer__enlace" href="#">
+          @jomo <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

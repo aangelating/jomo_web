@@ -10,7 +10,13 @@ Antes de escribir o corregir una ruta, hay que comprobar dónde está guardado e
 
 Las rutas relativas se calculan desde la ubicación del archivo HTML, no desde la raíz del proyecto.
 
-## Ejemplo: páginas dentro de leer_cards_info/
+- `./` indica la carpeta actual.
+- `../` sube un nivel en la estructura de carpetas.
+- `../../` sube dos niveles.
+
+No hay que asumir que todas las páginas necesitan las mismas rutas: dependen de su ubicación.
+
+## Ejemplo: páginas dentro de `leer_cards_info/`
 
 Las fichas individuales de libros están dentro de la carpeta `leer_cards_info/`.
 
@@ -18,6 +24,7 @@ Desde una ficha situada en esa carpeta, las rutas a recursos de la raíz del pro
 
 - CSS: `../css/index.css`
 - JavaScript: `../js/index.js`
+- Favicon: `../media/favicon_jomo.svg`
 - Home: `../index.html`
 - Ver: `../ver.html`
 - Libros: `../libros.html`
@@ -32,6 +39,43 @@ Las portadas se encuentran en:
 
 `../media/leer/leer_cover/`
 
+## Ejemplo: páginas dentro de `lugares/`
+
+Las páginas del apartado Explorar están dentro de la carpeta `lugares/`.
+
+Por ejemplo:
+
+- `lugares/españa.html`
+- `lugares/japon.html`
+- `lugares/reino_unido.html`
+- `lugares/bilbao.html`
+- `lugares/kyoto.html`
+- `lugares/oxford.html`
+
+Desde un archivo situado en `lugares/`, las rutas a recursos de la raíz del proyecto deben subir un nivel:
+
+- CSS: `../css/index.css`
+- JavaScript: `../js/index.js`
+- Favicon: `../media/favicon_jomo.svg`
+- Home: `../index.html`
+- Ver: `../ver.html`
+- Libros: `../libros.html`
+- Lugares: `../lugares.html`
+- Sobre: `../sobre.html`
+
+Las imágenes del apartado Explorar se enlazan desde:
+
+`../media/explorar/`
+
+Ejemplos reales:
+
+- Mapa de España: `../media/explorar/españa.avif`
+- Imagen de Bilbao: `../media/explorar/españa/bilbao.avif`
+- Imagen de Kyoto: `../media/explorar/japon/kyoto.avif`
+- Imagen de Oxford: `../media/explorar/reino_unido/oxford.avif`
+
+Si en el futuro una ficha se guarda dentro de una subcarpeta adicional (por ejemplo `lugares/españa/bilbao.html`), habrá que recalcular las rutas y subir dos niveles (`../../`).
+
 ## Imágenes
 
 Mantener el elemento `<picture>` para ofrecer varios formatos de imagen.
@@ -42,7 +86,7 @@ Orden recomendado:
 2. WebP.
 3. PNG o JPG como alternativa.
 
-Ejemplo:
+Ejemplo para una ficha dentro de `leer_cards_info/`:
 
 ```html
 <picture class="ficha__picture">
@@ -50,22 +94,3 @@ Ejemplo:
   <source srcset="../media/leer/leer_cover/alquimista.webp" type="image/webp">
   <img src="../media/leer/leer_cover/alquimista.jpg" alt="Portada de El alquimista">
 </picture>
-```
-
-## Comprobaciones antes de entregar una página
-
-- Comprobar la ubicación real del HTML.
-- Comprobar la ubicación real de cada imagen.
-- Revisar las rutas de CSS y JavaScript.
-- Revisar los enlaces del encabezado y del pie de página.
-- Comprobar que los nombres de archivo coinciden exactamente, incluidas las mayúsculas y minúsculas.
-- No cambiar rutas que ya funcionan sin comprobar antes su ubicación.
-- Mantener la estructura común de las páginas.
-
-## Responsabilidad de la IA
-
-La IA debe comprobar la ubicación de los archivos antes de proponer rutas.
-
-No debe asumir que una ruta válida desde la raíz también funciona desde una subcarpeta.
-
-Debe entregar el HTML completo cuando la responsable del proyecto lo solicite, sin modificar directamente los archivos.

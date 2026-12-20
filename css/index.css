@@ -13,6 +13,8 @@
   --blanco: #FFFFFF;
   --azul-oscuro: #244F78;
   --negro-puntual: #141414;
+  --crema: #FFFFFF;
+  --borde-suave: #D5E0E7;
 
   /* Tipografías */
   --font-display: "Instrument Serif", Georgia, serif;
@@ -702,10 +704,6 @@ h2 {
   }
 }
 
-.footer__ventana:hover .footer__pista--bucle {
-  animation-play-state: paused;
-}
-
 @media (min-width: 768px) {
   .footer {
     padding: 0.3125rem 5.5rem 0 5.375rem;
@@ -780,6 +778,7 @@ h2 {
   opacity: 0.55;
   transform: scale(1);
 }
+
 /* ==========================================================
    JOMO · PÁGINAS DE PELÍCULAS Y SERIES
    ========================================================== */
@@ -962,24 +961,6 @@ h2 {
   height: auto;
 }
 
-/* ---------- ANIMACIÓN DE SELECCIÓN ---------- */
-
-/* Películas: desplazamiento hacia la derecha */
-
-.ver-cards__coleccion--peliculas
-.ver-cards__card--seleccionada {
-  z-index: 2;
-  transform: translateX(25%);
-}
-
-/* Series: desplazamiento hacia la izquierda */
-
-.ver-cards__coleccion--series
-.ver-cards__card--seleccionada {
-  z-index: 2;
-  transform: translateX(-25%);
-}
-
 /* ==========================================================
    ESCRITORIO
    ========================================================== */
@@ -1007,6 +988,7 @@ h2 {
     width: clamp(7rem, 12vw, 9rem);
   }
 }
+
 /* ==========================================================
    MOVIMIENTO REDUCIDO
    ========================================================== */
@@ -1019,15 +1001,6 @@ h2 {
 
   .ver-cards__coleccion {
     scroll-behavior: auto;
-  }
-
-  .ver-cards__coleccion--peliculas
-  .ver-cards__card--seleccionada,
-  .ver-cards__coleccion--series
-  .ver-cards__card--seleccionada {
-    transform: none;
-
-    
   }
 }
 
@@ -1132,7 +1105,7 @@ h2 {
   width: 100%;
   min-height: 31rem;
   padding: 2rem;
-  border: 0.12rem solid #D5E0E7;
+  border: 0.12rem solid var(--borde-suave);
   border-radius: 0.8rem;
   background-color: var(--crema);
   text-align: center;
@@ -1150,9 +1123,7 @@ h2 {
   line-height: 1.1;
   text-align: left;
   color: var(--azul-marca);
-  
 }
-
 
 /* ---------- DATOS PRINCIPALES ---------- */
 
@@ -1163,7 +1134,7 @@ h2 {
   width: 100%;
   margin-top: 0.8rem;
   padding-bottom: 0.8rem;
-  border-bottom: 1px solid #D5E0E7;
+  border-bottom: 1px solid var(--borde-suave);
   text-align: left;
 }
 
@@ -1237,7 +1208,6 @@ h2 {
   text-align: center;
 }
 
-
 /* ==========================================================
    ESCRITORIO
    ========================================================== */
@@ -1284,15 +1254,7 @@ h2 {
     min-height: 31rem;
     padding: 2rem;
   }
-
-  .ficha__titulo {
-    .ficha__titulo {
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
 }
-  }
-
-}
-
 
 /* ==========================================================
    MOVIMIENTO REDUCIDO
@@ -1306,7 +1268,6 @@ h2 {
     scroll-behavior: auto;
     transition: none;
   }
-
 }
 
 /* ========================================
@@ -1331,7 +1292,6 @@ h2 {
 .leer .ver-cards__contenido {
   text-align: center;
 }
-
 
 /* ========================================
    BIBLIOTECA
@@ -1364,7 +1324,6 @@ h2 {
   padding: 0 1rem;
   list-style: none;
 }
-
 
 /* ========================================
    PORTADAS
@@ -1421,7 +1380,6 @@ h2 {
   margin: 0 auto;
 }
 
-
 /* ========================================
    INTERACCIONES
 ======================================== */
@@ -1454,7 +1412,6 @@ h2 {
   transform: scale(0.97);
 }
 
-
 /* ========================================
    TABLET
 ======================================== */
@@ -1468,9 +1425,7 @@ h2 {
   .leer__libro {
     width: 10rem;
   }
-
 }
-
 
 /* ========================================
    ESCRITORIO
@@ -1485,9 +1440,7 @@ h2 {
   .leer__libro {
     width: 11rem;
   }
-
 }
-
 
 /* ========================================
    MOVIMIENTO REDUCIDO
@@ -1502,12 +1455,390 @@ h2 {
   .leer__img {
     transition: none;
   }
-
 }
 
 /* Borde temporal para las portadas pendientes de revisión */
 
 .ficha__imagen--borde {
   border: 0.0625rem solid var(--azul-marca);
-  padding-top: 20px;
+  padding-top: 1.25rem;
+}
+
+/* EXPLORAR: MAPA */
+
+.lugares__mapa {
+  position: relative;
+  width: 90%;
+  max-width: 70rem;
+  margin: 0 auto;
+  isolation: isolate;
+}
+
+.lugares__picture {
+  display: block;
+  width: 100%;
+}
+
+.lugares__imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter 0.3s ease;
+}
+
+/* EXPLORAR: CHINCHETAS */
+
+.lugares__chincheta,
+.chincheta_espana,
+.chincheta_japon,
+.chincheta_reinounido,
+.chincheta_bilbao,
+.chincheta_kyoto,
+.chincheta_oxford {
+  position: absolute;
+  display: block;
+  width: 0.7rem;
+  transform: translate(-50%, -100%);
+  transform-origin: bottom center;
+  transition: transform 0.3s ease;
+  z-index: 2;
+}
+
+.lugares__chincheta-picture {
+  display: block;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.lugares__chincheta-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* POSICIÓN DE CADA CHINCHETA (mapa mundo) */
+
+.lugares__chincheta--espana,
+.chincheta_espana {
+  top: 37%;
+  left: 47%;
+}
+
+.lugares__chincheta--japon,
+.chincheta_japon {
+  top: 43%;
+  left: 84%;
+}
+
+.lugares__chincheta--reinounido,
+.chincheta_reinounido {
+  top: 29%;
+  left: 46.7%;
+}
+
+/* Brillo azul difuminado detrás de las chinchetas */
+
+.lugares__chincheta::before,
+.chincheta_espana::before,
+.chincheta_japon::before,
+.chincheta_reinounido::before,
+.chincheta_bilbao::before,
+.chincheta_kyoto::before,
+.chincheta_oxford::before {
+  content: "";
+  position: absolute;
+  inset: -1rem;
+  z-index: 0;
+  border-radius: 50%;
+  background-color: var(--azul-marca);
+  filter: blur(1rem);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.lugares__chincheta:hover::before,
+.lugares__chincheta:focus-visible::before,
+.chincheta_espana:hover::before,
+.chincheta_japon:hover::before,
+.chincheta_reinounido:hover::before,
+.chincheta_bilbao:hover::before,
+.chincheta_kyoto:hover::before,
+.chincheta_oxford:hover::before,
+.chincheta_espana:focus-visible::before,
+.chincheta_japon:focus-visible::before,
+.chincheta_reinounido:focus-visible::before,
+.chincheta_bilbao:focus-visible::before,
+.chincheta_kyoto:focus-visible::before,
+.chincheta_oxford:focus-visible::before {
+  opacity: 0.55;
+  transform: scale(1);
+}
+
+/* Movimiento de las chinchetas */
+
+.lugares__chincheta:hover,
+.lugares__chincheta:focus-visible,
+.chincheta_espana:hover,
+.chincheta_japon:hover,
+.chincheta_reinounido:hover,
+.chincheta_bilbao:hover,
+.chincheta_kyoto:hover,
+.chincheta_oxford:hover,
+.chincheta_espana:focus-visible,
+.chincheta_japon:focus-visible,
+.chincheta_reinounido:focus-visible,
+.chincheta_bilbao:focus-visible,
+.chincheta_kyoto:focus-visible,
+.chincheta_oxford:focus-visible {
+  transform: translate(-50%, -100%) scale(1.3) rotate(-5deg);
+}
+
+/* EXPLORAR: MAPA DE ESPAÑA */
+
+.chincheta_bilbao {
+  top: 17%;
+  left: 37%;
+  width: 1rem;
+}
+
+/* TAMAÑO DE LOS MAPAS */
+
+/* JAPÓN */
+.lugares__mapa--japon {
+  width: 65%;
+  max-width: 38rem;
+}
+
+/* POSICIÓN DE KYOTO */
+.chincheta_kyoto {
+  top: 67%;
+  left: 48%;
+}
+
+/* REINO UNIDO */
+.lugares__mapa--reino-unido {
+  width: 37%;
+  max-width: 39rem;
+}
+
+/* POSICIÓN DE OXFORD */
+.chincheta_oxford {
+  top: 82%;
+  left: 58%;
+}
+
+/* ==========================================================
+   JOMO · FICHA DE VIAJE
+   ========================================================== */
+
+/* ---------- CONTENEDOR DE IMAGEN Y TARJETA ---------- */
+
+.ficha--viaje .ficha__contenido {
+  width: min(100% - 2 * var(--margen-pagina), 76rem);
+  margin-inline: auto;
+}
+
+.ficha--viaje .ficha__principal {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 3rem;
+  width: 100%;
+}
+
+/* ---------- IMAGEN DE BILBAO ---------- */
+
+.ficha__imagen--bilbao {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.ficha__picture--bilbao {
+  display: block;
+  width: min(100%, 90rem);
+}
+
+.ficha__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ---------- IMAGEN DE OXFORD ---------- */
+
+.ficha__imagen--oxford {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.ficha__picture--oxford {
+  display: block;
+  width: min(100%, 90rem);
+}
+
+/* ---------- IMAGEN DE KYOTO ---------- */
+.ficha__imagen--kyoto {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.ficha__picture--kyoto {
+  display: block;
+  width: min(100%, 90rem);
+}
+
+/* ---------- TARJETA PRINCIPAL ---------- */
+
+.ficha-viaje {
+  width: 100%;
+  min-height: 60.5rem;
+  margin-inline: auto;
+  padding: 2.5rem;
+  border: 0.12rem solid var(--borde-suave);
+  border-radius: 0.8rem;
+  background-color: var(--marfil);
+}
+
+/* ---------- ENCABEZADO ---------- */
+
+.ficha-viaje__encabezado {
+  width: 100%;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--borde-suave);
+  text-align: left;
+}
+
+.ficha-viaje__titulo {
+  font-family: var(--font-body);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--azul-marca);
+}
+
+.ficha-viaje__localidad {
+  margin-top: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--azul-claro);
+}
+
+.ficha-viaje__introduccion {
+  margin-top: 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.7;
+  text-align: left;
+  color: var(--azul-oscuro);
+}
+
+/* ---------- DOS COLUMNAS ---------- */
+
+.ficha-viaje__lugares {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* ---------- COLUMNAS ---------- */
+
+.ficha-viaje__columna {
+  min-width: 0;
+}
+
+.ficha-viaje__columna + .ficha-viaje__columna {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--borde-suave);
+}
+
+/* ---------- ENCABEZADOS DE LAS COLUMNAS ---------- */
+
+.ficha-viaje__subtitulo {
+  margin-bottom: 1.75rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--azul-oscuro);
+}
+
+/* ---------- LISTA DE LUGARES ---------- */
+
+.ficha-viaje__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ficha-viaje__lugar {
+  width: 100%;
+  text-align: left;
+}
+
+/* ---------- NOMBRES ---------- */
+
+.ficha-viaje__nombre {
+  margin-bottom: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--azul-marca);
+}
+
+/* ---------- DESCRIPCIONES ---------- */
+
+.ficha-viaje__texto {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.6;
+  text-align: left;
+  color: var(--azul-oscuro);
+}
+
+/* ==========================================================
+   TABLET Y MÓVIL
+   ========================================================== */
+
+@media (max-width: 767px) {
+
+  .ficha--viaje .ficha__contenido {
+    width: min(100% - 2 * var(--margen-pagina), 40rem);
+  }
+
+  .ficha--viaje .ficha__principal {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .ficha-viaje {
+    min-height: auto;
+    padding: 1.5rem;
+  }
+
+  .ficha-viaje__lugares {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .ficha-viaje__columna + .ficha-viaje__columna {
+    padding-top: 2rem;
+    padding-left: 0;
+    border-top: 1px solid var(--borde-suave);
+    border-left: none;
+  }
 }

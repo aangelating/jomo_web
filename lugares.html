@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Explorar | JOMO</title>
+
+  <meta
+    name="description"
+    content="Una selección de lugares para explorar y descubrir. Desconectar para conectar."
+  >
+
+  <meta property="og:title" content="Explorar | JOMO">
+  <meta
+    property="og:description"
+    content="Descubre lugares para explorar."
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="[URL-DE-TU-WEB]">
+  <meta property="og:image" content="[URL-DE-TU-WEB]/media/og-jomo.jpg">
+
+  <link rel="icon" href="media/favicon_jomo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/index.css">
+  <script defer src="js/index.js"></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="header__logo" href="index.html">JOMO</a>
+      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <ul class="nav__lista">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="ver.html">Ver</a></li>
+          <li><a class="nav__link" href="libros.html">Leer</a></li>
+          <li><a class="nav__link nav__link--activo" href="lugares.html" aria-current="page">Explorar</a></li>
+          <li><a class="nav__link" href="sobre.html">JOMO</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <section class="lugares">
+
+       <!-- TÍTULO Y SUBTÍTULO -->
+
+    <section class="ver-cards__contenido">
+
+      <h1 class="ver-cards__titulo">JOMO</h1>
+
+      <p class="ver-cards__subtitulo">
+        Joy of Missing Out, desconectar para conectar
+      </p>
+
+    </section>
+
+      <!-- MAPA Y CHINCHETAS -->
+
+      <div class="lugares__mapa">
+
+        <!-- MAPA GENERAL -->
+
+        <picture class="lugares__picture">
+          <source srcset="media/explorar/mapa.avif" type="image/avif">
+          <source srcset="media/explorar/mapa.webp" type="image/webp">
+          <img
+            class="lugares__imagen"
+            src="media/explorar/mapa.png"
+            alt="Mapa de los lugares que forman parte de JOMO."
+          >
+        </picture>
+
+        <!-- CHINCHETA ESPAÑA -->
+
+        <a
+          class="chincheta_espana"
+          href="lugares/espana.html"
+          aria-label="Explorar espana"
+        >
+          <picture class="lugares__chincheta-picture">
+            <source srcset="media/explorar/chincheta.avif" type="image/avif">
+            <source srcset="media/explorar/chincheta.webp" type="image/webp">
+            <img src="media/explorar/chincheta.png" alt="">
+          </picture>
+        </a>
+
+        <!-- CHINCHETA JAPÓN -->
+
+        <a
+          class="chincheta_japon"
+          href="lugares/japon.html"
+          aria-label="Explorar Japón"
+        >
+          <picture class="lugares__chincheta-picture">
+            <source srcset="media/explorar/chincheta.avif" type="image/avif">
+            <source srcset="media/explorar/chincheta.webp" type="image/webp">
+            <img src="media/explorar/chincheta.png" alt="">
+          </picture>
+        </a>
+
+        <!-- CHINCHETA REINO UNIDO -->
+
+        <a
+          class="chincheta_reinounido"
+          href="lugares/reino_unido.html"
+          aria-label="Explorar Reino Unido"
+        >
+          <picture class="lugares__chincheta-picture">
+            <source srcset="media/explorar/chincheta.avif" type="image/avif">
+            <source srcset="media/explorar/chincheta.webp" type="image/webp">
+            <img src="media/explorar/chincheta.png" alt="">
+          </picture>
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+
+      <p class="footer__marca">JOMO</p>
+
+      <div class="footer__ventana">
+        <div class="footer__pista">
+          <div class="footer__texto">
+            <p class="footer__parrafo">El teléfono se ha vuelto más que un accesorio. Es una herramienta potente que nos ayuda a llegar a un lugar, a saber qué tiempo hace ahora mismo, a poner una alarma o, en mi caso, a escuchar música. Eso no lo discutimos.</p>
+            <p class="footer__parrafo">Lo que discutimos es el resto. Las horas que se nos escapan en actividades que no nos llenan. Abrir una aplicación por inercia, sin saber siquiera para qué la hemos abierto.</p>
+            <p class="footer__parrafo">No me esconderé, no con vosotros: he llegado a pasar más de seis horas al día en redes sociales. He tenido semanas con una media de cinco horas de teléfono diarias, cuando podrían haber sido muchas menos.</p>
+            <p class="footer__parrafo">JOMO nace de la necesidad de desconectar para conectar. De recordar que ese tiempo puede ser nuestro: para aburrirnos, para pensar, para crear, para no hacer nada. Para ver películas y series, para leer, para explorar. Para compartir con uno mismo, con amigos y familia sin una pantalla en medio.</p>
+            <p class="footer__parrafo">Esta web no pretende que dejes el móvil para siempre. Es una colección de películas, series, libros, lugares y actividades para cuando quieras dejarlo un rato. Sin prisas, sin culpa y sin métricas.</p>
+            <p class="footer__parrafo">Porque quizá la pregunta no es cuánto tiempo pasamos conectados, sino qué hacemos con el tiempo que recuperamos.</p>
+            <p class="footer__parrafo">¿Desconectamos para conectar?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__contacto">
+        <a class="footer__enlace" href="mailto:jomo@conectamos.es">jomo@conectamos.es</a>
+        <a class="footer__enlace" href="#">@jomo <span aria-hidden="true">↗</span></a>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+
+</html>

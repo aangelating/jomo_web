@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Oxford · Explorar · JOMO</title>
+
+  <meta
+    name="description"
+    content="Descubre Oxford a través de sus edificios históricos, sus bibliotecas, sus museos y su gastronomía."
+  >
+
+  <link rel="icon" href="../media/favicon_jomo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../css/index.css">
+  <script src="../js/index.js" defer></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="header">
+    <div class="header__inner">
+
+      <a class="header__logo" href="../index.html">JOMO</a>
+
+      <button
+        class="header__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        Menú
+      </button>
+
+      <nav class="nav" id="menu" aria-label="Principal">
+        <ul class="nav__lista">
+          <li>
+            <a class="nav__link" href="../index.html">Home</a>
+          </li>
+          <li>
+            <a class="nav__link" href="../ver.html">Ver</a>
+          </li>
+          <li>
+            <a class="nav__link" href="../libros.html">Leer</a>
+          </li>
+          <li>
+            <a
+              class="nav__link nav__link--activo"
+              href="../lugares.html"
+              aria-current="page"
+            >
+              Explorar
+            </a>
+          </li>
+          <li>
+            <a class="nav__link" href="../sobre.html">JOMO</a>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+
+  <main id="contenido">
+
+    <section class="ficha ficha--viaje">
+
+      <!-- TÍTULO CENTRAL -->
+
+      <section class="ver-cards__contenido">
+
+        <h1 class="ver-cards__titulo">JOMO</h1>
+
+        <p class="ver-cards__subtitulo">
+          Joy of Missing Out, desconectar para conectar
+        </p>
+
+      </section>
+
+      <!-- NAVEGACIÓN A EXPLORAR -->
+
+      <nav class="ver__navegacion" aria-label="Volver a explorar">
+        <a
+          class="ver__enlace ver__enlace--peliculas"
+          href="../lugares.html"
+        >
+          <picture class="ver__boton">
+            <source
+              srcset="../media/explorar/explorar.avif"
+              type="image/avif"
+            >
+            <source
+              srcset="../media/explorar/explorar.webp"
+              type="image/webp"
+            >
+            <img
+              class="ver__boton-img"
+              src="../media/explorar/explorar.png"
+              alt="Volver al mapa de lugares"
+            >
+          </picture>
+        </a>
+      </nav>
+
+      <!-- CONTENIDO DE OXFORD -->
+
+      <div class="ficha__contenido">
+
+        <div class="ficha__principal">
+
+          <!-- IMAGEN DE OXFORD -->
+
+          <div class="ficha__imagen--oxford">
+            <picture class="ficha__picture--oxford">
+              <source
+                srcset="../media/explorar/reino_unido/oxford.avif"
+                type="image/avif"
+              >
+              <source
+                srcset="../media/explorar/reino_unido/oxford.webp"
+                type="image/webp"
+              >
+              <img
+                class="ficha__img"
+                src="../media/explorar/reino_unido/oxford.png"
+                alt="Vista de Oxford"
+              >
+            </picture>
+          </div>
+
+          <!-- TARJETA DE INFORMACIÓN -->
+
+          <article class="ficha-viaje">
+
+            <!-- ENCABEZADO DE LA TARJETA -->
+
+            <header class="ficha-viaje__encabezado">
+
+              <h2 class="ficha-viaje__titulo">Oxford</h2>
+
+              <p class="ficha-viaje__localidad">Reino Unido</p>
+
+              <p class="ficha-viaje__introduccion">
+                Ciudad inglesa conocida por su universidad, sus edificios
+                históricos, sus bibliotecas y sus museos. Pasear por sus
+                calles permite descubrir una combinación de arquitectura,
+                cultura, historia y tradición.
+              </p>
+
+            </header>
+
+            <!-- LUGARES -->
+
+            <div class="ficha-viaje__lugares">
+
+              <!-- SITIOS QUE VISITAR -->
+
+              <section class="ficha-viaje__columna">
+
+                <h3 class="ficha-viaje__subtitulo">
+                  Sitios que visitar
+                </h3>
+
+                <div class="ficha-viaje__lista">
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Bodleian Library
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Una de las bibliotecas históricas más importantes
+                      de Oxford. Destaca por su arquitectura y sus salas
+                      de lectura, entre ellas la conocida Divinity School.
+                    </p>
+                  </article>
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Radcliffe Camera
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Uno de los edificios más reconocibles de la ciudad.
+                      Su característica arquitectura circular y su cúpula
+                      lo convierten en uno de los símbolos de Oxford.
+                    </p>
+                  </article>
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Christ Church
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Colegio universitario histórico conocido por su
+                      gran patio, su arquitectura y su relación con el
+                      mundo de Alicia en el País de las Maravillas.
+                    </p>
+                  </article>
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Ashmolean Museum
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Museo de arte y arqueología con colecciones que
+                      abarcan distintas civilizaciones y épocas, desde
+                      la Antigüedad hasta el arte contemporáneo.
+                    </p>
+                  </article>
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Oxford Covered Market
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Mercado histórico inaugurado en el siglo XVIII,
+                      con pequeños comercios, cafeterías, panaderías
+                      y puestos de comida.
+                    </p>
+                  </article>
+
+                </div>
+
+              </section>
+
+              <!-- SITIOS DONDE COMER -->
+
+              <section class="ficha-viaje__columna">
+
+                <h3 class="ficha-viaje__subtitulo">
+                  Sitios donde comer
+                </h3>
+
+                <div class="ficha-viaje__lista">
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Turf Tavern
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Pub tradicional inglés situado en un rincón
+                      histórico de Oxford, conocido por sus espacios
+                      interiores y su patio exterior.
+                    </p>
+                  </article>
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      The Bear Inn
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Uno de los pubs históricos de la ciudad, conocido
+                      por su ambiente tradicional y su colección de
+                      corbatas.
+                    </p>
+                  </article>
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Treadwell Restaurant
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Restaurante de cocina británica contemporánea
+                      que trabaja con productos de temporada.
+                    </p>
+                  </article>
+
+                  <article class="ficha-viaje__lugar">
+                    <h4 class="ficha-viaje__nombre">
+                      Brown's Cafe
+                    </h4>
+                    <p class="ficha-viaje__texto">
+                      Cafetería situada dentro del mercado cubierto,
+                      con desayunos, comidas y opciones de repostería.
+                    </p>
+                  </article>
+
+                </div>
+
+              </section>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+    <div class="footer__inner">
+
+      <p class="footer__marca">JOMO</p>
+
+      <div class="footer__ventana">
+        <div class="footer__pista">
+          <div class="footer__texto">
+
+            <p class="footer__parrafo">
+              El teléfono se ha vuelto más que un accesorio. Es una herramienta
+              potente que nos ayuda a llegar a un lugar, a saber qué tiempo hace
+              ahora mismo, a poner una alarma o, en mi caso, a escuchar música.
+              Eso no lo discutimos.
+            </p>
+
+            <p class="footer__parrafo">
+              Lo que discutimos es el resto. Las horas que se nos escapan en
+              actividades que no nos llenan. Abrir una aplicación por inercia,
+              sin saber siquiera para qué la hemos abierto.
+            </p>
+
+            <p class="footer__parrafo">
+              No me esconderé, no con vosotros: he llegado a pasar más de seis
+              horas al día en redes sociales. He tenido semanas con una media
+              de cinco horas de teléfono diarias, cuando podrían haber sido
+              muchas menos.
+            </p>
+
+            <p class="footer__parrafo">
+              JOMO nace de la necesidad de desconectar para conectar. De recordar
+              que ese tiempo puede ser nuestro: para aburrirnos, para pensar,
+              para crear, para no hacer nada. Para ver películas y series,
+              para leer, para explorar.
+            </p>
+
+            <p class="footer__parrafo">
+              Esta web no pretende que dejes el móvil para siempre. Es una
+              colección de películas, series, libros, lugares y actividades
+              para cuando quieras dejarlo un rato. Sin prisas, sin culpa
+              y sin métricas.
+            </p>
+
+            <p class="footer__parrafo">
+              Porque quizá la pregunta no es cuánto tiempo pasamos conectados,
+              sino qué hacemos con el tiempo que recuperamos.
+            </p>
+
+            <p class="footer__parrafo">
+              ¿Desconectamos para conectar?
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__contacto">
+        <a class="footer__enlace" href="mailto:jomo@conectamos.es">
+          jomo@conectamos.es
+        </a>
+
+        <a class="footer__enlace" href="#">
+          @jomo <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

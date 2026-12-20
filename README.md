@@ -8,29 +8,31 @@ Proyecto de la **PEC 06: Proyecto con IA** (Diseño web). Es la segunda versión
 - **Repositorio:** https://github.com/aangelating/jomo_web
 - **Web publicada:** [Añadir enlace cuando esté publicada]
 - **Entrega:** 22 de diciembre de 2026
-- **Última actualización:** 19 de diciembre de 2026
+- **Última actualización:** 20 de diciembre de 2026
 
 ## Estado del proyecto
 
 | Página o apartado | Archivo | Estado |
 |---|---|---|
-| Home | `index.html` | Hecha. Pendiente de algunos ajustes finales contra Figma. |
-| Ver (películas y series) | `ver.html` | Hecha |
-| Selección de películas | `peliculas_card.html` | Hecha |
-| Selección de series | `series_card.html` | Hecha |
-| Fichas individuales de películas | `ver_cards_info/` | Hechas |
-| Fichas individuales de series | `ver_cards_info/` | Hechas |
-| Leer (libros) | `libros.html` | Hecho. Biblioteca y fichas individuales terminadas. |
-| Fichas individuales de libros | `leer_cards_info/` | Hechas |
-| Explorar (lugares, con mapa) | `lugares.html` | Pendiente |
-| JOMO (sobre el blog) | `sobre.html` | Pendiente |
+| Home | `index.html` | Hecha. Pendiente de revisión contra Figma (posición del texto del footer y tamaños), completar el `alt` de la primera foto del hero y completar URL de Open Graph. |
+| Ver (películas y series) | `ver.html` | Hecha. Pendiente de revisión visual final. |
+| Selección de películas | `peliculas_card.html` | Hecha. Pendiente de revisar el footer común (`footer__marca` debe ser `<p>`). |
+| Selección de series | `series_card.html` | Hecha. Pendiente de aplicar la corrección del favicon (`media/favicon_jomo.svg`) y revisar el footer común (`footer__marca` debe ser `<p>`). |
+| Fichas individuales de películas | `ver_cards_info/` | Hechas. Pendiente de revisión visual. |
+| Fichas individuales de series | `ver_cards_info/` | Hechas. Pendiente de revisión visual. |
+| Leer (libros) | `libros.html` | Hecho. Pendiente de revisión visual final. |
+| Fichas individuales de libros | `leer_cards_info/` | En revisión. Algunas fichas se han revisado/corregido y quedan otras por revisar. |
+| Explorar (mapa general) | `lugares.html` | En desarrollo avanzado. Tiene mapa general con chinchetas a España, Japón y Reino Unido. |
+| Explorar (mapas por país) | `lugares/españa.html`, `lugares/japon.html`, `lugares/reino_unido.html` | En desarrollo avanzado. Cada mapa tiene una sola chincheta activa (Bilbao, Kyoto y Oxford). |
+| Fichas individuales de lugares | `lugares/bilbao.html`, `lugares/kyoto.html`, `lugares/oxford.html` | En preparación/revisión. Bilbao y Oxford tienen `ficha--viaje`; Kyoto está pendiente de añadir esa clase. |
+| JOMO (sobre el blog) | `sobre.html` | Pendiente. Tiene header y footer comunes, pero el `main` está vacío y falta el `h1`. |
 
 ## Tecnologías
 
 - HTML semántico, un solo `h1` por página y uso de `<picture>` para las imágenes.
 - CSS plano (sin Sass), con custom properties en `:root` y metodología BEM.
 - JavaScript para las interacciones y animaciones de la web.
-- Leaflet y OpenStreetMap previstos para el mapa interactivo de la página Explorar.
+- Leaflet y OpenStreetMap estaban previstos en la planificación para el mapa interactivo. La implementación actual de Explorar utiliza mapas en imagen y chinchetas con enlaces.
 - Tipografías de Google Fonts: Instrument Serif, Instrument Sans e Inter.
 - Imágenes en formatos AVIF, WebP y PNG/JPG, según el recurso.
 
@@ -74,7 +76,7 @@ El apartado Ver permite acceder a una selección de películas y series mediante
 - Las tarjetas utilizan imágenes en formatos AVIF, WebP y PNG/JPG.
 - Cada tarjeta permite acceder a su ficha individual.
 - Las fichas individuales comparten una estructura y un diseño común.
-- La navegación visual entre películas y series se mantiene también en las fichas, con los botones correspondientes y el título JOMO centrado entre ellos.
+- La navegación visual entre películas y series se mantiene también en las fichas.
 
 Las fichas incluyen información de cada obra, como título, datos principales, sinopsis, valoración y espacio para la opinión personal.
 
@@ -82,7 +84,7 @@ Se han preparado nueve fichas de películas y diez fichas de series.
 
 ## Apartado Leer: libros
 
-El apartado Leer está terminado. Incluye una biblioteca de libros y las fichas individuales de información de cada uno.
+El apartado Leer incluye una biblioteca de libros y las fichas individuales de información de cada uno.
 
 - `libros.html` contiene la biblioteca de libros.
 - La biblioteca permite acceder a las fichas individuales.
@@ -96,7 +98,37 @@ He preparado las imágenes de las portadas y he añadido las direcciones y rutas
 
 Durante la revisión se corrigieron las rutas relativas de las fichas para que pudieran acceder correctamente al CSS, JavaScript, imágenes y enlaces de navegación desde su subcarpeta.
 
-El apartado Leer queda completado y no tiene tareas pendientes.
+### Revisión de las fichas individuales
+
+También he utilizado Claude para revisar y corregir algunas fichas de información de los libros.
+
+Las fichas en las que se han realizado correcciones son:
+
+- `alquimista.html`
+- `archivos_disney.html`
+- `biblioteca.html` (La biblioteca de la medianoche)
+- `canciones_paula.html`
+
+Queda pendiente revisar las demás fichas para comprobar que mantienen la estructura, el diseño y las rutas correctas.
+
+## Apartado Explorar: lugares
+
+El apartado Explorar está en desarrollo avanzado.
+
+- `lugares.html` muestra el mapa general y enlaza a España, Japón y Reino Unido.
+- `lugares/españa.html`, `lugares/japon.html` y `lugares/reino_unido.html` muestran el mapa de cada país.
+- Solo hay una chincheta activa por país en esta entrega: Bilbao, Kyoto y Oxford.
+- Las fichas de lugar preparadas son `lugares/bilbao.html`, `lugares/kyoto.html` y `lugares/oxford.html`.
+
+Las fichas de lugar mantienen:
+
+- Header y footer comunes.
+- Encabezado con JOMO y subtítulo «Joy of Missing Out, desconectar para conectar».
+- Botón/enlace para volver a Explorar.
+- Imagen mediante `<picture>` con AVIF, WebP y PNG.
+- Tarjeta de información `ficha-viaje`.
+
+Queda pendiente revisar visualmente Bilbao, Kyoto y Oxford y ajustar Kyoto para que use la clase `ficha--viaje` como las otras fichas de lugar.
 
 ## Estructura del repositorio
 
@@ -109,68 +141,94 @@ jomo_web/
 ├── libros.html
 ├── lugares.html
 ├── sobre.html
+├── lugares/
+│   ├── bilbao.html
+│   ├── españa.html
+│   ├── japon.html
+│   ├── kyoto.html
+│   ├── oxford.html
+│   └── reino_unido.html
 ├── ver_cards_info/
-│   ├── benjamin_button.html
+│   ├── anatomia_grey.html
+│   ├── benjamis_button.html
+│   ├── cha_cha_cha.html
+│   ├── gilmor.html
 │   ├── gran_torino.html
 │   ├── intocable.html
+│   ├── king_the_land.html
+│   ├── kotaro.html
 │   ├── kung_fu_panda.html
 │   ├── manostijeras.html
 │   ├── mery_max.html
-│   ├── the_menu.html
-│   ├── razones_odiarte.html
-│   ├── vida_bella.html
-│   ├── anatomia_grey.html
-│   ├── cha_cha_cha.html
-│   ├── gilmore.html
-│   ├── king_the_land.html
-│   ├── kotaro.html
 │   ├── modern_family.html
-│   ├── omi.html
+│   ├── oni.html
+│   ├── razones_odiarte.html
 │   ├── recien_llegados.html
+│   ├── the_menu.html
 │   ├── this_is_us.html
-│   └── treinta_nueve.html
+│   ├── treinta_nueve.html
+│   └── vida_bella.html
 ├── leer_cards_info/
-│   └── fichas individuales de libros
+│   ├── alquimista.html
+│   ├── archivos_disney.html
+│   ├── biblioteca.html
+│   ├── canciones_paula.html
+│   ├── chocolate.html
+│   ├── lista_deseos.html
+│   ├── luna.html
+│   ├── pixar.html
+│   ├── principito.html
+│   └── voz_dormida.html
 ├── css/
 │   └── index.css
 ├── js/
-│   └── index.js
+│   ├── index.js
+│   ├── biblioteca.js
+│   ├── peliculas_cards.js
+│   └── series_cards.js
 ├── media/
-│   ├── favicon.svg
+│   ├── favicon_jomo.svg
 │   ├── home_first.png
 │   ├── home_second.png
 │   ├── film_home.png
 │   ├── book_home.png
 │   ├── compass_home.png
-│   ├── ver/
-│   └── leer/
+│   ├── explorar/
+│   ├── leer/
+│   ├── sobre/
+│   └── ver/
 ├── prompts/
+│   ├── prompt-ficha-informacion.md
 │   ├── prompt-home.md
-│   └── prompt-ficha-informacion.md
+│   ├── promt-bilbao.md
+│   └── promt-leer.md
 ├── skills/
+│   ├── animacion-scroll.md
 │   ├── bem.md
 │   ├── css-variables.md
+│   ├── ficha-libros.md
+│   ├── fichas-informacion.md
+│   ├── fichas-lugares.md
 │   ├── html.md
-│   ├── responsive.md
-│   ├── seo-og.md
 │   ├── nombres-archivos.md
-│   ├── animacion-scroll.md
-│   └── fichas-informacion.md
-├── AGENTS.md
-├── PLAN.md
+│   ├── responsive.md
+│   ├── rutas-relativas.md
+│   └── seo-og.md
+├── agents.md
+├── plan.md
 ├── README.md
 ├── .gitignore
 └── .gitattributes
 ```
 
-**Nota sobre los archivos compartidos:** el proyecto utiliza `css/index.css` como hoja de estilos común y `js/index.js` como archivo JavaScript común. Las páginas comparten los estilos y comportamientos generales, en lugar de duplicar un CSS y un JS para cada página.
+**Nota sobre los archivos compartidos:** el proyecto utiliza `css/index.css` como hoja de estilos común y `js/index.js` como archivo JavaScript común. Algunas páginas también cargan scripts específicos (`biblioteca.js`, `series_cards.js`, etc.); conviene revisar cuáles se mantienen en la versión final. `js/home.js` lo eliminé porque estaba vacío (PENDIENTE DE CONFIRMAR su estado en Git).
 
 ## Organización del trabajo y control del proyecto
 
 El proyecto se desarrolla con ayuda de herramientas de inteligencia artificial, pero las decisiones y el control del trabajo corresponden a la responsable del proyecto.
 
 - **Código:** las IA proponen el código en la conversación. Yo lo reviso, lo adapto y decido qué incorporar al proyecto.
-- **Documentación:** creo, modifico y actualizo manualmente los archivos Markdown (`.md`), como `README.md`, `PLAN.md` y `AGENTS.md`. Las IA pueden proponer textos y contenidos para estos documentos.
+- **Documentación:** creo, modifico y actualizo manualmente los archivos Markdown (`.md`), como `README.md`, `plan.md` y `agents.md`. Las IA pueden proponer textos y contenidos para estos documentos.
 - **Control de versiones:** realizo manualmente las operaciones de Git, incluidos los commits y los envíos (`push`) al repositorio de GitHub.
 - **Decisiones finales:** superviso el proceso, reviso los resultados y decido qué propuestas de la IA se incorporan.
 
@@ -178,10 +236,12 @@ El proyecto se desarrolla con ayuda de herramientas de inteligencia artificial, 
 
 | Herramienta | Modelo | Para qué la usé |
 |---|---|---|
-| ChatGPT | GPT-6 | Documentación, revisión del diseño, estructura HTML, CSS, JavaScript, fichas individuales y corrección de rutas relativas. |
+| ChatGPT | GPT-6 | Documentación, revisión del diseño, estructura HTML, CSS, JavaScript, fichas individuales, corrección de rutas relativas y trabajo del apartado Explorar (incluida la ficha de Kyoto). |
 | Claude | Sonnet 5.5 | Lectura del diseño de Figma y extracción de sus características visuales. |
+| Claude | Modelo no especificado en esta revisión | Revisión y corrección de algunas fichas individuales de libros del apartado Leer. |
+| OpenCode | Big Pickle | Revisión técnica del repositorio (estado de Git, rutas, favicon, estructura HTML/CSS) y propuesta de correcciones/documentación. No modificó archivos ni hizo commits. |
 
-El detalle de qué IA trabajó en cada sesión está en `PLAN.md`. Los roles y responsabilidades están descritos en `AGENTS.md`.
+El detalle de qué IA trabajó en cada sesión está en `plan.md`. Los roles y responsabilidades están descritos en `agents.md`.
 
 ## Prompts principales
 
@@ -189,18 +249,25 @@ Los prompts completos y reutilizables están en la carpeta `prompts/`.
 
 - [`prompts/prompt-home.md`](prompts/prompt-home.md): prompt para trabajar en la página de inicio.
 - [`prompts/prompt-ficha-informacion.md`](prompts/prompt-ficha-informacion.md): prompt para crear las fichas individuales.
+- [`prompts/promt-bilbao.md`](prompts/promt-bilbao.md): prompt utilizado para la ficha de Bilbao / trabajo de Explorar.
+- [`prompts/promt-leer.md`](prompts/promt-leer.md): prompt utilizado para el apartado Leer.
 
 Algunos fragmentos de mis mensajes que más resultado dieron:
 
 - *«No quiero que me toques el código directamente. Pásamelo escrito»*.
-- *«Te paso el HTML, corrígelo y pásamelo entero. No me pases trozos. Que sea copiar y pegar»*.
-- *«Pásame el CSS entero con root y todo para que el diseño sea exactamente como en la home-a del Figma»*.
-- *«El punto quiero que sea una mancha difuminada, no puntitos»*.
+- *«Te paso el HTML, corrígelo y pásamelo entero. No me pases trozos.»*.
+- *«Pásame el CSS entero con root para que el diseño sea exactamente como en la home-a del Figma»*.
 - *«Mantener el mismo formato de header y footer en todos los archivos HTML»*.
+
+Frases mías que me han funcionado en esta fase:
+
+- *«NO modifiques ningún archivo, aunque tengas acceso a la carpeta: entrégamelo todo escrito en el chat»*.
+- *«Basa la documentación solo en lo que se ha hecho y en lo que te cuento. No inventes cambios, fechas ni decisiones»*.
+- *«Usa la plantilla de Bilbao y conserva la estructura, el header, el footer y las clases. Cambia únicamente los datos específicos de cada lugar»*.
 
 ## Partes generadas con IA
 
-- Estructura inicial del repositorio y documentación (`.gitignore`, `.gitattributes`, `PLAN.md`, `AGENTS.md` y `skills/`).
+- Estructura inicial del repositorio y documentación (`.gitignore`, `.gitattributes`, `plan.md`, `agents.md` y `skills/`).
 - Lectura del diseño de Figma para extraer colores, tipografías y estructura.
 - Estructura HTML de la home.
 - CSS de la home (`css/index.css`): variables, estilos generales, componentes con BEM y diseño responsive.
@@ -209,19 +276,35 @@ Algunos fragmentos de mis mensajes que más resultado dieron:
 - Fichas individuales de películas y series, siguiendo una estructura común.
 - Apartado Leer: biblioteca de libros y fichas individuales de información.
 - Corrección de rutas relativas en los HTML de las fichas individuales de libros.
+- Revisión y corrección de algunas fichas de libros con Claude.
 - Organización de las rutas relativas para imágenes y recursos.
+- Revisión de los HTML del proyecto y del apartado Explorar (ChatGPT GPT-6).
+- Propuesta de estructura HTML para la ficha de Kyoto, basada en la plantilla de Bilbao.
+- Revisión técnica del repositorio con OpenCode (Big Pickle): comprobación de rutas, favicon, `h1` y coherencia de fichas de Explorar.
+- Propuesta de corrección de `css/index.css` y de ajustes HTML puntuales (entregadas en chat, sin aplicar en archivos).
 - Prompts reutilizables para la home y las fichas de información.
 
 ## Cambios hechos manualmente y revisiones
 
 ### Lo que detecté y pedí cambiar
 
-- La IA había supuesto la tipografía Timeless Serif. Mi Figma utiliza Instrument Serif, Instrument Sans e Inter, y señalé que había que corregirlo.
+- Detecté que la IA había supuesto la tipografía Timeless Serif. Mi Figma utiliza Instrument Serif, Instrument Sans e Inter, y pedí corregirlo.
 - Detecté que la IA cambiaba en distintas ocasiones el formato del header y del footer entre diferentes archivos HTML. Pedí mantener la misma estructura y diseño común en todas las páginas.
-- Quise que cada página compartiera una estructura de estilos y scripts, en lugar de tener archivos duplicados.
+- Pedí que cada página compartiera una estructura de estilos y scripts, en lugar de tener archivos duplicados.
 - Pedí cambiar los puntos del efecto hover por una mancha difuminada.
 - Pedí que los archivos de código se entregaran completos, para poder copiarlos, revisarlos y adaptarlos.
-- Durante el desarrollo de las fichas, indiqué que los botones visuales de películas y series debían mantenerse y que JOMO tenía que quedar centrado entre ellos.
+- Durante el desarrollo de las fichas, pedí mantener los botones visuales de películas y series y que JOMO quedara centrado entre ellos.
+- Pedí mantener las imágenes en `<picture>` con AVIF, WebP y PNG/JPG.
+
+### Lo que detectó la IA y revisé
+
+- Al leer el Figma, se comprobó que la paleta real era azul y marfil, no la paleta cálida que se había planteado inicialmente.
+- En el HTML de la home faltaban los scripts y las fuentes.
+- La imagen del libro tenía el `src` vacío (`media/`). Se corrigió en la versión entregada.
+- La primera estructura de la home propuesta no coincidía con el frame «HOME - a» y se rehízo.
+- En las fichas individuales de libros se detectaron rutas relativas incorrectas. Se revisaron y corrigieron para que los recursos pudieran cargarse desde `leer_cards_info/`.
+- Durante la revisión posterior con Claude se corrigieron algunas fichas de libros. Queda pendiente comprobar las demás.
+- En la revisión del 20 de diciembre (OpenCode / Big Pickle), se detectó que `series_card.html` mantiene el favicon antiguo, que `lugares/kyoto.html` no tiene `ficha--viaje`, que `peliculas_card.html` y `series_card.html` usan `footer__marca` como enlace, que `sobre.html` no tiene `h1` ni contenido en `main`, y que `skills/rutas-relativas.md` tenía un ejemplo de ruta que no coincide con la ubicación real de `lugares/bilbao.html`.
 
 ### Cambios realizados manualmente por mí
 
@@ -237,32 +320,27 @@ Algunos fragmentos de mis mensajes que más resultado dieron:
 - Asigné `home_first.png` y `home_second.png` a las dos fotografías del hero.
 - Preparé las imágenes de las portadas de los libros.
 - Añadí las direcciones y rutas de los archivos HTML que creé para las fichas individuales de los libros.
+- Añadí manualmente JOMO y su subtítulo en las fichas de lugares, utilizando las clases comunes del apartado Explorar para mantener el centrado.
+- Añadí manualmente clases específicas a los elementos `<picture>` para facilitar la adaptación individual de las imágenes.
+- Añadí manualmente el favicon en las páginas que fui revisando.
 - Creo y modifico manualmente los archivos de documentación Markdown (`.md`).
 - Realizo manualmente los commits y los envíos (`push`) al repositorio.
 
-### Lo que detectó la IA y revisé
-
-- Al leer el Figma, se comprobó que la paleta real era azul y marfil, no la paleta cálida que se había planteado inicialmente.
-- En el HTML de la home faltaban los scripts y las fuentes.
-- La imagen del libro tenía el `src` vacío (`media/`). Se corrigió en la versión entregada.
-- La primera estructura de la home propuesta no coincidía con el frame «HOME - a» y se rehízo.
-- En las fichas individuales de libros se detectaron rutas relativas incorrectas. Se revisaron y corrigieron para que los recursos pudieran cargarse desde la carpeta `leer_cards_info/`.
-
 ## Comparación con el proyecto manual
 
-Esta sección recoge mi valoración personal del proceso. Debe completarse a partir de la comparación entre las dos versiones del proyecto.
+Esta sección recoge mi valoración personal del proceso. La completaré y revisaré al final del proyecto.
 
-- **Qué ha sido más rápido con IA:** la IA me ha ayudado a generar estructuras HTML y CSS, desarrollar las fichas y avanzar en tareas que habría tenido que realizar manualmente.
-- **Qué ha sido más difícil de controlar:** la IA hizo suposiciones sobre el diseño sin haber interpretado correctamente el Figma. Propuso una tipografía y una paleta que no correspondían al diseño real. También cambió varias veces el formato del header y el footer entre diferentes HTML. Fue necesario revisar y corregir esas propuestas.
-- **Qué partes del código he tenido que corregir:** he tenido que señalar diferencias en fuentes, colores, rutas, imágenes, scripts y estructura común de las páginas.
-- **Qué resultado visual es más fiel al diseño de la PEC 3:** [Completar después de comparar la web con el Figma].
-- **Qué he aprendido al comparar ambos procesos:** la IA puede ayudarme a avanzar y resolver dudas, pero necesito entender, revisar y adaptar el código generado. Las decisiones finales de diseño siguen siendo mías.
+- **Qué ha sido más rápido con IA:** he podido preparar estructuras HTML, fichas y propuestas de corrección con más rapidez que haciéndolo todo desde cero. También me ha ayudado a revisar rutas y a detectar errores repetidos.
+- **Qué ha sido más difícil de controlar:** la IA ha hecho suposiciones que no coincidían con mi diseño de Figma y ha cambiado formatos entre páginas (por ejemplo, header/footer o rutas). También he tenido que revisar con cuidado el código para no perder coherencia visual.
+- **Qué partes del código he tenido que corregir:** he tenido que corregir o revisar tipografías, colores, rutas relativas, favicon, estructura común de páginas, clases de fichas y nombres de archivos.
+- **Qué resultado visual es más fiel al diseño de la PEC 3:** [PENDIENTE DE COMPLETAR después de comparar la web con el Figma].
+- **Qué he aprendido al comparar ambos procesos:** la IA me ayuda a avanzar y a resolver dudas, pero no sustituye mi criterio. Necesito entender el código, comprobar el resultado y decidir yo qué cambios se incorporan.
 
 ## Documentación del proceso
 
-- [`PLAN.md`](PLAN.md): historial del proyecto, sesión por sesión.
-- [`AGENTS.md`](AGENTS.md): roles de IA que han trabajado en el proyecto y reglas comunes.
-- [`skills/`](skills/): reglas y criterios del proyecto (BEM, variables CSS, HTML, responsive, SEO y Open Graph, nombres de archivo, animaciones con scroll y fichas de información).
+- [`plan.md`](plan.md): historial del proyecto, sesión por sesión.
+- [`agents.md`](agents.md): roles de IA que han trabajado en el proyecto y reglas comunes.
+- [`skills/`](skills/): reglas y criterios del proyecto (BEM, variables CSS, HTML, responsive, SEO y Open Graph, nombres de archivo, animaciones con scroll y fichas).
 - [`prompts/`](prompts/): prompts principales utilizados.
 
 ## Buenas prácticas aplicadas
@@ -280,4 +358,4 @@ Esta sección recoge mi valoración personal del proceso. Debe completarse a par
 
 ## Cómo ver el proyecto
 
-Abre `index.html` en el navegador o utiliza la extensión Live Server de Visual Studio Code. No necesita instalación de dependencias para visualizar la home.
+Abre `index.html` en el navegador o utiliza la extensión Live Server de Visual Studio Code. No necesita instalación de dependencias para visualizar la web.

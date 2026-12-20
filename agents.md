@@ -23,6 +23,7 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 - No modificar su estructura, clases, contenido ni navegación al crear nuevas páginas, salvo que la responsable del proyecto lo solicite expresamente.
 - Antes de entregar un HTML completo, comprobar que el header y el footer conservan el formato común del proyecto.
 - No introducir variaciones entre páginas por iniciativa propia.
+- Mantener `footer__marca` como `<p>`, no como enlace, salvo indicación expresa.
 
 ### CSS y JavaScript
 
@@ -31,6 +32,8 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 - Utilizar `js/index.js` como archivo JavaScript común.
 - No crear archivos CSS o JS adicionales sin que sea necesario y sin consultarlo previamente.
 - Respetar las custom properties y las clases BEM existentes.
+- Cuando una página o ficha necesite estilos propios, utilizar clases modificadoras para limitar su aplicación y evitar que afecten a otras páginas.
+- Comprobar visualmente los cambios antes de considerarlos terminados.
 
 ### Imágenes
 
@@ -38,6 +41,8 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 - Respetar los nombres de archivo y las rutas proporcionadas.
 - Utilizar los formatos disponibles (AVIF, WebP y PNG/JPG).
 - No sustituir un elemento `<picture>` por un `<img>` aislado.
+- Mantener el orden de los formatos: AVIF, WebP y, por último, PNG o JPG como alternativa.
+- Comprobar que las rutas de las imágenes corresponden a su ubicación real.
 
 ### Rutas relativas
 
@@ -48,6 +53,14 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 - Mantener los nombres de archivo y carpetas exactamente como los proporciona la responsable del proyecto.
 - Antes de entregar una corrección, comprobar que las rutas corresponden a la estructura real del proyecto.
 - No modificar otras partes del HTML cuando la tarea solicitada sea únicamente corregir rutas.
+
+### Fichas de lugares (Explorar)
+
+- Mantener la estructura común aprobada: header, encabezado JOMO, subtítulo, navegación para volver a Explorar, imagen, tarjeta de información y footer.
+- Usar el encabezado con `ver-cards__contenido`, `h1.ver-cards__titulo` (JOMO) y `p.ver-cards__subtitulo`.
+- En las fichas de viaje usar `section.ficha.ficha--viaje` para limitar estilos específicos.
+- Mantener una sola chincheta activa por país en esta entrega.
+- No inventar lugares, rutas, imágenes ni contenido.
 
 ## Agentes
 
@@ -78,7 +91,7 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 - **Rol:** construir las páginas HTML y sus componentes.
 - **Responsabilidades:** Inicio, películas y series, libros, sobre el blog, fichas individuales y tarjetas.
 - **Herramienta usada:** Claude Sonnet 5.5 y ChatGPT GPT-6.
-- **Sesiones:** 1, 2 y 3.
+- **Sesiones:** 1, 2, 3 y 4.
 
 ### Agente 5: Interacción con JavaScript
 
@@ -90,9 +103,16 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 ### Agente 6: Revisora de calidad
 
 - **Rol:** comprobar que se cumplen las buenas prácticas y los requisitos de la PEC.
-- **Responsabilidades:** validar HTML, revisar BEM, responsive, Open Graph y accesibilidad básica.
-- **Herramienta usada:** pendiente de definir.
-- **Sesiones:** 7.
+- **Responsabilidades:** validar HTML, revisar BEM, responsive, Open Graph, accesibilidad básica, rutas, favicon y coherencia estructural.
+- **Herramienta usada:** OpenCode (Big Pickle) para revisión puntual.
+- **Sesiones:** revisión puntual (20 de diciembre de 2026).
+
+### Agente 7: Revisora de fichas de información
+
+- **Rol:** revisar y corregir detalles de las fichas individuales.
+- **Responsabilidades:** comprobar y corregir aspectos de las fichas de información de los libros, respetando la estructura común y las rutas del proyecto.
+- **Herramienta usada:** Claude (modelo no especificado).
+- **Sesiones:** 4.
 
 ## Sesiones de trabajo
 
@@ -158,6 +178,111 @@ El apartado Leer está terminado. La biblioteca y las fichas individuales de inf
 
 No quedan tareas pendientes en este apartado.
 
+### Sesión del 19 de diciembre de 2026 — Apartado Explorar y revisión de fichas
+
+**Agentes utilizados:** ChatGPT GPT-6 y Claude Sonet 5.5..
+
+**Herramientas:** ChatGPT y Claude, mediante conversación.
+
+**Hora de finalización:** 22:00.
+
+**Tareas realizadas con ChatGPT GPT-6:**
+
+- Preparación del HTML de la ficha de Bilbao.
+- Propuesta de estilos CSS específicos para fichas de lugares.
+- Adaptación de la distribución de los apartados de información.
+- Preparación de imágenes para las tarjetas de información.
+- Adaptación de las rutas relativas al archivo `lugares/españa/bilbao.html`.
+
+**Tareas realizadas con Claude:**
+
+- Revisión y corrección de algunos detalles de las fichas individuales de libros ubicadas en `leer_cards_info/`.
+- Fichas revisadas hasta ahora:
+  - `alquimista`
+  - `archivos_disney`
+  - `biblioteca_medianoche`
+  - `canciones_paula`
+
+Queda pendiente revisar las demás fichas.
+
+**Cambios realizados manualmente por la responsable del proyecto:**
+
+- Actualización de la ruta de la imagen de navegación a `media/explorar/`.
+- Incorporación de los formatos AVIF, WebP y PNG para la imagen de navegación.
+- Revisión del HTML de Bilbao y preparación de una versión actualizada.
+- Mantenimiento de las rutas de las imágenes de Bilbao dentro de `media/explorar/españa/`.
+
+**Incidencias detectadas durante el trabajo:**
+
+- La primera propuesta de la imagen de navegación no respetaba el sistema de imágenes del proyecto.
+- La responsable del proyecto señaló que todas las imágenes debían mantener el elemento `<picture>` con sus tres formatos: AVIF, WebP y PNG.
+- Se recordó la importancia de comprobar las rutas relativas según la ubicación de cada HTML.
+- Se estableció que los estilos específicos de cada ficha deben limitarse mediante clases modificadoras para evitar cambios no deseados en otras páginas.
+
+**Forma de trabajo:**
+
+Las IA proponen y entregan el código en el chat. La responsable del proyecto lo revisa, adapta y copia manualmente. Las IA no modifican directamente los archivos del repositorio.
+
+La responsable del proyecto realiza manualmente los cambios en Markdown y las operaciones de Git.
+
+**Reglas nuevas:**
+
+- Mantener el sistema `<picture>` con AVIF, WebP y PNG.
+- Respetar las rutas relativas según la ubicación de cada HTML.
+- No modificar el header ni el footer comunes sin autorización.
+- Limitar los estilos específicos de una ficha mediante clases modificadoras para evitar cambios en otras páginas.
+- Comprobar los cambios visualmente antes de considerarlos terminados.
+
+**Estado al finalizar la sesión:**
+
+La ficha de Bilbao tiene preparada su estructura HTML y una primera propuesta de estilos CSS. Queda revisar visualmente los tamaños y la distribución de los contenedores.
+
+Claude ha revisado y corregido algunos detalles de cuatro fichas de libros. Queda pendiente revisar las demás fichas de `leer_cards_info/`.
+
+### Sesión del 20 de diciembre de 2026 — Revisión de Explorar y HTML
+
+**Agente utilizado:** Agente 4 (Maquetadora de páginas) / revisión de HTML.
+
+**Herramienta:** ChatGPT — GPT-6.
+
+**Hora de finalización:** 01:30.
+
+**Tareas realizadas:**
+
+- Revisión de todos los HTML.
+- Revisión del apartado Explorar y de las fichas individuales de lugares.
+- Preparación del HTML de Kyoto utilizando Bilbao como plantilla.
+
+**Cambios realizados manualmente por la responsable del proyecto:**
+
+- Añadió manualmente JOMO y su subtítulo en las fichas de lugares, utilizando las clases comunes `ver-cards__contenido`, `ver-cards__titulo` y `ver-cards__subtitulo`.
+- Añadió manualmente clases específicas a los elementos `<picture>` para facilitar la adaptación individual de las imágenes.
+- Añadió manualmente el favicon en las páginas que fue revisando.
+- Eliminó `js/home.js` porque estaba vacío.
+
+**Forma de trabajo:**
+
+La IA entregó propuestas y código en el chat. La responsable del proyecto revisó, adaptó y copió manualmente. No se modificaron archivos directamente.
+
+### Sesión del 20 de diciembre de 2026 — Revisión técnica puntual (OpenCode)
+
+**Agente utilizado:** Agente 6 (Revisora de calidad).
+
+**Herramienta:** OpenCode — Big Pickle.
+
+**Hora de finalización:** 02:30.
+
+**Tareas realizadas:**
+
+- Revisión del estado de Git desde el último commit (solo comandos de consulta).
+- Comprobación de rutas locales, favicon, `h1` y estructura común en HTML.
+- Revisión de coherencia del apartado Explorar (Bilbao, Kyoto y Oxford).
+- Propuesta de correcciones en chat (HTML/CSS/documentación), sin modificar archivos.
+
+**Forma de trabajo:**
+
+No se modificaron archivos ni se ejecutaron comandos Git de escritura. La responsable del proyecto decide qué incorporar.
+
 ## Forma de trabajo con IA
 
 La IA debe:
@@ -170,6 +295,9 @@ La IA debe:
 - Explicar brevemente las partes importantes del código.
 - Mantener la coherencia visual y estructural entre todas las páginas.
 - Comprobar las rutas relativas según la ubicación de cada HTML.
+- Mantener los elementos `<picture>` y los formatos de imagen disponibles.
+- Limitar los estilos específicos mediante clases modificadoras cuando corresponda.
+- Recomendar una comprobación visual antes de dar por terminado un cambio.
 - No modificar directamente los archivos del repositorio.
 - No crear ni modificar directamente los archivos de documentación Markdown (`.md`). Puede proporcionar el contenido completo para que la responsable lo revise y lo incorpore manualmente.
 - No realizar commits, `push` ni otras operaciones de Git. Puede explicar los pasos y proporcionar los comandos para que la responsable los ejecute manualmente.
