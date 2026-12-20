@@ -33,7 +33,8 @@ Registro de todo lo que se ha hecho, en orden. Se actualiza al final de cada ses
 - [x] Sesión 4: Películas y series, Libros y fichas
 - [x] Sesión 5: Lugares con mapas en imagen y chinchetas
 - [x] Sesión 6: JOMO, animaciones, menú móvil y responsive
-- [ ] Open Graph: pendiente hasta publicar la web (hace falta la URL real)
+- [x] Publicación de la web en Vercel y conexión con GitHub.
+- [x] Open Graph: revisar y confirmar las URL, los títulos y las imágenes señaladas en la auditoría.
 - [ ] Sesión 7: revisión manual (en curso) y README final
 
 ## Historial
@@ -51,7 +52,7 @@ Registro de todo lo que se ha hecho, en orden. Se actualiza al final de cada ses
   - Desarrollo de la animación de imágenes con scroll, puntos al hover, footer en bucle, menú móvil y newsletter.
 - **Revisado y cambiado por mí:**
   - La IA supuso Timeless Serif y una paleta cálida que no estaban en mi Figma. Lo corregí aportando las fuentes reales.
-  - Detecté y corregí nombres mal escritos (`promts`, `libos.html`).
+  - Detecté y corregí nombres mal escritos (`prompts`, `libos.html`).
   - Renombré `skill` a `skills`.
   - Eliminé el `home.js` antiguo.
   - Asigné `home_first.png` y `home_second.png` a las dos fotos del hero.
@@ -154,7 +155,7 @@ Al revisar el diseño real de Figma se detectaron varias diferencias respecto al
 
 He corregido los siguientes nombres:
 
-- `promts` → `prompts`
+- `prompts` → `prompts`
 - `libos.html` → `libros.html`
 - `skill` → `skills`
 - `nombre_archivos.md` → `nombres-archivos.md`
@@ -424,7 +425,7 @@ La IA proporciona las propuestas de código en el chat. Yo reviso, adapto y apli
 - Hay colores y medidas en `px` fuera de `:root` y de las media queries en `css/index.css`.
 - Las zonas táctiles de las chinchetas y de algunos campos de formulario son pequeñas.
 - Los JPG de Kyoto y Oxford pesan 11 MB cada uno. Decido no tocarlos: no superan el límite de GitHub.
-- Open Graph y `[URL-DE-TU-WEB]`: pendiente de publicar la web.
+- Open Graph y `https://jomo-zeta.vercel.app/`: pendiente de publicar la web.
 
 #### Estado
 
@@ -433,3 +434,134 @@ Todos los HTML están terminados. Estoy en la fase de revisión. Quedan el READM
 #### Forma de trabajo
 
 La IA audita y propone. Yo decido qué se corrige, aplico los cambios manualmente y hago los commits y los push.
+
+### Sesión de trabajo y revisión: 20 de diciembre de 2026
+
+#### Claude (Sonnet 5.5)
+
+**Hora:** 19:30.
+
+**Objetivo:** publicar la web, completar el Open Graph y cerrar los pendientes de código de la auditoría.
+
+**Trabajo realizado con Claude**
+
+- Guio la publicación de la web. Se utilizó Vercel en lugar de GitHub Pages. La web está publicada en https://jomo-zeta.vercel.app/ y conectada al repositorio de GitHub, por lo que cada `push` actualiza la publicación.
+- Propuso el apartado «Web publicada» del README con la URL de Vercel.
+- Proporcionó una plantilla de etiquetas Open Graph y Twitter para las 42 páginas HTML.
+- Detectó que la home utilizaba la imagen de ejemplo de metatags.io.
+- Redactó un mensaje para solicitar a OpenCode una revisión en solo lectura de Open Graph, rutas, `h1`, favicon, footer y mayúsculas.
+- Comparó los informes de OpenCode y ChatGPT e identificó las diferencias entre ellos.
+- Propuso los archivos completos `js/biblioteca.js` y `js/jomo.js`, incorporando el respeto a `prefers-reduced-motion`.
+- Propuso los archivos completos `js/peliculas_cards.js` y `js/series_cards.js`, eliminando los 10 `console.log` y corrigiendo el comentario de duración a «1 segundo».
+- Explicó conceptos como los breakpoints, los prompts antiguos y `prefers-reduced-motion`.
+- Preparó un resumen para continuar la revisión con ChatGPT.
+
+**Trabajo realizado por la responsable del proyecto**
+
+- Publiqué la web en Vercel y la conecté al repositorio de GitHub.
+- Añadí las etiquetas Open Graph y Twitter a los 42 archivos HTML.
+- Copié manualmente en Visual Studio Code los cuatro archivos JavaScript propuestos por Claude.
+- Comprobé mediante comandos que no quedaban colores sueltos ni valores `px` fuera de las media queries en `css/index.css`.
+- Pasé el proyecto a ChatGPT para realizar una segunda revisión en solo lectura.
+- Probé los cuatro archivos JavaScript en el navegador.
+- La revisión de ChatGPT se realizó sobre el ZIP `jomo_web(1).zip`, compartido el 20 de diciembre de 2026.
+- Revisé y eliminé las clases CSS sin uso detectadas durante la auditoría.
+
+#### OpenCode (modelo Big Pickle)
+
+**Rol:** auditor en solo lectura. No modificó archivos ni realizó commits ni `push`.
+
+**Informe final de la Fase 5, anterior a la revisión de Open Graph**
+
+OpenCode comprobó los siguientes aspectos:
+
+- El repositorio estaba al día con `origin/main`: 26 commits y 310 archivos en Git.
+- Los archivos `.gitignore` y `.gitattributes` eran correctos.
+- El último commit real era `dc9ada9`, no `d455027`, como se había indicado anteriormente.
+- El proyecto cumplía los mínimos de la PEC y no presentaba problemas que bloquearan la entrega.
+
+**Estimación de la rúbrica: 14/15 puntos.**
+
+| Apartado | Puntuación |
+|---|---:|
+| GIT | 5/5 |
+| PLAN | 3,5/4 |
+| AGENTS | 2,5/3 |
+| SKILLS | 2/2 |
+| README | 1/1 |
+
+También detectó:
+
+- `PLAN.md` (línea 407) y `AGENTS.md` (línea 398) indicaban que la Fase 4 estaba pendiente de resultado.
+- Dos prompts conservaban nombres o referencias antiguas:
+  - `prompts/prompt-home.md`: referencias a `sobre.html`, `peliculas.html` y «mapa interactivo».
+  - `prompts/promt-jomo.md`: referencias a `media/sobre/` y `.sobre__formulario--texto`.
+- 10 instrucciones `console.log`.
+- 6 colores sueltos.
+- 3 valores `px` fuera de las media queries.
+- El formulario de contacto no tenía JavaScript.
+- La implementación de `prefers-reduced-motion` estaba incompleta.
+
+**Aspectos que OpenCode no pudo comprobar:** la vista real en navegador, las zonas táctiles, el contraste, la validación W3C y el estado de GitHub en vivo.
+
+**Revisión de Open Graph en los 42 archivos HTML**
+
+OpenCode comprobó:
+
+- Los cinco metadatos `og:*` y los cinco `twitter:*` estaban presentes en las 42 páginas.
+- Había un solo `title` y una sola `description` por página.
+- Las 42 páginas tenían un `h1`, un favicon y un footer común.
+- Se detectaron 648 rutas locales sin errores.
+- No se encontraron riesgos relacionados con nombres en mayúsculas.
+
+También señaló los siguientes problemas:
+
+- 12 páginas tenían valores de `og:url` que apuntaban a nombres de archivo que no existían.
+- 5 valores de `og:title` eran distintos del `title`: `libros`, `lugares`, `peliculas_card`, `series_card` y `oni`.
+- Dos imágenes no existían: `media/og-jomo.jpg` en `index.html` y `media/NOMBRE-IMAGEN` en `ver.html`.
+- Seguían apareciendo los marcadores `[URL-DE-TU-WEB]` en `PLAN.md` (línea 427) y `skills/seo-og.md`.
+- 6 imágenes utilizadas en `og:image` superaban 1 MB.
+- Había cambios sin commit en 42 archivos HTML, `README.md` y `media/jomo_op.jpg`.
+
+OpenCode tampoco pudo comprobar cómo se muestran las tarjetas al compartir los enlaces en redes sociales.
+
+**Trabajo realizado por la responsable del proyecto a partir de los informes**
+
+- Lancé la Fase 5 y la revisión de Open Graph con OpenCode.
+- Compartí sus resultados con Claude para comparar los informes y preparar las correcciones.
+- Apliqué manualmente en Visual Studio Code las propuestas de código de Claude a partir de los hallazgos de OpenCode.
+- Apliqué las correcciones de código propuestas por Claude a partir de los hallazgos de OpenCode.
+- Corregí manualmente las 12 direcciones, los 5 títulos y las dos imágenes señaladas en la revisión de Open Graph.
+
+#### Segunda revisión con ChatGPT
+
+- ChatGPT realizó una revisión estática del proyecto a partir del ZIP compartido, sin modificar archivos ni realizar operaciones de Git.
+- La revisión posterior confirmó que en la versión examinada no quedaban colores sueltos ni valores `px` fuera de las media queries.
+- También se revisaron los archivos de documentación, las reglas del proyecto, los metadatos y los aspectos responsive.
+- Los informes de OpenCode correspondían a una versión anterior del proyecto. Por tanto, sus hallazgos deben interpretarse teniendo en cuenta las correcciones realizadas posteriormente.
+
+#### Estado al terminar la sesión
+
+**Completado:**
+
+- Publicación de la web en Vercel y conexión con GitHub.
+- Incorporación de etiquetas Open Graph y Twitter en los 42 archivos HTML.
+- Copia manual de los cuatro archivos JavaScript propuestos por Claude.
+- Revisión de `prefers-reduced-motion` en biblioteca y libreta.
+- Comprobación de que no quedaban colores sueltos ni valores `px` fuera de las media queries en `css/index.css`.
+
+**Pendiente de confirmar o completar:**
+
+- Comprobar los cuatro archivos JavaScript en el navegador.
+- Confirmar la corrección de las 12 direcciones `og:url` y `twitter:url`, los 5 títulos y las imágenes de `index.html` y `ver.html`.
+- Confirmar si se eliminaron clases CSS sin uso.
+- Revisar el formulario de contacto de `jomo.html`.
+- Cerrar la Fase 4 en `PLAN.md` y `AGENTS.md`.
+- Realizar la revisión final en navegador a 320, 375, 768, 1024 y 1440 px.
+- Realizar el commit y el `push` de los cambios pendientes.
+
+**NO COMPROBADO:**
+
+- La visualización real de la web publicada en Vercel.
+- La apariencia de las tarjetas al compartir los enlaces en redes sociales.
+- El resultado visual y funcional de todas las pruebas responsive.

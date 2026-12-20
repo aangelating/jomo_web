@@ -7,31 +7,34 @@
 
   <title>Películas | JOMO</title>
 
-  <meta
-    name="description"
-    content="Una colección de películas recomendadas por JOMO. Desconectar para conectar."
-  >
-
-  <meta property="og:title" content="Películas | JOMO">
-  <meta
-    property="og:description"
-    content="Descubre nuestra selección de películas."
-  >
-  <meta property="og:type" content="website">
-
   <link rel="icon" href="media/favicon_jomo.svg" type="image/svg+xml">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link
     href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  >
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
   <link rel="stylesheet" href="css/index.css">
-<script defer src="js/index.js"></script>
-<script defer src="js/peliculas_cards.js"></script>
+  <script defer src="js/index.js"></script>
+  <script defer src="js/peliculas_cards.js"></script>
+
+  <meta name="description"
+    content="Una selección de películas para desconectar de las redes sociales y conectar con otras historias." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jomo-zeta.vercel.app/peliculas_card.html" />
+  <meta property="og:title" content="Películas | JOMO" />
+  <meta property="og:description"
+    content="Una selección de películas para desconectar de las redes sociales y conectar con otras historias." />
+  <meta property="og:image" content="https://jomo-zeta.vercel.app/media/ver/boton_peliculas.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://jomo-zeta.vercel.app/peliculas_card.html" />
+  <meta name="twitter:title" content="Películas | JOMO" />
+  <meta name="twitter:description"
+    content="Una selección de películas para desconectar de las redes sociales y conectar con otras historias." />
+  <meta name="twitter:image" content="https://jomo-zeta.vercel.app/media/ver/boton_peliculas.png" />
+
 </head>
 
 <body>
@@ -46,13 +49,7 @@
         JOMO
       </a>
 
-      <button
-        class="header__toggle"
-        type="button"
-        aria-label="Abrir menú"
-        aria-expanded="false"
-        aria-controls="menu"
-      >
+      <button class="header__toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
         Menú
       </button>
 
@@ -104,63 +101,32 @@
 
     <!-- NAVEGACIÓN ENTRE PELÍCULAS Y SERIES -->
 
-    <nav
-      class="ver-cards__navegacion"
-      aria-label="Cambiar entre películas y series"
-    >
+    <nav class="ver-cards__navegacion" aria-label="Cambiar entre películas y series">
 
-      <a
-        class="ver-cards__categoria ver-cards__categoria--activo"
-        href="peliculas_card.html"
-        aria-label="Películas"
-        aria-current="page"
-      >
+      <a class="ver-cards__categoria ver-cards__categoria--activo" href="peliculas_card.html" aria-label="Películas"
+        aria-current="page">
 
         <picture class="ver-cards__picture">
 
-          <source
-            srcset="media/ver/boton_peliculas.avif"
-            type="image/avif"
-          >
+          <source srcset="media/ver/boton_peliculas.avif" type="image/avif">
 
-          <source
-            srcset="media/ver/boton_peliculas.webp"
-            type="image/webp"
-          >
+          <source srcset="media/ver/boton_peliculas.webp" type="image/webp">
 
-          <img
-            class="ver-cards__img"
-            src="media/ver/boton_peliculas.png"
-            alt="Películas"
-          >
+          <img class="ver-cards__img" src="media/ver/boton_peliculas.png" alt="Películas">
 
         </picture>
 
       </a>
 
-      <a
-        class="ver-cards__categoria"
-        href="series_card.html"
-        aria-label="Series"
-      >
+      <a class="ver-cards__categoria" href="series_card.html" aria-label="Series">
 
         <picture class="ver-cards__picture">
 
-          <source
-            srcset="media/ver/boton_series.avif"
-            type="image/avif"
-          >
+          <source srcset="media/ver/boton_series.avif" type="image/avif">
 
-          <source
-            srcset="media/ver/boton_series.webp"
-            type="image/webp"
-          >
+          <source srcset="media/ver/boton_series.webp" type="image/webp">
 
-          <img
-            class="ver-cards__img"
-            src="media/ver/boton_series.png"
-            alt="Series"
-          >
+          <img class="ver-cards__img" src="media/ver/boton_series.png" alt="Series">
 
         </picture>
 
@@ -170,10 +136,7 @@
 
     <!-- COLECCIÓN DE PELÍCULAS -->
 
-    <section
-      class="ver-cards__coleccion ver-cards__coleccion--peliculas"
-      aria-label="Colección de películas"
-    >
+    <section class="ver-cards__coleccion ver-cards__coleccion--peliculas" aria-label="Colección de películas">
 
       <div class="ver-cards__lista">
 
@@ -181,30 +144,17 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/benjamis_button.html"
-            aria-label="Ver ficha de El curioso caso de Benjamin Button"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/benjamis_button.html"
+            aria-label="Ver ficha de El curioso caso de Benjamin Button">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/peliculas/benjamisn_button.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/peliculas/benjamisn_button.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/peliculas/benjamisn_button.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/peliculas/benjamisn_button.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/peliculas/benjamisn_button.png"
-                alt="Carátula de El curioso caso de Benjamin Button"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/peliculas/benjamisn_button.png"
+                alt="Carátula de El curioso caso de Benjamin Button" loading="lazy">
 
             </picture>
 
@@ -216,30 +166,17 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/manostijeras.html"
-            aria-label="Ver ficha de Eduardo Manostijeras"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/manostijeras.html"
+            aria-label="Ver ficha de Eduardo Manostijeras">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/peliculas/eduardo_manostijeras.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/peliculas/eduardo_manostijeras.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/peliculas/eduardo_manostijeras.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/peliculas/eduardo_manostijeras.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/peliculas/eduardo_manostijeras.png"
-                alt="Carátula de Eduardo Manostijeras"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/peliculas/eduardo_manostijeras.png"
+                alt="Carátula de Eduardo Manostijeras" loading="lazy">
 
             </picture>
 
@@ -251,30 +188,16 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/gran_torino.html"
-            aria-label="Ver ficha de Gran Torino"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/gran_torino.html" aria-label="Ver ficha de Gran Torino">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/peliculas/gran_torino.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/peliculas/gran_torino.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/peliculas/gran_torino.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/peliculas/gran_torino.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/peliculas/gran_torino.png"
-                alt="Carátula de Gran Torino"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/peliculas/gran_torino.png" alt="Carátula de Gran Torino"
+                loading="lazy">
 
             </picture>
 
@@ -286,30 +209,16 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/intocable.html"
-            aria-label="Ver ficha de Intocable"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/intocable.html" aria-label="Ver ficha de Intocable">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/peliculas/intocable.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/peliculas/intocable.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/peliculas/intocable.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/peliculas/intocable.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/peliculas/intocable.png"
-                alt="Carátula de Intocable"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/peliculas/intocable.png" alt="Carátula de Intocable"
+                loading="lazy">
 
             </picture>
 
@@ -321,30 +230,16 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/kung_fu_panda.html"
-            aria-label="Ver ficha de Kung Fu Panda"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/kung_fu_panda.html" aria-label="Ver ficha de Kung Fu Panda">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/peliculas/kung_fu_panda.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/peliculas/kung_fu_panda.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/peliculas/kung_fu_panda.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/peliculas/kung_fu_panda.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/peliculas/kung_fu_panda.png"
-                alt="Carátula de Kung Fu Panda"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/peliculas/kung_fu_panda.png" alt="Carátula de Kung Fu Panda"
+                loading="lazy">
 
             </picture>
 
@@ -356,30 +251,16 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/mery_max.html"
-            aria-label="Ver ficha de Mary and Max"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/mery_max.html" aria-label="Ver ficha de Mary and Max">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/peliculas/mary_and_max.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/peliculas/mary_and_max.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/peliculas/mary_and_max.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/peliculas/mary_and_max.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/peliculas/mary_and_max.png"
-                alt="Carátula de Mary and Max"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/peliculas/mary_and_max.png" alt="Carátula de Mary and Max"
+                loading="lazy">
 
             </picture>
 
@@ -391,30 +272,16 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/the_menu.html"
-            aria-label="Ver ficha de The Menu"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/the_menu.html" aria-label="Ver ficha de The Menu">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/peliculas/the_menu.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/peliculas/the_menu.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/peliculas/the_menu.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/peliculas/the_menu.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/peliculas/the_menu.png"
-                alt="Carátula de The Menu"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/peliculas/the_menu.png" alt="Carátula de The Menu"
+                loading="lazy">
 
             </picture>
 
@@ -426,30 +293,16 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/vida_bella.html"
-            aria-label="Ver ficha de La vida es bella"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/vida_bella.html" aria-label="Ver ficha de La vida es bella">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/peliculas/vida_bella.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/peliculas/vida_bella.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/peliculas/vida_bella.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/peliculas/vida_bella.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/peliculas/vida_bella.png"
-                alt="Carátula de La vida es bella"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/peliculas/vida_bella.png" alt="Carátula de La vida es bella"
+                loading="lazy">
 
             </picture>
 
@@ -461,30 +314,17 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/razones_odiarte.html"
-            aria-label="Ver ficha de 10 razones para odiarte"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/razones_odiarte.html"
+            aria-label="Ver ficha de 10 razones para odiarte">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/peliculas/razones_odiarte.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/peliculas/razones_odiarte.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/peliculas/razones_odiarte.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/peliculas/razones_odiarte.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/peliculas/razones_odiarte.png"
-                alt="Carátula de 10 razones para odiarte"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/peliculas/razones_odiarte.png"
+                alt="Carátula de 10 razones para odiarte" loading="lazy">
 
             </picture>
 
@@ -531,7 +371,9 @@
 
       <div class="footer__contacto">
         <a class="footer__enlace" href="mailto:jomo@conectamos.es">jomo@conectamos.es</a>
-        <a class="footer__enlace" href="https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1&t=C7CNw8EYnha9PWyx-1">Figma <i class="ri-arrow-right-up-line"></i></a>
+        <a class="footer__enlace"
+          href="https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1&t=C7CNw8EYnha9PWyx-1">Figma
+          <i class="ri-arrow-right-up-line"></i></a>
       </div>
 
     </div>

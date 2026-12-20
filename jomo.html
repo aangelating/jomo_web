@@ -4,29 +4,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>JOMO · Conectamos</title>
-
-  <meta name="description"
-    content="Un espacio para compartir recomendaciones, descubrir nuevas historias y conectar a través de JOMO.">
-
-  <meta property="og:title" content="JOMO · Conectamos">
-  <meta property="og:description" content="Ha llegado tu turno: recomiéndanos algo y comparte tu experiencia con JOMO.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="[URL-DE-TU-WEB]">
-  <meta property="og:image" content="[URL-DE-TU-WEB]/media/og-jomo.jpg">
-
   <link rel="icon" href="media/favicon_jomo.svg" type="image/svg+xml">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif&display=swap"
     rel="stylesheet">
-
   <link rel="stylesheet" href="css/index.css">
   <script defer src="js/index.js"></script>
   <script defer src="js/jomo.js"></script>
+
+  <meta name="description"
+    content="Conoce JOMO, un espacio para desconectar de las redes sociales, compartir recomendaciones y recuperar tiempo para conectar contigo y con los demás." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jomo-zeta.vercel.app/jomo.html" />
+  <meta property="og:title" content="JOMO · Conectamos" />
+  <meta property="og:description"
+    content="Un espacio para desconectar de las redes sociales, compartir recomendaciones y recuperar tiempo para conectar contigo y con los demás." />
+  <meta property="og:image" content="https://jomo-zeta.vercel.app/media/jomo/cubierta.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://jomo-zeta.vercel.app/jomo.html" />
+  <meta name="twitter:title" content="JOMO · Conectamos" />
+  <meta name="twitter:description"
+    content="Un espacio para desconectar de las redes sociales, compartir recomendaciones y recuperar tiempo para conectar contigo y con los demás." />
+  <meta name="twitter:image" content="https://jomo-zeta.vercel.app/media/jomo/cubierta.jpg" />
+
 </head>
 
 <body>
@@ -37,12 +43,7 @@
 
       <a class="header__logo" href="index.html">JOMO</a>
 
-      <button
-        class="header__toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="menu"
-      >
+      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu">
         Menú
       </button>
 
@@ -89,50 +90,30 @@
     <!-- LIBRETA INTERACTIVA -->
     <section class="jomo__libreta" aria-label="Libreta JOMO">
 
-      <button
-        class="jomo__libreta-boton"
-        type="button"
-        aria-label="Pasar la página de la libreta"
-      >
+      <button class="jomo__libreta-boton" type="button" aria-label="Pasar la página de la libreta">
 
         <picture class="jomo__pagina jomo__pagina--portada">
           <source srcset="media/jomo/cubierta.avif" type="image/avif">
           <source srcset="media/jomo/cubierta.webp" type="image/webp">
-          <img
-            class="jomo__imagen"
-            src="media/jomo/cubierta.jpg"
-            alt="Portada de la libreta JOMO"
-          >
+          <img class="jomo__imagen" src="media/jomo/cubierta.jpg" alt="Portada de la libreta JOMO">
         </picture>
 
         <picture class="jomo__pagina jomo__pagina--a" hidden>
           <source srcset="media/jomo/pagina_a.avif" type="image/avif">
           <source srcset="media/jomo/pagina_a.webp" type="image/webp">
-          <img
-            class="jomo__imagen"
-            src="media/jomo/pagina_a.jpg"
-            alt="Primera página de la libreta JOMO"
-          >
+          <img class="jomo__imagen" src="media/jomo/pagina_a.jpg" alt="Primera página de la libreta JOMO">
         </picture>
 
         <picture class="jomo__pagina jomo__pagina--b" hidden>
           <source srcset="media/jomo/pagina_b.avif" type="image/avif">
           <source srcset="media/jomo/pagina_b.webp" type="image/webp">
-          <img
-            class="jomo__imagen"
-            src="media/jomo/pagina_b.jpg"
-            alt="Segunda página de la libreta JOMO"
-          >
+          <img class="jomo__imagen" src="media/jomo/pagina_b.jpg" alt="Segunda página de la libreta JOMO">
         </picture>
 
         <picture class="jomo__pagina jomo__pagina--contraportada" hidden>
           <source srcset="media/jomo/contraportada.avif" type="image/avif">
           <source srcset="media/jomo/contraportada.webp" type="image/webp">
-          <img
-            class="jomo__imagen"
-            src="media/jomo/contraportada.jpg"
-            alt="Contraportada de la libreta JOMO"
-          >
+          <img class="jomo__imagen" src="media/jomo/contraportada.jpg" alt="Contraportada de la libreta JOMO">
         </picture>
 
       </button>
@@ -144,50 +125,30 @@
 
       <!-- FORMULARIO DE CONTACTO -->
       <div class="jomo__formulario">
-<div class="jomo__formulario--texto">
-   <h2 class="jomo__titulo">¿Conectamos?</h2>
+        <div class="jomo__formulario--texto">
+          <h2 class="jomo__titulo">¿Conectamos?</h2>
 
-        <p class="jomo__texto">
-          Ha llegado tu turno, recomiéndanos algo y dinos qué te han parecido las nuestras.
-        </p>
+          <p class="jomo__texto">
+            Ha llegado tu turno, recomiéndanos algo y dinos qué te han parecido las nuestras.
+          </p>
 
-</div>
-       
+        </div>
+
         <form class="jomo__form" novalidate>
 
           <div class="jomo__campo">
             <label class="jomo__etiqueta" for="nombre">Nombre</label>
-            <input
-              class="jomo__input"
-              id="nombre"
-              name="nombre"
-              type="text"
-              autocomplete="name"
-              required
-            >
+            <input class="jomo__input" id="nombre" name="nombre" type="text" autocomplete="name" required>
           </div>
 
           <div class="jomo__campo">
             <label class="jomo__etiqueta" for="email">Correo</label>
-            <input
-              class="jomo__input"
-              id="email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              required
-            >
+            <input class="jomo__input" id="email" name="email" type="email" autocomplete="email" required>
           </div>
 
           <div class="jomo__campo">
             <label class="jomo__etiqueta" for="mensaje">Mensaje</label>
-            <textarea
-              class="jomo__input jomo__input--mensaje"
-              id="mensaje"
-              name="mensaje"
-              rows="4"
-              required
-            ></textarea>
+            <textarea class="jomo__input jomo__input--mensaje" id="mensaje" name="mensaje" rows="4" required></textarea>
           </div>
 
           <button class="jomo__boton" type="submit">Enviar</button>
@@ -209,14 +170,8 @@
 
           <div class="newsletter__grupo">
 
-            <input
-              class="newsletter__campo"
-              id="newsletter-correo"
-              name="correo"
-              type="email"
-              autocomplete="email"
-              required
-            >
+            <input class="newsletter__campo" id="newsletter-correo" name="correo" type="email" autocomplete="email"
+              required>
 
             <button class="newsletter__boton" type="submit">send</button>
 
@@ -233,7 +188,7 @@
   </main>
 
   <!-- FOOTER -->
-   <footer class="footer">
+  <footer class="footer">
     <div class="footer__inner">
 
       <p class="footer__marca">JOMO</p>
@@ -265,11 +220,14 @@
 
       <div class="footer__contacto">
         <a class="footer__enlace" href="mailto:jomo@conectamos.es">jomo@conectamos.es</a>
-        <a class="footer__enlace" href="https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1&t=C7CNw8EYnha9PWyx-1">Figma <i class="ri-arrow-right-up-line"></i></a>
+        <a class="footer__enlace"
+          href="https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1&t=C7CNw8EYnha9PWyx-1">Figma
+          <i class="ri-arrow-right-up-line"></i></a>
       </div>
 
     </div>
   </footer>
 
 </body>
+
 </html>

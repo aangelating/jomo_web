@@ -14,7 +14,7 @@ Reglas de trabajo, siempre:
 ## El proyecto
 JOMO (Joy of Missing Out): blog personal minimalista de recomendaciones (películas y series, libros, lugares y actividades) para desconectar de las redes sociales.
 
-Páginas: Home (index.html), Ver (peliculas.html), Leer (libros.html), Explorar (lugares.html, con mapa interactivo), JOMO/sobre el blog (sobre.html) y fichas individuales.
+Páginas: Home (index.html), Ver (peliculas.html), Leer (libros.html), Explorar (lugares.html, con mapa interactivo), JOMO/sobre el blog (jomo.html) y fichas individuales.
 Diseño en Figma: https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1
 El frame de referencia de esta tarea es "HOME - a" (1440 px de ancho).
 

@@ -6,28 +6,31 @@ Proyecto de la **PEC 06: Proyecto con IA** (Diseño web). Es la segunda versión
 
 - **Diseño en Figma (PEC 3):** [Blog_diseño](https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1&t=C7CNw8EYnha9PWyx-1)
 - **Repositorio:** https://github.com/aangelating/jomo_web
-- **Web publicada:** [Añadir enlace cuando esté publicada]
+- **Web publicada:** https://jomo-zeta.vercel.app/
 - **Entrega:** 22 de diciembre de 2026
 - **Última actualización:** 20 de diciembre de 2026
 
+
+
 ## Estado del proyecto
 
-Todas las páginas están desarrolladas. Ahora el proyecto está en fase de revisión final.
+Todas las páginas están desarrolladas. El proyecto se encuentra en fase de revisión final y preparación de la entrega.
+
 
 | Página o apartado | Archivo | Estado |
 |---|---|---|
-| Home | `index.html` | Hecha. Revisión responsive en móvil y escritorio realizada. Pendiente de comparar con Figma (posición del texto del footer y tamaños) y de completar las URL de Open Graph al publicar. |
-| Ver (películas y series) | `ver.html` | Hecha. |
-| Selección de películas | `peliculas_card.html` | Hecha. |
-| Selección de series | `series_card.html` | Hecha. |
-| Fichas individuales de películas | `ver_cards_info/` | Hechas (9 fichas). |
-| Fichas individuales de series | `ver_cards_info/` | Hechas (10 fichas). |
-| Leer (libros) | `libros.html` | Hecho. |
-| Fichas individuales de libros | `leer_cards_info/` | Hechas (10 fichas). Cuatro se revisaron y corrigieron con Claude; todas pasaron la auditoría de rutas y navegación con OpenCode. |
-| Explorar (mapa general) | `lugares.html` | Hecho. Mapa general con chinchetas a España, Japón y Reino Unido. |
-| Explorar (mapas por país) | `lugares/espana.html`, `lugares/japon.html`, `lugares/reino_unido.html` | Hechos. Cada mapa tiene una sola chincheta activa para esta entrega: Bilbao, Kyoto y Oxford. |
-| Fichas individuales de lugares | `lugares/bilbao.html`, `lugares/kyoto.html`, `lugares/oxford.html` | Hechas. Las tres usan la misma clase modificadora de ficha de viaje. |
-| JOMO | `jomo.html` | Hecho. Incluye la libreta interactiva, el formulario de contacto y la newsletter. |
+| Home | `index.html` | Desarrollada. Revisada en móvil y escritorio. Pendiente de terminar la comparación visual con Figma. |
+| Ver (películas y series) | `ver.html` | Desarrollada. |
+| Selección de películas | `peliculas_card.html` | Desarrollada. |
+| Selección de series | `series_card.html` | Desarrollada. |
+| Fichas individuales de películas | `ver_cards_info/` | Desarrolladas (9 fichas). |
+| Fichas individuales de series | `ver_cards_info/` | Desarrolladas (10 fichas). |
+| Leer (libros) | `libros.html` | Desarrollada. |
+| Fichas individuales de libros | `leer_cards_info/` | Desarrolladas (10 fichas). Cuatro se revisaron y corrigieron con Claude; todas pasaron la auditoría de rutas y navegación con OpenCode. |
+| Explorar (mapa general) | `lugares.html` | Desarrollado. Mapa general con chinchetas a España, Japón y Reino Unido. |
+| Explorar (mapas por país) | `lugares/espana.html`, `lugares/japon.html`, `lugares/reino_unido.html` | Desarrollados. Cada mapa tiene una sola chincheta activa para esta entrega: Bilbao, Kyoto y Oxford. |
+| Fichas individuales de lugares | `lugares/bilbao.html`, `lugares/kyoto.html`, `lugares/oxford.html` | Desarrolladas. Las tres utilizan la estructura común de ficha de viaje. |
+| JOMO | `jomo.html` | Desarrollada. Incluye la libreta interactiva, el formulario de contacto y la newsletter. |
 
 ## Tecnologías
 
@@ -66,7 +69,7 @@ Los colores y las tipografías se han extraído del diseño de Figma. La paleta 
 - **Texto del footer en bucle:** se mueve de forma continua y se pausa al pasar el ratón.
 - **Menú móvil:** se abre y se cierra mediante un botón, y también se cierra con la tecla Escape.
 - **Newsletter:** valida el correo electrónico. Todavía no tiene conexión con un servidor, por lo que funciona como demostración.
-- **Movimiento reducido:** se respeta la preferencia `prefers-reduced-motion` en las animaciones de la home y del footer. Está pendiente en la biblioteca de Leer y en los tiempos de espera de la libreta de JOMO.
+- **Movimiento reducido:** los archivos JavaScript y CSS contemplan la preferencia `prefers-reduced-motion` en las animaciones revisadas, incluida la home, el footer, la biblioteca de Leer y la libreta de JOMO.
 
 ## Apartado Ver: películas y series
 
@@ -163,7 +166,9 @@ El 20 de diciembre se revisó la adaptación de la home a móvil y escritorio.
 - En escritorio, las imágenes del manifiesto se mueven con el scroll. En móvil se quedan en su sitio y aparecen copias en los apartados.
 - Se redujo el tamaño de la newsletter y del texto del footer en pantallas pequeñas, y se ajustó el espacio de las carátulas de películas y series.
 
-El resultado se comprobó visualmente en móvil y escritorio.
+La responsable comprobó visualmente los cambios en móvil y escritorio.
+
+En la auditoría técnica posterior se identificaron aspectos que todavía necesitan revisión: el tamaño táctil de las chinchetas de los mapas, el tamaño táctil de los controles de los formularios, algunos estados de hover y los puntos de ruptura. La revisión visual final en distintos anchos queda pendiente de completar.
 
 ## Estructura del repositorio
 
@@ -236,9 +241,9 @@ jomo_web/
 ├── prompts/
 │   ├── prompt-ficha-informacion.md
 │   ├── prompt-home.md
-│   ├── promt-bilbao.md
-│   ├── promt-jomo.md
-│   └── promt-leer.md
+│   ├── prompt-bilbao.md
+│   ├── prompt-jomo.md
+│   └── prompt-leer.md
 ├── skills/
 │   ├── animacion-scroll.md
 │   ├── bem.md
@@ -266,7 +271,7 @@ El archivo antiguo `js/home.js` se eliminó porque estaba vacío.
 
 El proyecto se desarrolla con ayuda de herramientas de inteligencia artificial, pero las decisiones y el control del trabajo corresponden a la responsable del proyecto.
 
-- **Código:** las IA proponen el código en la conversación. Yo lo reviso, lo adapto y decido qué incorporar al proyecto.
+- **Código:** las IA me proporcionan propuestas y código en la conversación, pero no escriben ni modifican directamente los archivos del proyecto. Yo copio manualmente el código en Visual Studio Code, lo reviso, lo adapto y decido qué incorporar.
 - **Documentación:** creo, modifico y actualizo manualmente los archivos Markdown (`.md`), como `README.md`, `PLAN.md` y `AGENTS.md`. Las IA pueden proponer textos y contenidos para estos documentos.
 - **Control de versiones:** realizo manualmente las operaciones de Git, incluidos los commits y los envíos (`push`) al repositorio de GitHub.
 - **Decisiones finales:** superviso el proceso, reviso los resultados y decido qué propuestas de la IA se incorporan.
@@ -287,9 +292,9 @@ Los prompts completos y reutilizables están en la carpeta `prompts/`.
 
 - [prompt-home.md](prompts/prompt-home.md): prompt para trabajar en la página de inicio.
 - [prompt-ficha-informacion.md](prompts/prompt-ficha-informacion.md): prompt para crear las fichas individuales.
-- [promt-bilbao.md](prompts/promt-bilbao.md): prompt utilizado para la ficha de Bilbao y el trabajo de Explorar.
-- [promt-leer.md](prompts/promt-leer.md): prompt utilizado para el apartado Leer.
-- [promt-jomo.md](prompts/promt-jomo.md): prompt utilizado para el apartado JOMO.
+- [prompt-bilbao.md](prompts/prompt-bilbao.md): prompt utilizado para la ficha de Bilbao y el trabajo de Explorar.
+- [prompt-leer.md](prompts/prompt-leer.md): prompt utilizado para el apartado Leer.
+- [prompt-jomo.md](prompts/prompt-jomo.md): prompt utilizado para el apartado JOMO.
 
 Algunos fragmentos de mis mensajes que más resultado dieron:
 
@@ -355,7 +360,7 @@ Frases mías que me han funcionado en esta fase:
 ### Cambios realizados manualmente por mí
 
 - Corregí nombres de carpetas y archivos del repositorio:
-  - `promts` → `prompts`.
+  - `prompts` → `prompts`.
   - `libos.html` → `libros.html`.
   - `skill` → `skills`.
   - `nombre_archivos.md` → `nombres-archivos.md`.

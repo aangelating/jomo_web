@@ -10,6 +10,9 @@ if (biblioteca && listaLibros) {
   // Velocidad del desplazamiento.
   const velocidad = 35;
 
+  // Preferencia de la persona: menos movimiento.
+  const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   // Control del movimiento.
   let movimientoActivo = true;
 
@@ -119,8 +122,9 @@ if (biblioteca && listaLibros) {
     tiempoAnterior = tiempoActual;
 
 
-    // Solo desplazamos si la animación está activa.
-    if (movimientoActivo && anchoOriginal > 0) {
+    // Solo desplazamos si la animación está activa
+    // y la persona no ha pedido menos movimiento.
+    if (movimientoActivo && !reducirMovimiento.matches && anchoOriginal > 0) {
 
       biblioteca.scrollLeft += velocidad * tiempoTranscurrido / 1000;
 

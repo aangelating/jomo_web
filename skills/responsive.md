@@ -1,102 +1,111 @@
-# Skill: adaptación responsive
+# Responsive
 
 ## Objetivo
 
-Adaptar las páginas del proyecto JOMO a distintos tamaños de pantalla, manteniendo el diseño original y evitando que los cambios afecten a otros componentes.
+Mantener la web adaptable a móviles, tabletas y escritorio sin perder la estructura visual del diseño de Figma.
 
-## Principios
+## Enfoque
 
-- Enfoque mobile first: los estilos base son para móvil y se amplían con `min-width`.
-- Meta viewport en todas las páginas: `<meta name="viewport" content="width=device-width, initial-scale=1">`.
-- Imágenes con `max-width: 100%` y `height: auto`.
-- Probar en móvil, tableta y escritorio con las herramientas del navegador (F12 y modo dispositivo).
+El proyecto utiliza CSS responsive con media queries y unidades relativas.
+
+Se debe mantener el diseño mobile first siempre que sea posible.
 
 ## Puntos de ruptura
 
-- Principal: `768px`. Es el único sitio, junto con las media queries, donde se permiten `px`.
-- Solo si una página lo necesita: `1100px`. La home no lo usa.
+Los puntos de ruptura existentes en `css/index.css` son:
 
-### Estado real del CSS
+- 480px.
+- 767px.
+- 768px.
+- 1024px.
 
-La auditoría del 20 de diciembre de 2026 encontró en `css/index.css` otros cortes además de 768px: `1024px`, `767px` y dos de `480px`. No hay ninguna media query de `1100px`. La web se ve bien en móvil y escritorio, así que se mantienen. Unificarlos es un ajuste opcional posterior.
+El criterio de revisión establece comprobar especialmente los cambios de maquetación en 768px y 1100px.
 
-## Márgenes de página
+No añadir ni cambiar puntos de ruptura sin revisar antes las reglas existentes y comprobar qué componentes dependen de ellas.
 
-- Móvil: `1rem` (16 px).
-- Escritorio (desde 768px): `4rem` (64 px).
-- Se guarda en la variable `--margen-pagina` dentro de `:root` y se cambia en una media query.
+## Comprobaciones de pantalla
 
-## Navegación
+La revisión final debe realizarse, como mínimo, en estos anchos:
 
-- En móvil, menú plegable con un botón «Menú» (`.header__toggle`) y `aria-expanded` sincronizado.
-- Escape cierra el menú y devuelve el foco al botón.
-- Desde 768px, el menú se muestra en fila y el botón desaparece.
+- 320px.
+- 375px.
+- 768px.
+- 1024px.
+- 1440px.
 
-## Técnica de la home: lienzo con porcentajes
+Comprobar:
 
-- Desde 768px, el hero es un lienzo con la proporción del Figma (`aspect-ratio: 1440 / 1024`).
-- Los elementos se colocan con `position: absolute` usando porcentajes: `left = x ÷ 1440` y `top = y ÷ 1024`.
-- Los tamaños de letra usan `clamp()` con `vw`, de modo que a 1440px valen lo mismo que en el Figma.
-- En móvil, el mismo contenido se apila en una columna con `display: grid`.
+- Que no aparece desplazamiento horizontal involuntario.
+- Que las imágenes conservan sus proporciones.
+- Que los títulos no se salen de la pantalla.
+- Que los textos largos pueden saltar de línea.
+- Que los botones y enlaces se pueden pulsar cómodamente.
+- Que el footer se muestra completo.
+- Que las colecciones se pueden desplazar con el dedo.
+- Que las alturas fijas no cortan contenido.
 
-### Apartados de la home en móvil
+## Imágenes y mapas
 
-- En escritorio, las imágenes del manifiesto se mueven con el scroll hasta los apartados.
-- En móvil, las imágenes del manifiesto permanecen en su sitio y aparecen copias en los apartados inferiores.
-- Los apartados móviles usan destinos propios (atributo `data-destino-movil`); los de escritorio, `data-destino`.
-- CSS controla cuál de las dos versiones se ve. JavaScript crea las copias de las imágenes.
+Las imágenes deben adaptarse al ancho disponible y conservar sus proporciones.
 
-## Texto y espacios
+Los mapas utilizan imágenes con chinchetas posicionadas mediante porcentajes.
 
-- Tamaños con `clamp(mínimo, vw, máximo)` para que escalen sin saltos.
-- Nada de alturas fijas en bloques de texto, para que no se corte al ampliar la letra.
-- Ningún texto por debajo de `0.75rem` (12 px).
-- Los campos de formulario usan `1rem` (16 px) como mínimo, para que iOS no haga zoom al enfocarlos.
+Las chinchetas deben:
 
-## Movimiento
+- Mantener su posición respecto al mapa.
+- Tener un área táctil suficiente.
+- Ser accesibles mediante teclado.
+- Mantener un indicador de foco visible.
 
-- Respetar `prefers-reduced-motion`: las animaciones se desactivan o quedan en su estado final.
-- Pendiente conocido: la biblioteca de Leer (`js/biblioteca.js`) y las esperas de la libreta de JOMO (`js/jomo.js`) todavía no comprueban esta preferencia.
+No se debe sustituir el sistema de mapas por Leaflet ni introducir otro sistema sin autorización.
 
-## Antes de modificar el responsive
+## Menú móvil
 
-1. Revisar el HTML del componente.
-2. Localizar todas las reglas CSS que afectan a sus clases.
-3. Comprobar el orden de las reglas y las media queries.
-4. Revisar si el comportamiento depende también de JavaScript.
-5. Identificar qué elementos deben cambiar de posición o tamaño.
+El menú debe:
 
-## Reglas de trabajo
+- Abrirse y cerrarse mediante su botón.
+- Actualizar `aria-expanded`.
+- Cerrarse con Escape.
+- Devolver el foco al botón al cerrarse con Escape.
+- Mantenerse visible y no quedar tapado por el header.
 
-- No modificar el header ni el footer si no se ha pedido.
-- No cambiar componentes que no forman parte del ajuste solicitado.
-- No añadir reglas CSS sin comprobar las existentes.
-- No modificar JavaScript que controla otro componente para solucionar un problema de maquetación.
-- Mantener las clases BEM del proyecto.
-- Utilizar las variables CSS existentes siempre que sea posible.
-- Evitar duplicar reglas.
-- Entregar el código completo de la parte modificada cuando se solicite.
+## Formularios
 
-## Comprobación
+Los campos de entrada deben tener un tamaño de letra de al menos 16px para evitar el zoom automático de iOS al enfocarlos.
 
-Después de cada cambio:
+Los campos y botones deben tener un área táctil cómoda.
 
-1. Revisar el resultado en escritorio.
-2. Revisar el resultado en móvil.
-3. Comprobar que los elementos no se solapan.
-4. Comprobar que los tamaños y las proporciones son correctos.
-5. Confirmar que las animaciones existentes siguen funcionando.
-6. No considerar el problema resuelto hasta que la responsable del proyecto lo haya comprobado visualmente.
+## Hover, teclado y dispositivos táctiles
 
-## Incidencias conocidas
+Los efectos que dependen del ratón deben tener alternativas accesibles.
 
-### Apartados de la home (resuelta)
+Comprobar:
 
-El 20 de diciembre de 2026 se intentó colocar los tres apartados de la home en una fila horizontal en móvil. La primera propuesta CSS no funcionó.
+- `:focus-visible` en enlaces y botones.
+- Estados de foco equivalentes cuando sea necesario.
+- Comportamiento en pantallas táctiles, donde no existe un hover convencional.
 
-Se resolvió con una segunda versión de los apartados para móvil (`data-destino-movil`), comprobada visualmente en móvil y escritorio. No se debe asumir que el JavaScript de las imágenes del manifiesto controla también la disposición de los apartados: hay que comprobar por separado el HTML, el CSS y el JavaScript de cada componente.
+## Movimiento reducido
 
-### Pendientes
+El proyecto debe respetar la preferencia del sistema `prefers-reduced-motion`.
 
-- Zonas táctiles pequeñas en las chinchetas de los mapas y en los campos de newsletter y contacto (objetivo: unos 44 px).
-- `prefers-reduced-motion` en la biblioteca y en la libreta.
+La revisión del 20 de diciembre de 2026 encontró comprobaciones de esta preferencia en:
+
+- `css/index.css`.
+- `js/index.js`.
+- `js/biblioteca.js`.
+- `js/jomo.js`.
+
+No debe afirmarse que una animación está completamente comprobada hasta probarla con la preferencia activada en un navegador.
+
+## Estado de la revisión
+
+La auditoría estática del 20 de diciembre de 2026 detectó aspectos pendientes de revisión:
+
+- Tamaño táctil de las chinchetas.
+- Tamaño táctil de los campos y botones de formularios.
+- Alternativas de teclado para algunos estados hover.
+- Punto de ruptura de 1024px frente al objetivo de 1100px.
+- Comprobación visual final en los cinco anchos indicados.
+
+El análisis estático no sustituye a las pruebas reales en navegador.

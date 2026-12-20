@@ -11,7 +11,6 @@ Cada ficha debe conservar:
 - El header compartido del proyecto.
 - El footer compartido del proyecto.
 - La navegación visual entre películas y series.
-- El título JOMO en el centro de esa navegación.
 - El contenido principal específico de cada película o serie.
 
 No se debe añadir un enlace de vuelta adicional. La navegación entre películas y series debe mantenerse como en el diseño de referencia.

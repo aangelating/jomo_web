@@ -6,33 +6,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Series | JOMO</title>
-
-  <meta
-    name="description"
-    content="Una colección de series recomendadas por JOMO. Desconectar para conectar."
-  >
-
-  <meta property="og:title" content="Series | JOMO">
-  <meta
-    property="og:description"
-    content="Descubre nuestra selección de series."
-  >
-  <meta property="og:type" content="website">
-
   <link rel="icon" href="media/favicon_jomo.svg" type="image/svg+xml">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link
     href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  >
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
   <link rel="stylesheet" href="css/index.css">
 
   <script src="js/index.js" defer></script>
   <script src="js/series_cards.js" defer></script>
+  <meta name="description"
+    content="Una selección de series para desconectar de las redes sociales y conectar con otras historias." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jomo-zeta.vercel.app/series_card.html" />
+  <meta property="og:title" content="Series | JOMO" />
+  <meta property="og:description"
+    content="Una selección de series para desconectar de las redes sociales y conectar con otras historias." />
+  <meta property="og:image" content="https://jomo-zeta.vercel.app/media/ver/boton_series.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://jomo-zeta.vercel.app/series_card.html" />
+  <meta name="twitter:title" content="Series | JOMO" />
+  <meta name="twitter:description"
+    content="Una selección de series para desconectar de las redes sociales y conectar con otras historias." />
+  <meta name="twitter:image" content="https://jomo-zeta.vercel.app/media/ver/boton_series.png" />
 </head>
 
 <body>
@@ -47,13 +47,7 @@
         JOMO
       </a>
 
-      <button
-        class="header__toggle"
-        type="button"
-        aria-label="Abrir menú"
-        aria-expanded="false"
-        aria-controls="menu"
-      >
+      <button class="header__toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
         Menú
       </button>
 
@@ -107,64 +101,33 @@
 
     <!-- NAVEGACIÓN ENTRE PELÍCULAS Y SERIES -->
 
-    <nav
-      class="ver-cards__navegacion"
-      aria-label="Cambiar entre películas y series"
-    >
+    <nav class="ver-cards__navegacion" aria-label="Cambiar entre películas y series">
 
-      <a
-        class="ver-cards__categoria"
-        href="peliculas_card.html"
-        aria-label="Películas"
-      >
+      <a class="ver-cards__categoria" href="peliculas_card.html" aria-label="Películas">
 
         <picture class="ver-cards__picture">
 
-          <source
-            srcset="media/ver/boton_peliculas.avif"
-            type="image/avif"
-          >
+          <source srcset="media/ver/boton_peliculas.avif" type="image/avif">
 
-          <source
-            srcset="media/ver/boton_peliculas.webp"
-            type="image/webp"
-          >
+          <source srcset="media/ver/boton_peliculas.webp" type="image/webp">
 
-          <img
-            class="ver-cards__img"
-            src="media/ver/boton_peliculas.png"
-            alt="Películas"
-          >
+          <img class="ver-cards__img" src="media/ver/boton_peliculas.png" alt="Películas">
 
         </picture>
 
       </a>
 
 
-      <a
-        class="ver-cards__categoria ver-cards__categoria--activo"
-        href="series_card.html"
-        aria-label="Series"
-        aria-current="page"
-      >
+      <a class="ver-cards__categoria ver-cards__categoria--activo" href="series_card.html" aria-label="Series"
+        aria-current="page">
 
         <picture class="ver-cards__picture">
 
-          <source
-            srcset="media/ver/boton_series.avif"
-            type="image/avif"
-          >
+          <source srcset="media/ver/boton_series.avif" type="image/avif">
 
-          <source
-            srcset="media/ver/boton_series.webp"
-            type="image/webp"
-          >
+          <source srcset="media/ver/boton_series.webp" type="image/webp">
 
-          <img
-            class="ver-cards__img"
-            src="media/ver/boton_series.png"
-            alt="Series"
-          >
+          <img class="ver-cards__img" src="media/ver/boton_series.png" alt="Series">
 
         </picture>
 
@@ -175,10 +138,7 @@
 
     <!-- COLECCIÓN DE SERIES -->
 
-    <section
-      class="ver-cards__coleccion ver-cards__coleccion--series"
-      aria-label="Colección de series"
-    >
+    <section class="ver-cards__coleccion ver-cards__coleccion--series" aria-label="Colección de series">
 
       <div class="ver-cards__lista">
 
@@ -187,30 +147,17 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/anatomia_grey.html"
-            aria-label="Ver ficha de Anatomía de Grey"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/anatomia_grey.html"
+            aria-label="Ver ficha de Anatomía de Grey">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/series/anatomia_grey.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/series/anatomia_grey.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/series/anatomia_grey.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/series/anatomia_grey.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/series/anatomia_grey.png"
-                alt="Carátula de Anatomía de Grey"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/series/anatomia_grey.png" alt="Carátula de Anatomía de Grey"
+                loading="lazy">
 
             </picture>
 
@@ -223,30 +170,16 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/cha_cha_cha.html"
-            aria-label="Ver ficha de Cha Cha Cha"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/cha_cha_cha.html" aria-label="Ver ficha de Cha Cha Cha">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/series/cha_cha_cha.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/series/cha_cha_cha.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/series/cha_cha_cha.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/series/cha_cha_cha.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/series/cha_cha_cha.png"
-                alt="Carátula de Cha Cha Cha"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/series/cha_cha_cha.png" alt="Carátula de Cha Cha Cha"
+                loading="lazy">
 
             </picture>
 
@@ -259,30 +192,16 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/gilmor.html"
-            aria-label="Ver ficha de Las chicas Gilmore"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/gilmor.html" aria-label="Ver ficha de Las chicas Gilmore">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/series/chicas_gilmor.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/series/chicas_gilmor.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/series/chicas_gilmor.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/series/chicas_gilmor.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/series/chicas_gilmor.png"
-                alt="Carátula de Las chicas Gilmore"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/series/chicas_gilmor.png" alt="Carátula de Las chicas Gilmore"
+                loading="lazy">
 
             </picture>
 
@@ -295,30 +214,16 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/king_the_land.html"
-            aria-label="Ver ficha de King the Land"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/king_the_land.html" aria-label="Ver ficha de King the Land">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/series/king_the_land.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/series/king_the_land.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/series/king_the_land.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/series/king_the_land.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/series/king_the_land.png"
-                alt="Carátula de King the Land"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/series/king_the_land.png" alt="Carátula de King the Land"
+                loading="lazy">
 
             </picture>
 
@@ -331,30 +236,16 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/kotaro.html"
-            aria-label="Ver ficha de Kotaro vive solo"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/kotaro.html" aria-label="Ver ficha de Kotaro vive solo">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/series/kotaro.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/series/kotaro.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/series/kotaro.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/series/kotaro.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/series/kotaro.png"
-                alt="Carátula de Kotaro vive solo"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/series/kotaro.png" alt="Carátula de Kotaro vive solo"
+                loading="lazy">
 
             </picture>
 
@@ -367,30 +258,16 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/modern_family.html"
-            aria-label="Ver ficha de Modern Family"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/modern_family.html" aria-label="Ver ficha de Modern Family">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/series/modern_family.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/series/modern_family.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/series/modern_family.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/series/modern_family.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/series/modern_family.png"
-                alt="Carátula de Modern Family"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/series/modern_family.png" alt="Carátula de Modern Family"
+                loading="lazy">
 
             </picture>
 
@@ -403,30 +280,15 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/oni.html"
-            aria-label="Ver ficha de Oni"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/oni.html" aria-label="Ver ficha de Oni">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/series/oni.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/series/oni.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/series/oni.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/series/oni.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/series/oni.png"
-                alt="Carátula de Oni"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/series/oni.png" alt="Carátula de Oni" loading="lazy">
 
             </picture>
 
@@ -439,30 +301,17 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/recien_llegados.html"
-            aria-label="Ver ficha de Recién llegados"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/recien_llegados.html"
+            aria-label="Ver ficha de Recién llegados">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/series/recien_llegados.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/series/recien_llegados.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/series/recien_llegados.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/series/recien_llegados.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/series/recien_llegados.png"
-                alt="Carátula de Recién llegados"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/series/recien_llegados.png" alt="Carátula de Recién llegados"
+                loading="lazy">
 
             </picture>
 
@@ -475,30 +324,16 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/this_is_us.html"
-            aria-label="Ver ficha de This Is Us"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/this_is_us.html" aria-label="Ver ficha de This Is Us">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/series/this_is_us.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/series/this_is_us.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/series/this_is_us.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/series/this_is_us.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/series/this_is_us.png"
-                alt="Carátula de This Is Us"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/series/this_is_us.png" alt="Carátula de This Is Us"
+                loading="lazy">
 
             </picture>
 
@@ -511,30 +346,17 @@
 
         <article class="ver-cards__card">
 
-          <a
-            class="ver-cards__enlace"
-            href="ver_cards_info/treinta_nueve.html"
-            aria-label="Ver ficha de Treinta y nueve"
-          >
+          <a class="ver-cards__enlace" href="ver_cards_info/treinta_nueve.html"
+            aria-label="Ver ficha de Treinta y nueve">
 
             <picture class="ver-cards__picture">
 
-              <source
-                srcset="media/ver/series/treinta_y_nueve.avif"
-                type="image/avif"
-              >
+              <source srcset="media/ver/series/treinta_y_nueve.avif" type="image/avif">
 
-              <source
-                srcset="media/ver/series/treinta_y_nueve.webp"
-                type="image/webp"
-              >
+              <source srcset="media/ver/series/treinta_y_nueve.webp" type="image/webp">
 
-              <img
-                class="ver-cards__img"
-                src="media/ver/series/treinta_y_nueve.png"
-                alt="Carátula de Treinta y nueve"
-                loading="lazy"
-              >
+              <img class="ver-cards__img" src="media/ver/series/treinta_y_nueve.png" alt="Carátula de Treinta y nueve"
+                loading="lazy">
 
             </picture>
 
@@ -583,7 +405,9 @@
 
       <div class="footer__contacto">
         <a class="footer__enlace" href="mailto:jomo@conectamos.es">jomo@conectamos.es</a>
-        <a class="footer__enlace" href="https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1&t=C7CNw8EYnha9PWyx-1">Figma <i class="ri-arrow-right-up-line"></i></a>
+        <a class="footer__enlace"
+          href="https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1&t=C7CNw8EYnha9PWyx-1">Figma
+          <i class="ri-arrow-right-up-line"></i></a>
       </div>
 
     </div>

@@ -47,7 +47,7 @@ La libreta utiliza cuatro imágenes:
 - pagina_b
 - contraportada
 
-Están guardadas en `media/sobre/`.
+Están guardadas en `media/jomo/`.
 
 Cada imagen debe utilizar un elemento `<picture>` con AVIF, WebP y JPG.
 
@@ -66,7 +66,7 @@ El formulario de contacto debe incluir:
 - Mensaje.
 - Botón Enviar.
 
-El título y el texto introductorio están agrupados en `.sobre__formulario--texto`.
+El título y el texto introductorio están agrupados en `.jomo__formulario--texto`.
 
 La newsletter debe reutilizar las clases y la estructura del formulario de newsletter de la home, evitando duplicar identificadores HTML.
 

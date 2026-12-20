@@ -7,6 +7,11 @@ const libreta = document.querySelector(".jomo__libreta-boton");
 if (libreta) {
   const paginas = libreta.querySelectorAll(".jomo__pagina");
 
+  // Preferencia de la persona: menos movimiento.
+  const reducirMovimientoLibreta = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
   let paginaActual = 0;
   let cambiando = false;
 
@@ -30,8 +35,13 @@ if (libreta) {
       paginaAnterior.classList.add("jomo__pagina--oculta");
     }
 
-    // Duración de la animación
-    const duracion = esPortada ? 1000 : 250;
+    // Duración de la animación.
+    // Si la persona pide menos movimiento, no hay espera.
+    let duracion = esPortada ? 1000 : 250;
+
+    if (reducirMovimientoLibreta.matches) {
+      duracion = 0;
+    }
 
     setTimeout(() => {
 
