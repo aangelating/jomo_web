@@ -1,5 +1,5 @@
 /* ========================================
-   BIBLIOTECA: SCROLL INFINITO
+   BIBLIOTECA: SCROLL INFINITO Y ARRASTRE
 ======================================== */
 
 const biblioteca = document.querySelector(".leer__biblioteca");
@@ -7,147 +7,140 @@ const listaLibros = document.querySelector(".leer__lista");
 
 if (biblioteca && listaLibros) {
 
-  // Velocidad del desplazamiento.
   const velocidad = 35;
-
-  // Preferencia de la persona: menos movimiento.
   const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Control del movimiento.
   let movimientoActivo = true;
-
-  // Control del tiempo de animación.
   let tiempoAnterior = 0;
-
-  // Anchura de la colección original.
   let anchoOriginal = 0;
 
+  // Datos del arrastre
+  let arrastrando = false;
+  let haArrastrado = false;
+  let inicioX = 0;
+  let inicioScroll = 0;
 
-  /* ========================================
-     DUPLICAR LAS PORTADAS
-  ======================================== */
 
-  // Guardamos los libros originales.
+  /* ---------- DUPLICAR LAS PORTADAS ---------- */
+
   const librosOriginales = Array.from(listaLibros.children);
 
-  // Creamos una copia de cada libro.
   librosOriginales.forEach((libro) => {
-
     const copia = libro.cloneNode(true);
-
-    // Las copias no se anuncian a lectores de pantalla.
     copia.setAttribute("aria-hidden", "true");
-
-    // Evitamos seleccionar las copias con el teclado.
     copia.querySelectorAll("a").forEach((enlace) => {
       enlace.setAttribute("tabindex", "-1");
     });
-
     listaLibros.appendChild(copia);
-
   });
 
 
-  /* ========================================
-     CALCULAR EL ANCHO DE LA BIBLIOTECA
-  ======================================== */
+  /* ---------- CALCULAR EL ANCHO ---------- */
 
   function calcularAnchura() {
-
     anchoOriginal = listaLibros.scrollWidth / 2;
-
   }
 
-  // Esperamos a que las imágenes estén cargadas
-  // para calcular correctamente su anchura.
   window.addEventListener("load", calcularAnchura);
-
   window.addEventListener("resize", calcularAnchura);
-
   calcularAnchura();
 
 
-  /* ========================================
-     DETENER Y REANUDAR EL MOVIMIENTO
-  ======================================== */
+  /* ---------- DETENER Y REANUDAR ---------- */
 
-  // El ratón entra en la biblioteca.
   biblioteca.addEventListener("mouseenter", () => {
-
     movimientoActivo = false;
-
   });
 
-  // El ratón sale de la biblioteca.
   biblioteca.addEventListener("mouseleave", () => {
-
     movimientoActivo = true;
-
   });
 
-  // El teclado entra en una portada.
   biblioteca.addEventListener("focusin", () => {
-
     movimientoActivo = false;
-
   });
 
-  // El teclado sale de la biblioteca.
   biblioteca.addEventListener("focusout", (evento) => {
-
     if (!biblioteca.contains(evento.relatedTarget)) {
-
       movimientoActivo = true;
+    }
+  });
 
+
+  /* ---------- ARRASTRAR CON EL RATÓN ---------- */
+
+  biblioteca.style.cursor = "grab";
+
+  // Evita que el navegador arrastre la imagen o el enlace
+  biblioteca.addEventListener("dragstart", (e) => e.preventDefault());
+
+  biblioteca.addEventListener("pointerdown", (e) => {
+    haArrastrado = false;
+
+    // En pantallas táctiles ya funciona el scroll con el dedo
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+
+    arrastrando = true;
+    inicioX = e.clientX;
+    inicioScroll = biblioteca.scrollLeft;
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!arrastrando) return;
+
+    const distancia = e.clientX - inicioX;
+
+    // Menos de 5px se considera un clic normal
+    if (Math.abs(distancia) > 5) {
+      haArrastrado = true;
+      biblioteca.style.cursor = "grabbing";
     }
 
+    if (haArrastrado && anchoOriginal > 0) {
+      // Da la vuelta tanto por la derecha como por la izquierda
+      const posicion = inicioScroll - distancia;
+      biblioteca.scrollLeft =
+        ((posicion % anchoOriginal) + anchoOriginal) % anchoOriginal;
+    }
+  });
+
+  function soltar() {
+    arrastrando = false;
+    biblioteca.style.cursor = "grab";
+  }
+
+  window.addEventListener("pointerup", soltar);
+  window.addEventListener("pointercancel", soltar);
+
+  // Si se ha arrastrado, no se abre la ficha
+  biblioteca.addEventListener("click", (e) => {
+    if (haArrastrado) {
+      e.preventDefault();
+      haArrastrado = false;
+    }
   });
 
 
-  /* ========================================
-     ANIMACIÓN INFINITA
-  ======================================== */
+  /* ---------- ANIMACIÓN INFINITA ---------- */
 
   function animarBiblioteca(tiempoActual) {
-
-    // Calculamos el tiempo transcurrido.
-    if (!tiempoAnterior) {
-
-      tiempoAnterior = tiempoActual;
-
-    }
+    if (!tiempoAnterior) tiempoAnterior = tiempoActual;
 
     const tiempoTranscurrido = tiempoActual - tiempoAnterior;
-
     tiempoAnterior = tiempoActual;
 
-
-    // Solo desplazamos si la animación está activa
-    // y la persona no ha pedido menos movimiento.
-    if (movimientoActivo && !reducirMovimiento.matches && anchoOriginal > 0) {
+    if (movimientoActivo && !arrastrando &&
+        !reducirMovimiento.matches && anchoOriginal > 0) {
 
       biblioteca.scrollLeft += velocidad * tiempoTranscurrido / 1000;
 
-      // Al terminar la primera colección,
-      // volvemos al principio de forma invisible.
       if (biblioteca.scrollLeft >= anchoOriginal) {
-
         biblioteca.scrollLeft -= anchoOriginal;
-
       }
-
     }
 
-    // Mantenemos la animación en funcionamiento.
     requestAnimationFrame(animarBiblioteca);
-
   }
 
-
-  /* ========================================
-     INICIAR ANIMACIÓN
-  ======================================== */
-
   requestAnimationFrame(animarBiblioteca);
-
 }

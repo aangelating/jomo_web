@@ -212,28 +212,37 @@ h2 {
 /* ---------- HERO ---------- */
 
 .hero {
-  padding-block: var(--espacio-6);
+  --tamano-hero: clamp(3rem, 8vw, 4.5rem);
+  padding-block: var(--espacio-3) var(--espacio-6);
   background-color: var(--blanco);
 }
 
 .hero__escena {
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: var(--espacio-4);
   width: min(100% - 2 * var(--margen-pagina), var(--ancho-max));
   margin-inline: auto;
 }
 
+/* Mismo estilo que .ver-cards__titulo */
 .hero__titulo {
-  font-size: var(--texto-portada);
-  line-height: 1.46;
+  font-family: var(--font-display);
+  font-size: var(--tamano-hero);
+  line-height: 1;
+  text-align: center;
   color: var(--azul-marca);
 }
 
+/* Mismo estilo que .ver-cards__subtitulo */
 .hero__subtitulo {
+  /* Compensa el gap de la rejilla para que quede pegado al título */
+  margin-top: calc(var(--espacio-1) - var(--espacio-4));
+  font-family: var(--font-body);
   font-size: var(--texto-subtitulo);
   line-height: var(--interlineado-subtitulo);
   letter-spacing: var(--tracking-subtitulo);
+  text-align: center;
   color: var(--azul-claro);
 }
 
@@ -252,6 +261,7 @@ h2 {
 
 @media (min-width: 768px) {
   .hero {
+    --tamano-hero: clamp(4rem, 6.25vw, 6rem);
     padding-block: 0;
   }
 
@@ -265,14 +275,17 @@ h2 {
 
   .hero__titulo {
     position: absolute;
-    left: 18.68%;
-    top: 16.89%;
+    top: var(--espacio-5);
+    left: 0;
+    width: 100%;
   }
 
   .hero__subtitulo {
     position: absolute;
-    left: 27.08%;
-    top: 30.96%;
+    top: calc(var(--espacio-5) + var(--tamano-hero) + var(--espacio-1));
+    left: 0;
+    width: 100%;
+    margin-top: 0;
   }
 
   .hero__picture {
@@ -293,7 +306,6 @@ h2 {
     z-index: 2;
   }
 }
-
 /* ---------- PÁGINA VER ---------- */
 
 .ver {
@@ -1848,7 +1860,15 @@ h2 {
 /* ========================================
    APARTADO JOMO
 ======================================== */
+/* ========================================
+   PRESENTACIÓN
+======================================== */
 
+.jomo__presentacion {
+  width: 100%;
+  padding: var(--espacio-3) var(--margen-pagina) 0;
+  background-color: var(--blanco);
+}
 
 /* ========================================
    LIBRETA
@@ -2305,4 +2325,90 @@ h2 {
   .apartados--movil {
     display: none;
   }
+}
+
+/* ==========================================================
+   TÍTULO Y SUBTÍTULO: MISMA POSICIÓN EN TODAS LAS PÁGINAS
+   ========================================================== */
+
+:root {
+  --arriba-titulo: 2rem;
+  --tamano-titulo: clamp(3rem, 8vw, 4.5rem);
+}
+
+/* Misma distancia desde el header */
+.ver,
+.ver-cards,
+.leer,
+.ficha,
+.jomo__presentacion {
+  padding-top: var(--arriba-titulo);
+}
+
+/* Mismo tamaño de título */
+.ver__titulo,
+.ver-cards__titulo,
+.ficha > .ver-cards__titulo,
+.hero__titulo {
+  margin-top: 0;
+  font-size: var(--tamano-titulo);
+  line-height: 1;
+}
+
+/* Misma separación del subtítulo */
+.ver__subtitulo,
+.ver-cards__subtitulo {
+  margin-top: var(--espacio-1);
+}
+
+/* Home en móvil */
+.hero {
+  --tamano-hero: var(--tamano-titulo);
+  padding-top: var(--arriba-titulo);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --tamano-titulo: clamp(4rem, 6.25vw, 6rem);
+  }
+
+  /* Home en escritorio: el título va posicionado */
+  .hero {
+    padding-top: 0;
+  }
+
+  .hero__titulo {
+    top: var(--arriba-titulo);
+  }
+
+  .hero__subtitulo {
+    top: calc(var(--arriba-titulo) + var(--tamano-titulo) + var(--espacio-1));
+  }
+}
+
+/* ==========================================================
+   AJUSTAR TÍTULO Y SUBTÍTULO (cambia solo estos valores)
+   ========================================================== */
+
+/* Los contenedores ya no añaden espacio arriba */
+.ver-cards,
+.leer,
+.lugares,
+.ficha {
+  padding-top: 0;
+}
+
+.ver-cards__contenido {
+  padding-top: 2rem;        /* distancia desde el menú */
+  padding-bottom: 1rem;     /* distancia a lo que va debajo */
+}
+
+.ver-cards__contenido .ver-cards__titulo {
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 6rem);   /* tamaño de JOMO */
+  line-height: 1;
+}
+
+.ver-cards__contenido .ver-cards__subtitulo {
+  margin: 0.25rem 0 0;      /* separación entre JOMO y la frase */
 }

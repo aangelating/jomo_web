@@ -97,6 +97,10 @@ function medir() {
     return;
   }
 
+  // Scroll máximo que permite la página
+  const scrollMaximo =
+    document.documentElement.scrollHeight - window.innerHeight;
+
   datos = imagenes.map((pic) => {
     const destino = document.querySelector(
       `[data-destino="${pic.dataset.vuelo}"]`
@@ -107,12 +111,17 @@ function medir() {
     const a = pic.getBoundingClientRect();
     const b = destino.getBoundingClientRect();
 
-    const inicio =
-      a.top + window.scrollY - window.innerHeight * 0.50;
+    // La imagen llega cuando su hueco está al 60 % de la pantalla,
+    // o como tarde al final de la página
+    const fin = Math.min(
+      b.top + b.height / 2 + window.scrollY - window.innerHeight * 0.6,
+      scrollMaximo
+    );
 
-    const fin =
-      b.top + b.height / 2 + window.scrollY -
-      window.innerHeight * 0.2;
+    const inicio = Math.min(
+      a.top + window.scrollY - window.innerHeight * 0.5,
+      fin - 1
+    );
 
     return {
       pic,
@@ -123,7 +132,7 @@ function medir() {
       escala: Math.min(b.width / a.width, b.height / a.height),
 
       inicio,
-      fin: Math.max(fin, inicio + 1),
+      fin,
     };
   }).filter(Boolean);
 
@@ -195,6 +204,7 @@ if (imagenes.length) {
 
   medir();
 }
+
 /* ---------- 4. NEWSLETTER ---------- */
 const formulario = document.querySelector(".newsletter__formulario");
 
