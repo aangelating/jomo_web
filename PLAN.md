@@ -32,6 +32,7 @@ Registro de todo lo que se ha hecho, en orden. Se actualiza al final de cada ses
 | Formulario de contacto como demostración | No envía datos ni muestra confirmación propia; se decide mantener así para la entrega |
 | Conservar duplicados `film_home.*` / `film_ver.*` | Se decide no tocarlos; no suponen un error de carga |
 | Bloques finales de CSS para títulos y mapas | Se pueden mantener para el ejercicio; se anota la posibilidad de unificarlos en una revisión posterior |
+| Optimizar JPG de Explorar | Se han reducido los JPG de Bilbao, Kyoto y Oxford en la entrega final |
 
 ## Plan por sesiones
 
