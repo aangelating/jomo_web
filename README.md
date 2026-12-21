@@ -8,29 +8,36 @@ Proyecto de la **PEC 06: Proyecto con IA** (Diseño web). Es la segunda versión
 - **Repositorio:** https://github.com/aangelating/jomo_web
 - **Web publicada:** https://jomo-zeta.vercel.app/
 - **Entrega:** 22 de diciembre de 2026
-- **Última actualización:** 20 de diciembre de 2026
-
-
+- **Última actualización:** 21 de diciembre de 2026
 
 ## Estado del proyecto
 
-Todas las páginas están desarrolladas. El proyecto se encuentra en fase de revisión final y preparación de la entrega.
-
+Todas las páginas están desarrolladas. La documentación se ha revisado el 21 de diciembre y queda preparada para el commit previo a la auditoría global final de la PEC 06.
 
 | Página o apartado | Archivo | Estado |
 |---|---|---|
-| Home | `index.html` | Desarrollada. Revisada en móvil y escritorio. Pendiente de terminar la comparación visual con Figma. |
+| Home | `index.html` | Desarrollada y revisada. Auditorías de HTML, JavaScript y recursos sin errores abiertos. Pendiente de terminar la comparación visual con Figma. |
 | Ver (películas y series) | `ver.html` | Desarrollada. |
 | Selección de películas | `peliculas_card.html` | Desarrollada. |
 | Selección de series | `series_card.html` | Desarrollada. |
 | Fichas individuales de películas | `ver_cards_info/` | Desarrolladas (9 fichas). |
 | Fichas individuales de series | `ver_cards_info/` | Desarrolladas (10 fichas). |
-| Leer (libros) | `libros.html` | Desarrollada. |
+| Leer (libros) | `libros.html` | Desarrollada. La biblioteca incluye movimiento automático y arrastre con ratón en el código actual. |
 | Fichas individuales de libros | `leer_cards_info/` | Desarrolladas (10 fichas). Cuatro se revisaron y corrigieron con Claude; todas pasaron la auditoría de rutas y navegación con OpenCode. |
 | Explorar (mapa general) | `lugares.html` | Desarrollado. Mapa general con chinchetas a España, Japón y Reino Unido. |
 | Explorar (mapas por país) | `lugares/espana.html`, `lugares/japon.html`, `lugares/reino_unido.html` | Desarrollados. Cada mapa tiene una sola chincheta activa para esta entrega: Bilbao, Kyoto y Oxford. |
 | Fichas individuales de lugares | `lugares/bilbao.html`, `lugares/kyoto.html`, `lugares/oxford.html` | Desarrolladas. Las tres utilizan la estructura común de ficha de viaje. |
 | JOMO | `jomo.html` | Desarrollada. Incluye la libreta interactiva, el formulario de contacto y la newsletter. |
+
+## Auditorías y revisiones recientes
+
+- El 20 de diciembre se realizaron las fases de HTML y navegación, CSS/JavaScript/responsive, documentación y Git/entrega.
+- También se revisó Open Graph en las 42 páginas. Se corrigieron 12 direcciones, 5 títulos y 2 imágenes señaladas.
+- El 21 de diciembre se revisaron los 5 archivos JavaScript, las 42 páginas HTML y todos los recursos de `media/`.
+- Resultado de la auditoría de recursos: 553 referencias locales revisadas, 0 rotas; 141 elementos `<picture>` con orden AVIF → WebP → PNG/JPG; 42 favicons correctos; 42 imágenes Open Graph/Twitter con respuesta HTTP 200; fuentes externas con respuesta HTTP 200.
+- Las imágenes con `loading="lazy"` de libros, películas y series cargan al entrar en pantalla.
+- Los hallazgos responsive de la revisión estática fueron descartados por la responsable después de comprobarlos en móvil real y en escritorio. No se han modificado reglas responsive desde entonces.
+- El 21 de diciembre se comprobó también el estado real de las ocho propuestas de Claude: las propuestas 1, 2, 3, 4, 5 y 8 están presentes en el código; la propuesta 6 no se documenta como cambio aplicado; la propuesta 7 no se incorporó tal como se propuso. No se ha confirmado una prueba visual específica para cada propuesta.
 
 ## Tecnologías
 
@@ -39,6 +46,7 @@ Todas las páginas están desarrolladas. El proyecto se encuentra en fase de rev
 - JavaScript para las interacciones y animaciones de la web.
 - Los mapas de Explorar son imágenes con chinchetas que enlazan a otras páginas. Se planteó usar Leaflet y OpenStreetMap, pero se descartó.
 - Tipografías de Google Fonts: Instrument Serif, Instrument Sans e Inter.
+- Iconos de Remixicon.
 - Imágenes en formatos AVIF, WebP y PNG/JPG, según el recurso.
 
 ## Diseño
@@ -60,6 +68,12 @@ Los colores y las tipografías se han extraído del diseño de Figma. La paleta 
 | Instrument Sans | Texto, menú y etiquetas |
 | Inter | Pie, metadatos y newsletter |
 
+Ajustes tipográficos aplicados y verificados en la revisión final:
+
+- `--tracking-serif: -0.0157em`.
+- `--tracking-sans: -0.03em`.
+- `--interlineado-manifiesto: 1.1`.
+
 **Nota de accesibilidad:** el azul claro (`#70B8FC`) sobre marfil tiene poco contraste. Se mantiene para respetar el diseño original, pero conviene valorarlo en una revisión de accesibilidad.
 
 ## Interacciones de la home
@@ -69,7 +83,7 @@ Los colores y las tipografías se han extraído del diseño de Figma. La paleta 
 - **Texto del footer en bucle:** se mueve de forma continua y se pausa al pasar el ratón.
 - **Menú móvil:** se abre y se cierra mediante un botón, y también se cierra con la tecla Escape.
 - **Newsletter:** valida el correo electrónico. Todavía no tiene conexión con un servidor, por lo que funciona como demostración.
-- **Movimiento reducido:** los archivos JavaScript y CSS contemplan la preferencia `prefers-reduced-motion` en las animaciones revisadas, incluida la home, el footer, la biblioteca de Leer y la libreta de JOMO.
+- **Movimiento reducido:** los archivos JavaScript y CSS contemplan la preferencia `prefers-reduced-motion` en la home, el footer, la biblioteca de Leer y la libreta de JOMO.
 
 ## Apartado Ver: películas y series
 
@@ -93,6 +107,7 @@ El apartado Leer incluye una biblioteca de libros y las fichas individuales de i
 
 - `libros.html` contiene la biblioteca de libros.
 - La biblioteca permite acceder a las fichas individuales.
+- El código actual incluye movimiento automático, duplicado de portadas para el bucle infinito y arrastre con ratón. Si se ha arrastrado, no se abre la ficha.
 - Las fichas mantienen una estructura visual común.
 - Se conserva el diseño general del proyecto, con el header, el footer y la navegación del apartado.
 - Las imágenes de las portadas se utilizan mediante elementos `<picture>`.
@@ -137,6 +152,8 @@ Las fichas de lugar mantienen:
 - Imagen mediante `<picture>` con AVIF, WebP y JPG.
 - Tarjeta de información con la estructura de ficha de viaje.
 
+Nota de seguimiento: la propuesta del 21 de diciembre de quitar el contenedor anidado `.lugares__mapa` en los mapas de Japón y Reino Unido no se ha incorporado tal cual. Las posiciones de chincheta ahora presentes no tienen una prueba visual documentada en esta sesión.
+
 ## Apartado JOMO
 
 El apartado JOMO se encuentra en `jomo.html` y presenta el concepto del blog mediante una libreta interactiva y dos formularios.
@@ -157,6 +174,8 @@ Al hacer clic en la libreta se pasa de una imagen a la siguiente. La cubierta ti
 - **Formulario de contacto:** incluye los campos Nombre, Correo y Mensaje, junto con el botón Enviar. Todavía no está conectado a ningún servidor, por lo que funciona como demostración de diseño.
 - **Newsletter:** reutiliza las clases y la estructura de la newsletter de la home. Valida el correo y también es una demostración.
 
+La presentación usa la clase `.jomo__presentacion`, con fondo blanco y el mismo tratamiento de título y subtítulo que el resto de las páginas.
+
 ## Revisión responsive
 
 El 20 de diciembre se revisó la adaptación de la home a móvil y escritorio.
@@ -166,9 +185,17 @@ El 20 de diciembre se revisó la adaptación de la home a móvil y escritorio.
 - En escritorio, las imágenes del manifiesto se mueven con el scroll. En móvil se quedan en su sitio y aparecen copias en los apartados.
 - Se redujo el tamaño de la newsletter y del texto del footer en pantallas pequeñas, y se ajustó el espacio de las carátulas de películas y series.
 
-La responsable comprobó visualmente los cambios en móvil y escritorio.
+La responsable comprobó visualmente los cambios en móvil real y en escritorio, incluida una comprobación a 1222 × 793 px. Los hallazgos señalados por la revisión estática —tamaños táctiles, solapes, desbordamientos y puntos de ruptura— no se han reproducido y se han descartado. No se modifica el responsive sin confirmación visual de la responsable.
 
-En la auditoría técnica posterior se identificaron aspectos que todavía necesitan revisión: el tamaño táctil de las chinchetas de los mapas, el tamaño táctil de los controles de los formularios, algunos estados de hover y los puntos de ruptura. La revisión visual final en distintos anchos queda pendiente de completar.
+Queda pendiente la comparación visual final con el Figma antes del último push.
+
+## Estado de las propuestas del 21 de diciembre
+
+- Están presentes en los archivos el cálculo del scroll en `js/index.js`, el hero centrado en `css/index.css`, el arrastre de la biblioteca en `js/biblioteca.js`, el fondo blanco de `.jomo__presentacion`, las variables `--arriba-titulo` y `--tamano-titulo`, y el ajuste final de `.ver-cards__contenido`.
+- La propuesta de «CSS más limpio» no se documenta como cambio aplicado. Sí se ha comprobado que hay 0 `!important`, 0 `px` fuera de media queries y 0 colores hex fuera de `:root`/media queries.
+- La propuesta de quitar el contenedor anidado `.lugares__mapa` en los mapas de Japón y Reino Unido no se incorporó tal cual.
+- Los bloques finales de CSS para títulos y mapas se solapan. Se conservan según la decisión de la responsable, sin dar por unificados.
+- Las posiciones nuevas de las chinchetas de Kyoto y Oxford son estimadas y no tienen una comprobación visual documentada en esta entrega.
 
 ## Estructura del repositorio
 
@@ -274,15 +301,15 @@ El proyecto se desarrolla con ayuda de herramientas de inteligencia artificial, 
 - **Código:** las IA me proporcionan propuestas y código en la conversación, pero no escriben ni modifican directamente los archivos del proyecto. Yo copio manualmente el código en Visual Studio Code, lo reviso, lo adapto y decido qué incorporar.
 - **Documentación:** creo, modifico y actualizo manualmente los archivos Markdown (`.md`), como `README.md`, `PLAN.md` y `AGENTS.md`. Las IA pueden proponer textos y contenidos para estos documentos.
 - **Control de versiones:** realizo manualmente las operaciones de Git, incluidos los commits y los envíos (`push`) al repositorio de GitHub.
-- **Decisiones finales:** superviso el proceso, reviso los resultados y decido qué propuestas de la IA se incorporan.
+- **Decisiones finales:** superviso el proceso, reviso los resultados y decido qué propuestas de la IA se incorporan. No doy por aplicada una corrección solo porque se haya recomendado.
 
 ## Herramientas de IA usadas
 
 | Herramienta | Modelo | Para qué la usé |
 |---|---|---|
 | ChatGPT | GPT-6 | Documentación, revisión del diseño, estructura HTML, CSS, JavaScript, fichas individuales, corrección de rutas relativas, apartados Explorar y JOMO y ajustes responsive de la home. |
-| Claude | Sonnet 5.5 | Lectura del diseño de Figma y extracción de sus características visuales, revisión y corrección de algunas fichas de libros, y preparación y revisión de la auditoría final del proyecto. |
-| OpenCode | Big Pickle | Auditoría en solo lectura del proyecto: HTML y navegación, CSS, JavaScript, responsive, documentación y Git. No modificó archivos ni hizo commits. |
+| Claude | Sonnet 5.5 | Lectura del diseño de Figma y extracción de sus características visuales, revisión y corrección de algunas fichas de libros, preparación y revisión de la auditoría final y propuestas de código del 21 de diciembre. |
+| OpenCode | Big Pickle | Auditoría en solo lectura: HTML y navegación, CSS, JavaScript, responsive, documentación, Git, Open Graph y recursos. No modificó archivos ni hizo commits. |
 
 El detalle de qué IA trabajó en cada sesión está en `PLAN.md`. Los roles y responsabilidades están descritos en `AGENTS.md`.
 
@@ -326,8 +353,10 @@ Frases mías que me han funcionado en esta fase:
 - Propuesta de estructura HTML para las fichas de Bilbao y Kyoto, utilizando una plantilla común.
 - Desarrollo del apartado JOMO: libreta interactiva, formulario de contacto y newsletter.
 - Propuestas de ajustes responsive para la home, incluida la versión móvil de los apartados.
+- Propuestas de código del 21 de diciembre para el cálculo del scroll de la home, el arrastre de la biblioteca y el tratamiento de títulos y presentación.
 - Prompts reutilizables para la home, las fichas de información y los demás apartados.
 - Auditoría de calidad del proyecto con OpenCode (Big Pickle), en solo lectura, y preparación de los mensajes y revisión de sus respuestas con Claude.
+- Auditoría de JavaScript y recursos del 21 de diciembre con OpenCode (Big Pickle).
 
 ## Cambios hechos manualmente y revisiones
 
@@ -340,6 +369,7 @@ Frases mías que me han funcionado en esta fase:
 - Pedí que los archivos de código se entregaran completos, para poder copiarlos, revisarlos y adaptarlos.
 - Durante el desarrollo de las fichas, pedí mantener los botones visuales de películas y series y que JOMO quedara centrado entre ellos.
 - Pedí mantener las imágenes en `<picture>` con AVIF, WebP y PNG/JPG.
+- Pedí que no se marcara como probado lo que solo se había revisado en el código.
 
 ### Lo que detectó la IA y revisé
 
@@ -379,7 +409,9 @@ Frases mías que me han funcionado en esta fase:
 - Ajusté visualmente el tamaño de las páginas de la libreta.
 - Apliqué manualmente los cambios de la revisión responsive de la home y los comprobé en móvil y escritorio.
 - Corregí los `h1` duplicados, el footer, las rutas `.jpeg`, el `alt` del hero y el `aria-label` del menú tras la auditoría.
-- Actualicé `README.md`, `PLAN.md`, `AGENTS.md` y `skills/` después de la auditoría.
+- Apliqué `--tracking-serif: -0.0157em`, `--tracking-sans: -0.03em` y `--interlineado-manifiesto: 1.1`.
+- Eliminé `nav__item` y `ver-cards__categoria--activo`, y conservé `aria-current="page"`.
+- Actualicé `README.md`, `PLAN.md`, `AGENTS.md` y `skills/` después de las auditorías.
 - Creo y modifico manualmente los archivos de documentación Markdown (`.md`).
 - Realizo manualmente los commits y los envíos (`push`) al repositorio.
 
@@ -408,17 +440,18 @@ Esta sección recoge mi valoración personal del proceso. La completaré y revis
 - Metodología BEM en las clases CSS.
 - Custom properties para centralizar variables de diseño.
 - Sin `!important` y con especificidad baja.
-- Unidades relativas (px solo en media queries, con unas pocas excepciones anotadas en `skills/css-variables.md`).
+- Unidades relativas (px solo en media queries).
 - Imágenes adaptables mediante `<picture>` y formatos optimizados.
-- Metaetiquetas SEO y favicon en todas las páginas. Las etiquetas de Open Graph con la dirección real de la web se completarán al publicar.
+- Metaetiquetas SEO, Open Graph y favicon en todas las páginas. Las etiquetas de Open Graph utilizan la dirección real de la web publicada.
 - Accesibilidad básica: foco visible, atributos ARIA cuando corresponden y respeto de `prefers-reduced-motion` en las animaciones principales.
+- Comprobación del 21 de diciembre: 0 `!important`, 0 `px` fuera de media queries y 0 colores hex fuera de `:root`/media queries.
 
 ## Limitaciones conocidas
 
-- La newsletter y el formulario de contacto son demostraciones: no envían datos a ningún servidor.
-- Open Graph: las direcciones completas (`og:url` y `og:image`) se añadirán cuando la web esté publicada.
-- `prefers-reduced-motion` está pendiente en la biblioteca de Leer y en los tiempos de espera de la libreta.
+- La newsletter y el formulario de contacto son demostraciones: no envían datos a ningún servidor. El formulario de contacto no muestra una confirmación propia porque esa decisión se ha mantenido para la entrega.
 - La paleta se mantiene fiel al Figma aunque el azul claro tiene poco contraste sobre marfil.
+- No se han comprobado visualmente las tarjetas de Open Graph en redes sociales.
+- Los bloques finales de CSS para títulos y mapas pueden unificarse en una revisión posterior; por ahora se conservan según la decisión de la responsable.
 
 ## Cómo ver el proyecto
 

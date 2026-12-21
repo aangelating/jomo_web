@@ -48,3 +48,29 @@ Ejemplo para `ver_cards_info/oni.html`:
 ```html
 <meta property="og:url" content="https://jomo-zeta.vercel.app/ver_cards_info/oni.html">
 <meta name="twitter:url" content="https://jomo-zeta.vercel.app/ver_cards_info/oni.html">
+```
+
+No dejar marcadores de ejemplo como `[URL-DE-TU-WEB]` ni nombres ficticios como `NOMBRE-IMAGEN`.
+
+## Imágenes
+
+La imagen de `og:image` y de `twitter:image` debe existir en `media/` y utilizarse con su ruta real.
+
+Si la imagen no existe, la tarjeta al compartir el enlace no se verá bien.
+
+## Comprobación
+
+Antes de dar una página por terminada:
+
+1. Comprobar que hay un solo `<title>` y una sola descripción por página.
+2. Comprobar que `og:title` y `twitter:title` coinciden con `<title>`.
+3. Comprobar que `og:url` y `twitter:url` apuntan a un archivo real.
+4. Comprobar que la imagen indicada en `og:image` y `twitter:image` existe.
+5. Comprobar que no quedan marcadores de ejemplo.
+6. Si se puede, comprobar cómo se ve la tarjeta al compartir el enlace.
+
+## Estado de la revisión
+
+El 21 de diciembre de 2026 se comprobó que las 42 páginas tenían favicon correcto y 42 imágenes Open Graph/Twitter con respuesta HTTP 200. Las fuentes externas y Remixicon también respondieron correctamente.
+
+La vista real de las tarjetas al compartir los enlaces en redes sociales sigue sin comprobarse.

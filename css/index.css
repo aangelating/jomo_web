@@ -12,7 +12,6 @@
   --marfil: #FBF7EF;
   --blanco: #FFFFFF;
   --azul-oscuro: #244F78;
-  --negro-puntual: #141414;
   --crema: #FFFFFF;
   --borde-suave: #D5E0E7;
   --color-mascara: #000;
@@ -35,17 +34,16 @@
   --texto-marca-pie: clamp(4rem, 6.94vw, 6.25rem);
   --texto-serif: clamp(2rem, 4.86vw, 4.375rem);
   --texto-sans: clamp(1.25rem, 2.78vw, 2.5rem);
-  --texto-signo: clamp(1.75rem, 4.17vw, 3.75rem);
   --texto-categoria: clamp(1.75rem, 2.78vw, 2.5rem);
   --texto-base: 1rem;
   --texto-pequeno: 0.75rem;
 
   /* Interlineado y tracking */
-  --interlineado-titular: 1.1rem;
-  --interlineado-subtitulo: 1.84rem;
-  --interlineado-manifiesto: .1875rem;
-  --tracking-serif: -0.0457em;
-  --tracking-sans: -0.08em;
+  --interlineado-titular: 1.1;
+  --interlineado-subtitulo: 1.9;
+  --interlineado-manifiesto: 1.1;
+  --tracking-serif: -0.0157em;
+  --tracking-sans: -0.03em;
   --tracking-subtitulo: 0.12em;
 
   /* Espacios */
@@ -365,7 +363,8 @@ h2 {
   width: clamp(8.5rem, 18vw, 13rem);
 }
 
-.ver__boton-img {
+.ficha .ver__boton-img {
+  display: block;
   width: 100%;
   height: auto;
 }
@@ -817,7 +816,7 @@ h2 {
 
 .ver-cards__titulo {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 8vw, 4.5rem);
+  font-size: var(--tamano-titulo);
   line-height: 1;
   color: var(--azul-marca);
 }
@@ -997,10 +996,6 @@ h2 {
     padding-inline: var(--margen-pagina);
   }
 
-  .ver-cards__titulo {
-    font-size: clamp(4rem, 6.25vw, 6rem);
-  }
-
   .ver-cards__navegacion {
     margin-top: var(--espacio-2);
   }
@@ -1069,18 +1064,18 @@ h2 {
   margin: var(--espacio-1) auto var(--espacio-3);
 }
 
-.ver__enlace {
+.ficha .ver__enlace {
   display: block;
   width: clamp(5.5rem, 18vw, 8rem);
   text-decoration: none;
 }
 
-.ver__boton {
+.ficha .ver__boton {
   display: block;
   width: 100%;
 }
 
-.ver__boton-img {
+.ficha .ver__boton-img {
   display: block;
   width: 100%;
   height: auto;
@@ -1113,7 +1108,6 @@ h2 {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: contain;
 }
 
 /* ==========================================================
@@ -1249,9 +1243,9 @@ h2 {
     margin-bottom: 4rem;
   }
 
-  .ver__enlace {
-    width: clamp(7rem, 12vw, 9rem);
-  }
+.ficha .ver__enlace {
+  width: clamp(7rem, 12vw, 9rem);
+}
 
   .ficha__contenido {
     width: min(100% - 2 * var(--margen-pagina), 58rem);
@@ -1316,7 +1310,7 @@ h2 {
 .leer__biblioteca {
   width: 100%;
   margin: 0;
-  padding: 0 2rem 1rem;
+  padding: 1rem 2rem 1rem;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: auto;
@@ -1369,7 +1363,6 @@ h2 {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: contain;
   background-color: transparent;
   transition: filter 0.4s ease;
 }
@@ -1499,10 +1492,8 @@ h2 {
   height: auto;
   transition: filter 0.3s ease;
 }
-
 /* EXPLORAR: CHINCHETAS */
 
-.lugares__chincheta,
 .chincheta_espana,
 .chincheta_japon,
 .chincheta_reinounido,
@@ -1674,13 +1665,6 @@ h2 {
 .ficha__picture--bilbao {
   display: block;
   width: min(100%, 90rem);
-}
-
-.ficha__img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
 }
 
 /* ---------- IMAGEN DE OXFORD ---------- */
@@ -1866,6 +1850,7 @@ h2 {
 
 .jomo__presentacion {
   width: 100%;
+  max-width: none;
   padding: var(--espacio-3) var(--margen-pagina) 0;
   background-color: var(--blanco);
 }
@@ -1918,7 +1903,6 @@ h2 {
   width: 100%;
   height: auto;
   margin-inline: auto;
-  object-fit: contain;
 }
 
 
@@ -1987,7 +1971,7 @@ h2 {
 .jomo__titulo {
   margin: 0;
   padding: 0;
-  font-family: "Instrument Serif", serif;
+  font-family: var(--font-display);
   font-size: clamp(2.2rem, 4vw, 3.8rem);
   font-weight: 400;
   line-height: 0.9;
@@ -1996,7 +1980,7 @@ h2 {
 .jomo__texto {
   margin: 0;
   padding: 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-meta);
   font-size: clamp(0.85rem, 1.2vw, 1.1rem);
   font-weight: 300;
   line-height: 1.35;
@@ -2018,7 +2002,7 @@ h2 {
 }
 
 .jomo__etiqueta {
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -2029,15 +2013,15 @@ h2 {
   border: 0;
   border-bottom: 0.08rem solid var(--blanco-transparente);
   border-radius: 0;
-  outline: none;
   background-color: transparent;
   color: var(--blanco);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-meta);
   font-size: 0.9rem;
 }
 
-.jomo__input:focus {
-  border-bottom-color: var(--blanco);
+.jomo__input:focus-visible {
+  outline: 0.125rem solid var(--blanco);
+  outline-offset: 0.25rem;
 }
 
 .jomo__input--mensaje {
@@ -2057,7 +2041,7 @@ h2 {
   border-radius: 0.4rem;
   background-color: var(--marfil);
   color: var(--azul-oscuro);
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
@@ -2076,7 +2060,7 @@ h2 {
 
 .jomo__respuesta {
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-meta);
   font-size: 0.8rem;
 }
 
@@ -2387,7 +2371,7 @@ h2 {
 }
 
 /* ==========================================================
-   AJUSTAR TÍTULO Y SUBTÍTULO (cambia solo estos valores)
+   AJUSTAR TÍTULO Y SUBTÍTULO 
    ========================================================== */
 
 /* Los contenedores ya no añaden espacio arriba */
@@ -2403,12 +2387,3 @@ h2 {
   padding-bottom: 1rem;     /* distancia a lo que va debajo */
 }
 
-.ver-cards__contenido .ver-cards__titulo {
-  margin: 0;
-  font-size: clamp(3rem, 7vw, 6rem);   /* tamaño de JOMO */
-  line-height: 1;
-}
-
-.ver-cards__contenido .ver-cards__subtitulo {
-  margin: 0.25rem 0 0;      /* separación entre JOMO y la frase */
-}

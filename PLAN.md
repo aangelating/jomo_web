@@ -7,8 +7,10 @@ Registro de todo lo que se ha hecho, en orden. Se actualiza al final de cada ses
 - **Proyecto:** jomo_web, blog personal minimalista de recomendaciones
 - **Asignatura:** Diseño web, PEC 06 (proyecto con IA)
 - **Entrega:** 22 de diciembre de 2026
+- **Última actualización de la documentación:** 21 de diciembre de 2026
 - **Diseño en Figma:** [https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1&t=fAv18TbPaaaVSN5n-1](https://www.figma.com/design/4GqdOYLePmRHZNHoZLq8Mb/Blog_dise%C3%B1o?node-id=0-1&t=fAv18TbPaaaVSN5n-1)
 - **Repositorio:** [https://github.com/aangelating/jomo_web](https://github.com/aangelating/jomo_web)
+- **Web publicada:** https://jomo-zeta.vercel.app/
 
 ## Decisiones tomadas
 
@@ -24,6 +26,12 @@ Registro de todo lo que se ha hecho, en orden. Se actualiza al final de cada ses
 | Mantener el mismo header y footer en todas las páginas | Para conservar una estructura visual común y evitar diferencias entre archivos HTML |
 | Gestión manual de documentación y Git | Yo creo y modifico los archivos `.md` y realizo manualmente los commits y los envíos al repositorio |
 | Fichas de lugares en Explorar | Las fichas de Bilbao, Kyoto y Oxford mantienen encabezado JOMO centrado, `section.ficha.ficha--viaje` y estilos específicos limitados para no afectar a otras fichas |
+| Ajustes tipográficos finales | `--tracking-serif: -0.0157em`, `--tracking-sans: -0.03em` y `--interlineado-manifiesto: 1.1`, aplicados y verificados |
+| Conservar `aria-current="page"` | Es el estado accesible correcto; se eliminaron `nav__item` y `ver-cards__categoria--activo` |
+| No modificar responsive sin confirmación visual | La comprobación de la responsable en móvil real y escritorio prevalece sobre los hallazgos estáticos |
+| Formulario de contacto como demostración | No envía datos ni muestra confirmación propia; se decide mantener así para la entrega |
+| Conservar duplicados `film_home.*` / `film_ver.*` | Se decide no tocarlos; no suponen un error de carga |
+| Bloques finales de CSS para títulos y mapas | Se pueden mantener para el ejercicio; se anota la posibilidad de unificarlos en una revisión posterior |
 
 ## Plan por sesiones
 
@@ -35,7 +43,11 @@ Registro de todo lo que se ha hecho, en orden. Se actualiza al final de cada ses
 - [x] Sesión 6: JOMO, animaciones, menú móvil y responsive
 - [x] Publicación de la web en Vercel y conexión con GitHub.
 - [x] Open Graph: revisar y confirmar las URL, los títulos y las imágenes señaladas en la auditoría.
-- [ ] Sesión 7: revisión manual (en curso) y README final
+- [x] Auditorías de HTML, CSS, JavaScript, responsive, documentación, Git y recursos.
+- [x] Incorporar manualmente la documentación propuesta el 21 de diciembre.
+- [x] Revisión manual final y comparación visual con Figma.
+- [x] Commit previo a la auditoría final.
+- [ ] Auditoría global final de la PEC 06.
 
 ## Historial
 
@@ -216,7 +228,7 @@ Las fichas revisadas hasta ahora son:
 - `biblioteca_medianoche`
 - `canciones_paula`
 
-Queda pendiente revisar las demás fichas de libros.
+Las demás fichas se comprobaron después con las auditorías de rutas y navegación de OpenCode.
 
 #### Errores detectados por mí
 
@@ -264,7 +276,7 @@ He terminado el apartado Explorar y la preparación de las imágenes de `media/`
 
 La ficha de Bilbao tiene preparada su estructura HTML y una primera propuesta de estilos CSS. Queda revisar visualmente los tamaños y la distribución de los contenedores para confirmar que el resultado coincide con el diseño que quiero.
 
-Las cuatro fichas de libros indicadas anteriormente han recibido correcciones con Claude. La revisión de las demás fichas de `leer_cards_info/` sigue pendiente.
+Las cuatro fichas de libros indicadas anteriormente recibieron correcciones con Claude. Las demás fichas de `leer_cards_info/` se comprobaron después con las auditorías posteriores.
 
 ### Sesión 5: 20 de diciembre de 2026
 
@@ -303,7 +315,7 @@ Las cuatro fichas de libros indicadas anteriormente han recibido correcciones co
 
 El apartado Explorar tiene mapa general, mapas de país (España, Japón y Reino Unido) y fichas de Bilbao, Kyoto y Oxford preparadas. Queda revisar detalles de coherencia y hacer una revisión visual.
 
-#### Pendiente (estado a 20 de diciembre de 2026)
+#### Pendiente registrado el 20 de diciembre, con estado actual
 
 - [x] Añadir `ficha--viaje` en `lugares/kyoto.html`.
 - [x] Corregir el favicon de `series_card.html` (`media/favicon_jomo.svg`).
@@ -313,10 +325,12 @@ El apartado Explorar tiene mapa general, mapas de país (España, Japón y Reino
 - [x] Un solo `h1` por página.
 - [x] Animaciones, menú móvil y responsive revisados visualmente en móvil y escritorio.
 - [x] Todos los HTML dados por terminados. Solo se tocan para correcciones.
+- [x] Añadir las URL reales de Open Graph tras la publicación.
+- [x] Corregir las 12 direcciones, los 5 títulos y las 2 imágenes señaladas en la revisión de Open Graph.
 - [ ] Revisar la home contra el Figma (posición del texto del footer y tamaños).
-- [ ] Aplicar y revisar visualmente la corrección de `css/index.css` propuesta en chat.
-- [ ] Añadir las URL de Open Graph cuando la web esté publicada.
-- [ ] Realizar la revisión manual final y actualizar el README.
+- [x] Decidido conservar los bloques finales de `css/index.css` para el ejercicio; se anota la posibilidad de unificarlos en una revisión posterior.
+- [ ] Incorporar manualmente la documentación propuesta el 21 de diciembre.
+- [ ] Realizar la revisión manual final antes del commit.
 
 ### Sesión del 20 de diciembre de 2026: apartado JOMO y revisión responsive
 
@@ -405,7 +419,7 @@ La IA proporciona las propuestas de código en el chat. Yo reviso, adapto y apli
   - Fase 1: HTML y navegación (42 páginas) y una re-revisión posterior.
   - Fase 2: CSS, JavaScript y responsive (revisión estática, sin navegador).
   - Fase 3: documentación (README, PLAN, AGENTS, skills y prompts).
-  - Fase 4: Git y entrega (pendiente de resultado).
+  - Fase 4: Git y entrega. Cerrada con el informe final posterior.
 
 #### Problemas detectados por la IA y corregidos por mí
 
@@ -417,19 +431,19 @@ La IA proporciona las propuestas de código en el chat. Yo reviso, adapto y apli
 - El favicon correcto es `media/favicon_jomo.svg`. El contexto inicial de la auditoría decía `.jpg` por error y por eso se había marcado como fallo.
 - `.DS_Store` está incluido en `.gitignore`.
 
-#### Detectado y pendiente de decidir o aplicar
+#### Detectado y estado actual
 
-- El formulario de contacto de `jomo.html` no tiene JavaScript que muestre una confirmación al enviar.
-- `prefers-reduced-motion` no se respeta en la biblioteca de Leer ni en la libreta de JOMO.
-- Hay 10 `console.log` de depuración en `js/peliculas_cards.js` y `js/series_cards.js`.
-- Hay colores y medidas en `px` fuera de `:root` y de las media queries en `css/index.css`.
-- Las zonas táctiles de las chinchetas y de algunos campos de formulario son pequeñas.
-- Los JPG de Kyoto y Oxford pesan 11 MB cada uno. Decido no tocarlos: no superan el límite de GitHub.
-- Open Graph y `https://jomo-zeta.vercel.app/`: pendiente de publicar la web.
+- El formulario de contacto de `jomo.html` no muestra una confirmación propia. **Decisión actual:** se mantiene como demostración; no es un error de entrega.
+- `prefers-reduced-motion` no se respetaba en la biblioteca de Leer ni en la libreta de JOMO. **Corregido posteriormente.**
+- Había 10 `console.log` de depuración en `js/peliculas_cards.js` y `js/series_cards.js`. **Eliminados posteriormente.**
+- Había colores y medidas en `px` fuera de `:root` y de las media queries en `css/index.css`. **Corregidos; comprobado de nuevo el 21 de diciembre: 0 casos.**
+- Las zonas táctiles de las chinchetas y de algunos campos de formulario se marcaron como pequeñas. **La responsable no ha reproducido el problema; se descartan.**
+- Los JPG de Bilbao, Kyoto y Oxford se han optimizado en la entrega final: Bilbao pasa de 4,18 MB a 551 KB, Kyoto de 11,25 MB a 2,41 MB y Oxford de 11,03 MB a 2,30 MB.
+- Open Graph y `https://jomo-zeta.vercel.app/`: **publicado y corregido.**
 
 #### Estado
 
-Todos los HTML están terminados. Estoy en la fase de revisión. Quedan el README final, las URL de Open Graph y, si da tiempo, las mejoras detectadas en la Fase 2.
+Todos los HTML están terminados. La documentación final se ha preparado el 21 de diciembre para su incorporación manual antes del commit.
 
 #### Forma de trabajo
 
@@ -530,7 +544,6 @@ OpenCode tampoco pudo comprobar cómo se muestran las tarjetas al compartir los 
 - Lancé la Fase 5 y la revisión de Open Graph con OpenCode.
 - Compartí sus resultados con Claude para comparar los informes y preparar las correcciones.
 - Apliqué manualmente en Visual Studio Code las propuestas de código de Claude a partir de los hallazgos de OpenCode.
-- Apliqué las correcciones de código propuestas por Claude a partir de los hallazgos de OpenCode.
 - Corregí manualmente las 12 direcciones, los 5 títulos y las dos imágenes señaladas en la revisión de Open Graph.
 
 #### Segunda revisión con ChatGPT
@@ -549,19 +562,89 @@ OpenCode tampoco pudo comprobar cómo se muestran las tarjetas al compartir los 
 - Copia manual de los cuatro archivos JavaScript propuestos por Claude.
 - Revisión de `prefers-reduced-motion` en biblioteca y libreta.
 - Comprobación de que no quedaban colores sueltos ni valores `px` fuera de las media queries en `css/index.css`.
+- Corrección de las 12 direcciones `og:url`/`twitter:url`, los 5 títulos y las dos imágenes señaladas.
+- Eliminación de clases CSS sin uso.
 
 **Pendiente de confirmar o completar:**
 
-- Comprobar los cuatro archivos JavaScript en el navegador.
-- Confirmar la corrección de las 12 direcciones `og:url` y `twitter:url`, los 5 títulos y las imágenes de `index.html` y `ver.html`.
-- Confirmar si se eliminaron clases CSS sin uso.
-- Revisar el formulario de contacto de `jomo.html`.
-- Cerrar la Fase 4 en `PLAN.md` y `AGENTS.md`.
-- Realizar la revisión final en navegador a 320, 375, 768, 1024 y 1440 px.
-- Realizar el commit y el `push` de los cambios pendientes.
+- Comparación visual final con Figma.
+- Confirmación de las pruebas visuales específicas de las propuestas de Claude del 21 de diciembre.
+- Decisión sobre unificar o conservar los bloques finales de CSS.
+- Incorporación manual de la documentación propuesta el 21 de diciembre.
+- Commit y `push` finales.
+- Auditoría global final de la PEC 06.
 
 **NO COMPROBADO:**
 
-- La visualización real de la web publicada en Vercel.
 - La apariencia de las tarjetas al compartir los enlaces en redes sociales.
-- El resultado visual y funcional de todas las pruebas responsive.
+- El resultado visual final de la comparación con Figma.
+- Las pruebas específicas de cada una de las propuestas de Claude del 21 de diciembre.
+
+### Sesión del 21 de diciembre de 2026: auditoría de JavaScript y recursos (OpenCode)
+
+**IA utilizada:** OpenCode — Big Pickle.  
+**Forma de trabajo:** solo lectura. No se modificaron archivos ni se ejecutaron operaciones de Git.
+
+#### Trabajo realizado
+
+- Auditoría de los 5 archivos JavaScript y los 42 archivos HTML.
+- Comprobación de rutas de scripts, errores de sintaxis y errores en consola al cargar las páginas.
+- Revisión de interacciones: menú móvil, footer, manifiesto, newsletter, tarjetas, navegación a fichas, biblioteca y libreta.
+- Revisión de 439 enlaces locales: 0 rotos.
+- Auditoría de recursos: 553 referencias locales, 0 rotas; 141 `<picture>` con orden AVIF → WebP → PNG/JPG; 42 favicons correctos; 42 imágenes OG/Twitter con HTTP 200; fuentes externas con HTTP 200.
+- Comprobación de extensiones reales de imagen y ausencia de colisiones por mayúsculas/minúsculas.
+- Comprobación de `loading="lazy"`: las imágenes cargan al entrar en pantalla.
+- Revisión de la documentación para preparar la entrega de la PEC 06.
+
+#### Problemas reales detectados
+
+- Ninguno en JavaScript ni en recursos.
+- En documentación: listados pendientes desactualizados y contradicción entre «Fase 4 pendiente» y el informe final posterior.
+
+#### Observaciones no bloqueantes
+
+- 11 archivos `.DS_Store` locales, no versionados.
+- Duplicados `film_home.*` y `media/ver/film_ver.*`, conservados por decisión previa.
+- JPG grandes de la libreta de JOMO, con alternativas AVIF/WebP disponibles.
+- Dependencias externas de Google Fonts y Remixicon, que funcionan correctamente.
+
+### Sesión de Claude Sonnet 5.5 del 21 de diciembre de 2026 (traspaso)
+
+**IA:** Claude Sonnet 5.5, mediante conversación.  
+**Entrega prevista:** 22 de diciembre de 2026.  
+**Forma de trabajo:** la IA propuso código en el chat, sin tocar archivos ni hacer Git. La responsable copia, revisa y decide.
+
+| # | Petición | Archivo | Estado real comprobado el 21 de diciembre |
+|---|---|---|---|
+| 1 | Las imágenes de la home se quedaban a medio recorrido | `js/index.js` | Presente en el código. Prueba específica no confirmada en esta sesión |
+| 2 | Título y frase del hero con el estilo de `.ver-cards` | `css/index.css` | Presente. Prueba específica no confirmada |
+| 3 | Arrastrar la biblioteca con el ratón, además del movimiento automático | `js/biblioteca.js` | Presente. Prueba específica no confirmada |
+| 4 | Fondo blanco en la presentación de JOMO | `jomo.html`, `css/index.css` | Presente `.jomo__presentacion`. Prueba específica no confirmada |
+| 5 | Título y subtítulo en distinta posición según la página | `css/index.css` | Presente `--arriba-titulo` y `--tamano-titulo`. Se solapa con los bloques 7 y 8 |
+| 6 | Código más limpio | `css/index.css` | No documentado como cambio aplicado. Persisten reglas repetidas y el comentario `Borde temporal...`. Sí se comprueba: 0 `!important`, 0 `px` fuera de media queries y 0 hex fuera de `:root`/media queries |
+| 7 | Mapas de Explorar que no se ajustaban | `lugares/japon.html`, `lugares/reino_unido.html`, `css/index.css` | No aplicado tal cual: siguen los contenedores anidados. Hay reglas de tamaño y posición, sin prueba visual documentada |
+| 8 | Ajustar a mano el bloque de título | `css/index.css` | Presente. Se solapa con el bloque 5 |
+
+#### Incidencias de la sesión de Claude
+
+- El primer ajuste de posición (propuesta 5) no bastó para lo que se pedía y se añadieron los bloques 7 y 8.
+- Los bloques 5, 7 y 8 se solapan al final de `css/index.css`. Conviene decidir si se unifican o se conservan para el ejercicio.
+- Las posiciones nuevas de las chinchetas de Kyoto y Oxford son estimadas y no tienen una comprobación visual documentada en esta sesión.
+
+## Estado final antes de la auditoría global
+
+**Completado**
+
+- Proyecto desarrollado y publicado.
+- Auditorías de HTML, CSS, JavaScript, responsive, documentación, Git, Open Graph y recursos realizadas.
+- Correcciones reales aplicadas por la responsable.
+- Documentación final propuesta el 21 de diciembre para su incorporación manual.
+
+**Pendiente**
+
+- Incorporar manualmente `README.md`, `PLAN.md` y `AGENTS.md`.
+- Confirmar si las propuestas 1–5 y 8 de Claude se dieron por probadas visualmente.
+- Decidir sobre la unificación de los bloques finales de CSS.
+- Completar la comparación con Figma.
+- Hacer el commit previo a la auditoría final.
+- Ejecutar la auditoría global final de la PEC 06.

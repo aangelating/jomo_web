@@ -19,7 +19,7 @@ Los puntos de ruptura existentes en `css/index.css` son:
 - 768px.
 - 1024px.
 
-El criterio de revisión establece comprobar especialmente los cambios de maquetación en 768px y 1100px.
+El criterio de revisión establece comprobar especialmente los cambios de maquetación en 768px y 1100px. En la comprobación real se revisó también 1222 × 793 px, sin aplicar cambios responsive nuevos.
 
 No añadir ni cambiar puntos de ruptura sin revisar antes las reglas existentes y comprobar qué componentes dependen de ellas.
 
@@ -108,4 +108,6 @@ La auditoría estática del 20 de diciembre de 2026 detectó aspectos pendientes
 - Punto de ruptura de 1024px frente al objetivo de 1100px.
 - Comprobación visual final en los cinco anchos indicados.
 
-El análisis estático no sustituye a las pruebas reales en navegador.
+La responsable comprobó la web en móvil real y en escritorio, incluida una vista a 1222 × 793 px. Los hallazgos no se reprodujeron y se han descartado. No se modifica el responsive sin confirmación visual de la responsable.
+
+Queda pendiente únicamente la comparación visual final con Figma antes del último push. El análisis estático no sustituye a las pruebas reales en navegador.

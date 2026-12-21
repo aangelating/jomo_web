@@ -35,6 +35,19 @@ Los nombres del proyecto están en español. Los bloques pueden llevar guion: `v
 
 Algunas clases no aparecen en el HTML porque las añade `js/index.js` o `js/jomo.js`, por ejemplo `nav--abierto`, `footer__pista--bucle`, `manifiesto__picture--aterrizada` o `ver-cards__card--seleccionada`. No son código sobrante.
 
-## Pendiente
+## Clases conservadas
 
-La auditoría del 20 de diciembre de 2026 encontró 6 clases en `css/index.css` que no usa ningún HTML ni JS. Hay que comprobarlas con `grep` en HTML y JS antes de borrarlas.
+La auditoría del 20 de diciembre de 2026 indicó 6 clases sin uso. La comprobación del 21 de diciembre de 2026 encontró 4:
+
+- `lugares__chincheta`
+- `lugares__chincheta--espana`
+- `lugares__chincheta--japon`
+- `lugares__chincheta--reinounido`
+
+Se conservan intencionadamente por si se necesitan en el futuro. No hay que borrarlas.
+
+Dentro de esas mismas reglas CSS sí se usan `chincheta_espana`, `chincheta_japon` y `chincheta_reinounido` en los mapas de Explorar.
+
+## Comprobación
+
+Antes de dar una clase por sobrante, comprobar con `grep` que no aparece en ningún HTML ni en ningún JavaScript. Algunas clases las añade JavaScript y no están visibles en el HTML.

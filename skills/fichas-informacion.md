@@ -19,7 +19,7 @@ No se debe añadir un enlace de vuelta adicional. La navegación entre película
 
 Cada ficha debe tener:
 
-- Un único `h1` por página, igual en las 19 fichas.
+- Un único `h1` por ficha. Hay 19 fichas en total: 9 de películas y 10 de series.
 - Una imagen principal dentro de un elemento `<picture>`.
 - Los datos principales de la obra.
 - Un apartado de sinopsis.
@@ -88,5 +88,6 @@ Antes de dar una ficha por terminada, comprobar:
 - Que solo existe un `h1`.
 - Que el contenido se adapta a móvil y escritorio.
 - Que el diseño coincide con Figma.
+- La auditoría del 20 de diciembre corrigió los `h1` duplicados en las 19 fichas. Ahora hay un solo `h1` por ficha.
 
 La responsable del proyecto debe revisar y comprender el código antes de incorporarlo.

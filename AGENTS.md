@@ -2,6 +2,8 @@
 
 Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y las reglas que todos deben respetar.
 
+**Última actualización:** 21 de diciembre de 2026.
+
 ## Reglas comunes para cualquier IA
 
 1. **Antes de empezar**, leer `PLAN.md`, `README.md` y los archivos de `skills/`.
@@ -13,6 +15,8 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 7. No inventar contenido, rutas, nombres de archivos, valoraciones ni decisiones de diseño. Si falta información, preguntar antes de continuar.
 8. **La documentación Markdown (`.md`) es responsabilidad de la persona responsable:** ella crea, modifica y actualiza manualmente los archivos `.md`. La IA puede proponer textos o indicar qué apartados conviene actualizar, pero no debe modificar esos archivos directamente.
 9. **Los commits y las operaciones de Git son responsabilidad de la persona responsable:** ella realiza manualmente los commits y los envíos al repositorio. La IA puede proporcionar los comandos necesarios y explicar su función, pero no debe ejecutar commits ni modificar el repositorio directamente.
+10. **No dar por aplicada una corrección solo porque se haya recomendado:** comprobar el estado real del archivo antes de documentarla.
+11. **No dar por probada una funcionalidad revisada solo en el código:** distinguir «presente en el archivo» de «comprobado visual o funcionalmente».
 
 ## Reglas de estructura y diseño
 
@@ -34,6 +38,7 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 - Respetar las custom properties y las clases BEM existentes.
 - Cuando una página o ficha necesite estilos propios, utilizar clases modificadoras para limitar su aplicación y evitar que afecten a otras páginas.
 - Comprobar visualmente los cambios antes de considerarlos terminados.
+- Si un bloque de CSS se solapa con otro, indicarlo expresamente y preguntar si se unifica o se conserva.
 
 ### Imágenes
 
@@ -61,6 +66,7 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 - En las fichas de viaje usar `section.ficha.ficha--viaje` para limitar estilos específicos.
 - Mantener una sola chincheta activa por país en esta entrega.
 - No inventar lugares, rutas, imágenes ni contenido.
+- No dar por comprobada una posición de chincheta estimada: debe confirmarse visualmente.
 
 ### Revisión responsive
 
@@ -70,12 +76,14 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 - No añadir reglas nuevas sin comprobar si entran en conflicto con otras reglas o media queries.
 - Probar la solución en el tamaño de pantalla correspondiente.
 - No considerar resuelto un problema hasta que la responsable confirme que funciona visualmente.
+- La comprobación de la responsable en móvil real y escritorio prevalece sobre los hallazgos de una revisión estática.
 
 ### Revisión y auditoría
 
 - Las auditorías se hacen en modo solo lectura: no se modifican archivos ni se ejecutan comandos de Git que escriban.
 - Cada problema debe llevar evidencia (archivo, línea o salida de un comando). Si algo no se puede comprobar, se marca como NO COMPROBADO.
 - La IA que audita propone los arreglos; la responsable decide cuáles aplica y los aplica manualmente.
+- En la auditoría de recursos, distinguir entre error real y observación de prioridad baja.
 
 ## Agentes
 
@@ -106,21 +114,21 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 - **Rol:** construir las páginas HTML y sus componentes.
 - **Responsabilidades:** Inicio, películas y series, libros, lugares, JOMO (`jomo.html`), fichas individuales y tarjetas.
 - **Herramienta usada:** Claude Sonnet 5.5 y ChatGPT GPT-6.
-- **Sesiones:** 1, 2, 3, 4, 5 y 20 de diciembre de 2026 (JOMO).
+- **Sesiones:** 1, 2, 3, 4, 5, 20 de diciembre de 2026 (JOMO) y propuestas del 21 de diciembre de 2026.
 
 ### Agente 5: Interacción con JavaScript
 
 - **Rol:** añadir comportamiento e interactividad.
 - **Responsabilidades:** menú móvil, animación de las imágenes del manifiesto con el scroll, texto del footer en bucle, validación de la newsletter, selección de tarjetas de películas y series, biblioteca de libros y libreta interactiva de JOMO. Los mapas de Explorar son imágenes con chinchetas que enlazan a otras páginas (Leaflet se planteó y se descartó).
 - **Herramienta usada:** Claude Sonnet 5.5 y ChatGPT GPT-6.
-- **Sesiones:** 1, 2, 3 y 20 de diciembre de 2026 (JOMO y responsive).
+- **Sesiones:** 1, 2, 3, 20 de diciembre de 2026 (JOMO y responsive) y propuestas del 21 de diciembre de 2026.
 
 ### Agente 6: Revisora de calidad
 
 - **Rol:** comprobar que se cumplen las buenas prácticas y los requisitos de la PEC, sin modificar archivos.
-- **Responsabilidades:** validar HTML, revisar BEM, responsive, Open Graph, accesibilidad básica, rutas, favicon, coherencia estructural, documentación y Git.
+- **Responsabilidades:** validar HTML, revisar BEM, responsive, Open Graph, accesibilidad básica, rutas, favicon, coherencia estructural, documentación, JavaScript, recursos y Git.
 - **Herramienta usada:** OpenCode (Big Pickle), en modo solo lectura.
-- **Sesiones:** 20 de diciembre de 2026 (revisión técnica puntual y auditoría por fases).
+- **Sesiones:** 20 de diciembre de 2026 (revisión técnica puntual, auditoría por fases, Open Graph y Git) y 21 de diciembre de 2026 (JavaScript, recursos y preparación documental).
 
 ### Agente 7: Revisora de fichas de información
 
@@ -134,7 +142,7 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 - **Rol:** preparar y revisar la auditoría de calidad del proyecto.
 - **Responsabilidades:** redactar los mensajes por fases para OpenCode (Big Pickle), revisar sus respuestas, detectar fallos o datos erróneos en ellas y proponer el texto de las correcciones de documentación para que la responsable los aplique manualmente.
 - **Herramienta usada:** Claude Sonnet 5.5.
-- **Sesiones:** 20 de diciembre de 2026 (auditoría).
+- **Sesiones:** 20 de diciembre de 2026 (auditoría) y 21 de diciembre de 2026 (traspaso de sesión y propuestas de código).
 
 ## Sesiones de trabajo
 
@@ -142,10 +150,8 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 
 ### Sesión del 19 de diciembre de 2026: apartado Ver
 
-**Agente utilizado:** ChatGPT GPT-6.
-
-**Herramienta:** ChatGPT, mediante conversación.
-
+**Agente utilizado:** ChatGPT GPT-6.  
+**Herramienta:** ChatGPT, mediante conversación.  
 **Hora de finalización:** 14:00.
 
 **Tareas realizadas:**
@@ -163,10 +169,8 @@ La IA proporciona el código en el chat. La responsable del proyecto lo revisa, 
 
 ### Sesión del 19 de diciembre de 2026: apartado Leer
 
-**Agente utilizado:** ChatGPT GPT-6.
-
-**Herramienta:** ChatGPT, mediante conversación.
-
+**Agente utilizado:** ChatGPT GPT-6.  
+**Herramienta:** ChatGPT, mediante conversación.  
 **Hora de finalización:** 17:00.
 
 **Tareas realizadas:**
@@ -198,16 +202,14 @@ La IA entrega los HTML completos en el chat para que la responsable del proyecto
 
 **Estado al finalizar la sesión:**
 
-El apartado Leer está terminado. La biblioteca y las fichas individuales de información están completadas. También se han corregido las rutas relativas de los HTML de las fichas.
+El apartado Leer está terminado. La biblioteca y las fichas individuales de información están completas. También se han corregido las rutas relativas de los HTML de las fichas.
 
 No quedan tareas pendientes en este apartado.
 
 ### Sesión del 19 de diciembre de 2026: apartado Explorar y revisión de fichas
 
-**Agentes utilizados:** ChatGPT GPT-6 y Claude Sonnet 5.5.
-
-**Herramientas:** ChatGPT y Claude, mediante conversación.
-
+**Agentes utilizados:** ChatGPT GPT-6 y Claude Sonnet 5.5.  
+**Herramientas:** ChatGPT y Claude, mediante conversación.  
 **Hora de finalización:** 22:00.
 
 **Tareas realizadas con ChatGPT GPT-6:**
@@ -227,7 +229,7 @@ No quedan tareas pendientes en este apartado.
   - `biblioteca_medianoche`
   - `canciones_paula`
 
-Queda pendiente revisar las demás fichas.
+Las demás fichas se comprobaron después con las auditorías posteriores.
 
 **Cambios realizados manualmente por la responsable del proyecto:**
 
@@ -243,12 +245,6 @@ Queda pendiente revisar las demás fichas.
 - Se recordó la importancia de comprobar las rutas relativas según la ubicación de cada HTML.
 - Se estableció que los estilos específicos de cada ficha deben limitarse mediante clases modificadoras para evitar cambios no deseados en otras páginas.
 
-**Forma de trabajo:**
-
-Las IA proponen y entregan el código en el chat. La responsable del proyecto lo revisa, adapta y copia manualmente. Las IA no modifican directamente los archivos del repositorio.
-
-La responsable del proyecto realiza manualmente los cambios en Markdown y las operaciones de Git.
-
 **Reglas nuevas:**
 
 - Mantener el sistema `<picture>` con AVIF, WebP y PNG.
@@ -257,18 +253,10 @@ La responsable del proyecto realiza manualmente los cambios en Markdown y las op
 - Limitar los estilos específicos de una ficha mediante clases modificadoras para evitar cambios en otras páginas.
 - Comprobar los cambios visualmente antes de considerarlos terminados.
 
-**Estado al finalizar la sesión:**
-
-La ficha de Bilbao tiene preparada su estructura HTML y una primera propuesta de estilos CSS. Queda revisar visualmente los tamaños y la distribución de los contenedores.
-
-Claude ha revisado y corregido algunos detalles de cuatro fichas de libros. Queda pendiente revisar las demás fichas de `leer_cards_info/`.
-
 ### Sesión del 20 de diciembre de 2026: revisión de Explorar y HTML
 
-**Agente utilizado:** Agente 4 (Maquetadora de páginas) / revisión de HTML.
-
-**Herramienta:** ChatGPT — GPT-6.
-
+**Agente utilizado:** Agente 4 (Maquetadora de páginas) / revisión de HTML.  
+**Herramienta:** ChatGPT — GPT-6.  
 **Hora de finalización:** 01:30.
 
 **Tareas realizadas:**
@@ -284,16 +272,10 @@ Claude ha revisado y corregido algunos detalles de cuatro fichas de libros. Qued
 - Añadió manualmente el favicon en las páginas que fue revisando.
 - Eliminó `js/home.js` porque estaba vacío.
 
-**Forma de trabajo:**
-
-La IA entregó propuestas y código en el chat. La responsable del proyecto revisó, adaptó y copió manualmente. No se modificaron archivos directamente.
-
 ### Sesión del 20 de diciembre de 2026: revisión técnica puntual (OpenCode)
 
-**Agente utilizado:** Agente 6 (Revisora de calidad).
-
-**Herramienta:** OpenCode — Big Pickle.
-
+**Agente utilizado:** Agente 6 (Revisora de calidad).  
+**Herramienta:** OpenCode — Big Pickle.  
 **Hora de finalización:** 02:30.
 
 **Tareas realizadas:**
@@ -309,8 +291,7 @@ No se modificaron archivos ni se ejecutaron comandos Git de escritura. La respon
 
 ### Sesión del 20 de diciembre de 2026: apartado JOMO y revisión responsive
 
-**Agente utilizado:** Agente 4 (Maquetadora de páginas).
-
+**Agente utilizado:** Agente 4 (Maquetadora de páginas).  
 **Herramienta:** ChatGPT — GPT-6.
 
 **Trabajo realizado:**
@@ -331,37 +312,14 @@ No se modificaron archivos ni se ejecutaron comandos Git de escritura. La respon
 - Ajustes visuales del tamaño de las páginas de la libreta.
 - Revisión de las propuestas de código y detección de problemas visuales.
 
-**Revisión responsive de la home:**
-
-Se comenzó a revisar la adaptación de `index.html` a dispositivos móviles.
-
-El primer ajuste solicitado fue colocar los tres apartados de la home en una fila horizontal, en lugar de mostrarlos en columna:
-
-- Películas y series.
-- Leer.
-- Explorar.
-
-La primera propuesta de CSS para mostrar los tres apartados en tres columnas no funcionó, según indicó la responsable del proyecto. Se replanteó en la sesión siguiente.
-
-**Incidencia detectada en ese momento:**
-
-- Antes de proponer otra solución había que revisar el HTML, CSS y JavaScript relacionados con `.apartados`, `.apartados__lista`, `.apartado` y `.apartado__destino`.
-- No se debía modificar el JavaScript del manifiesto para resolver este problema sin comprobar antes qué código controla los apartados.
-
 **Estado al finalizar la sesión:**
 
 El apartado JOMO está desarrollado, incluida la libreta interactiva, el formulario de contacto y la newsletter. La revisión responsive de la home estaba iniciada y se continuó en la sesión siguiente.
 
-**Forma de trabajo:**
-
-La IA entrega las propuestas y el código en el chat. La responsable del proyecto revisa, adapta y aplica manualmente los cambios. No se modifican archivos directamente ni se realizan operaciones de Git.
-
 ### Sesión del 20 de diciembre de 2026: revisión responsive de la home
 
-**Agente utilizado:** Agente 4 (Maquetadora de páginas) y Agente 5 (Interacción con JavaScript).
-
-**Herramienta:** ChatGPT — GPT-6.
-
+**Agente utilizado:** Agente 4 (Maquetadora de páginas) y Agente 5 (Interacción con JavaScript).  
+**Herramienta:** ChatGPT — GPT-6.  
 **Archivos revisados:** `index.html`, `css/index.css` y `js/index.js`.
 
 **Trabajo realizado:**
@@ -376,16 +334,25 @@ La IA entrega las propuestas y el código en el chat. La responsable del proyect
 **Cambios realizados manualmente por la responsable del proyecto:**
 
 - Revisión y aplicación manual de las propuestas de HTML, CSS y JavaScript.
-- Comprobación visual en móvil y escritorio: por ahora se ve bien.
+- Comprobación visual en móvil y escritorio.
 
 **Forma de trabajo:**
 
 La IA entrega las propuestas y el código en el chat. La responsable del proyecto revisa, adapta y aplica manualmente los cambios. No se modifican archivos directamente ni se realizan operaciones de Git.
 
+**Incidencia detectada en ese momento:**
+
+- La primera propuesta de CSS para mostrar los tres apartados en tres columnas no funcionó, según indicó la responsable del proyecto. Se replanteó en la sesión siguiente.
+- Antes de proponer otra solución había que revisar el HTML, CSS y JavaScript relacionados con `.apartados`, `.apartados__lista`, `.apartado` y `.apartado__destino`.
+- No se debía modificar el JavaScript del manifiesto para resolver este problema sin comprobar antes qué código controla los apartados.
+
+**Estado al finalizar la sesión:**
+
+El apartado JOMO está desarrollado, incluida la libreta interactiva, el formulario de contacto y la newsletter. La revisión responsive de la home estaba iniciada y se continuó en la sesión siguiente.
+
 ### Sesión del 20 de diciembre de 2026: auditoría y revisión de calidad
 
-**Agentes utilizados:** Agente 8 (Coordinadora de la auditoría) y Agente 6 (Revisora de calidad).
-
+**Agentes utilizados:** Agente 8 (Coordinadora de la auditoría) y Agente 6 (Revisora de calidad).  
 **Herramientas:** Claude Sonnet 5.5 y OpenCode — Big Pickle.
 
 **Tareas realizadas:**
@@ -395,7 +362,7 @@ La IA entrega las propuestas y el código en el chat. La responsable del proyect
   - Fase 1: HTML y navegación (42 páginas) y una re-revisión posterior.
   - Fase 2: CSS, JavaScript y responsive (revisión estática, sin navegador).
   - Fase 3: documentación (README, PLAN, AGENTS, skills y prompts).
-  - Fase 4: Git y entrega (pendiente de resultado).
+  - Fase 4: Git y entrega. Cerrada con el informe final posterior.
 
 **Cambios realizados manualmente por la responsable del proyecto:**
 
@@ -407,10 +374,63 @@ La IA entrega las propuestas y el código en el chat. La responsable del proyect
 
 - El contexto inicial de la auditoría indicaba el favicon como `.jpg` por error. La responsable lo corrigió y el fallo dejó de contar.
 - La primera respuesta de Big Pickle mezclaba conteos y gravedades. Se pidió verificar cada conteo con un comando y separar un problema por fila.
+- En la documentación convivían «Fase 4 pendiente» con un informe final de Fase 5. En la documentación propuesta el 21 se unifica el criterio: ambas fases quedan cerradas y solo queda pendiente la auditoría global final.
 
 **Forma de trabajo:**
 
 La IA audita y propone. La responsable del proyecto decide qué se corrige, aplica los cambios manualmente y realiza los commits y los envíos. No se modificaron archivos ni se hicieron operaciones de Git desde la IA.
+
+### Sesión del 21 de diciembre de 2026: auditoría de JavaScript y recursos (OpenCode)
+
+**Agente utilizado:** Agente 6 (Revisora de calidad).  
+**Herramienta:** OpenCode — Big Pickle.  
+**Forma de trabajo:** solo lectura; no se modificaron archivos ni se ejecutaron comandos de Git de escritura.
+
+**Tareas realizadas:**
+
+- Auditoría de los 5 archivos JavaScript y los 42 archivos HTML.
+- Comprobación de rutas de scripts, errores de sintaxis y errores en consola al cargar las páginas.
+- Revisión de interacciones: menú móvil, footer, manifiesto, newsletter, tarjetas, navegación a fichas, biblioteca y libreta.
+- Revisión de 439 enlaces locales: 0 rotos.
+- Auditoría de recursos: 553 referencias locales, 0 rotas; 141 `<picture>` con orden AVIF → WebP → PNG/JPG; 42 favicons correctos; 42 imágenes OG/Twitter con HTTP 200; fuentes externas con HTTP 200.
+- Comprobación de extensiones reales de imagen y ausencia de colisiones por mayúsculas/minúsculas.
+- Comprobación de `loading="lazy"`: las imágenes cargan al entrar en pantalla.
+- Revisión de la documentación para preparar la entrega de la PEC 06.
+
+**Problemas reales detectados:**
+
+- Ninguno en JavaScript ni en recursos.
+- En documentación: listados pendientes desactualizados y contradicción entre «Fase 4 pendiente» y el informe final posterior.
+
+**Observaciones no bloqueantes:**
+
+- 11 archivos `.DS_Store` locales, no versionados.
+- Duplicados `film_home.*` y `media/ver/film_ver.*`, conservados por decisión previa.
+- JPG grandes de la libreta de JOMO con alternativa AVIF/WebP.
+- Dependencias externas de Google Fonts y Remixicon, que funcionan correctamente.
+
+### Sesión de Claude Sonnet 5.5 del 21 de diciembre de 2026 (traspaso)
+
+**IA:** Claude Sonnet 5.5, mediante conversación.  
+**Entrega prevista:** 22 de diciembre de 2026.  
+**Forma de trabajo:** la IA propuso código en el chat, sin tocar archivos ni hacer Git. La responsable copia, revisa y decide.
+
+| # | Petición | Archivo | Estado real comprobado |
+|---|---|---|---|
+| 1 | Cálculo de inicio y fin en `medir()`, limitado al scroll máximo | `js/index.js` | Presente en el código. Prueba específica no confirmada en esta sesión |
+| 2 | Hero centrado con estilo de `.ver-cards` | `css/index.css` | Presente. Prueba específica no confirmada |
+| 3 | Arrastre de la biblioteca con el ratón | `js/biblioteca.js` | Presente. Prueba específica no confirmada |
+| 4 | Fondo blanco de la presentación JOMO | `jomo.html`, `css/index.css` | Presente `.jomo__presentacion`. Prueba específica no confirmada |
+| 5 | Posición del título según la página | `css/index.css` | Presente `--arriba-titulo` y `--tamano-titulo`. Se solapa con bloques 7 y 8 |
+| 6 | CSS más limpio | `css/index.css` | No documentado como cambio aplicado. Persisten reglas repetidas y un comentario temporal; sí hay 0 `!important`, 0 `px` fuera de media queries y 0 hex fuera de `:root`/media queries |
+| 7 | Mapas de Japón y Reino Unido | `lugares/japon.html`, `lugares/reino_unido.html`, `css/index.css` | No aplicado tal cual: siguen los contenedores `.lugares__mapa` anidados. Posiciones de chincheta sin prueba visual documentada |
+| 8 | Ajuste final de `.ver-cards__contenido` | `css/index.css` | Presente. Se solapa con el bloque 5 |
+
+**Incidencias:**
+
+- El ajuste 5 no bastó y se añadieron los ajustes 7 y 8.
+- Los bloques 5, 7 y 8 se solapan al final de `css/index.css`. La responsable decide si se unifican o se conservan para el ejercicio.
+- Las posiciones nuevas de Kyoto y Oxford son estimadas y no comprobadas visualmente en esta sesión.
 
 ## Forma de trabajo con IA
 
@@ -427,6 +447,7 @@ La IA debe:
 - Mantener los elementos `<picture>` y los formatos de imagen disponibles.
 - Limitar los estilos específicos mediante clases modificadoras cuando corresponda.
 - Recomendar una comprobación visual antes de dar por terminado un cambio.
+- Distinguir claramente entre «propuesto», «presente en el código» y «probado visual o funcionalmente».
 - No modificar directamente los archivos del repositorio.
 - No crear ni modificar directamente los archivos de documentación Markdown (`.md`). Puede proporcionar el contenido completo para que la responsable lo revise y lo incorpore manualmente.
 - No realizar commits, `push` ni otras operaciones de Git. Puede explicar los pasos y proporcionar los comandos para que la responsable los ejecute manualmente.

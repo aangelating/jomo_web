@@ -29,6 +29,7 @@ Paleta principal:
 | `--marfil` | `#FBF7EF` | Fondo principal |
 | `--blanco` | `#FFFFFF` | Fondos y elementos claros |
 | `--azul-oscuro` | `#244F78` | Texto y controles |
+| `--negro-puntual` | `#141414` | Uso puntual en las comas del manifiesto |
 
 No introducir colores nuevos sin comprobar antes si existe una variable que pueda reutilizarse.
 
@@ -40,7 +41,11 @@ El proyecto utiliza:
 - Instrument Sans.
 - Inter.
 
-Las tipografías deben utilizar las variables definidas en `:root`.
+Las tipografías deben utilizar las variables definidas en `:root`:
+
+- `--font-display`.
+- `--font-body`.
+- `--font-meta`.
 
 ## Unidades
 
@@ -51,9 +56,21 @@ Las tipografías deben utilizar las variables definidas en `:root`.
 
 ## Excepciones y comprobaciones
 
-La revisión estática realizada el 20 de diciembre de 2026 no detectó colores sueltos fuera de `:root` ni medidas `px` fuera de las media queries.
+La comprobación del 21 de diciembre de 2026 confirmó:
 
-Esta comprobación corresponde al ZIP revisado en esa fecha. Si se incorporan nuevos estilos, hay que volver a comprobarlo.
+- 0 `!important`.
+- 0 valores `px` fuera de media queries.
+- 0 colores hex fuera de `:root`/media queries.
+
+Variables añadidas en ajustes posteriores:
+
+- `--tracking-serif: -0.0157em`.
+- `--tracking-sans: -0.03em`.
+- `--interlineado-manifiesto: 1.1`.
+- `--arriba-titulo`.
+- `--tamano-titulo`.
+
+`--escala` es una excepción intencionada: se establece dinámicamente desde `js/index.js` para controlar la animación del manifiesto.
 
 ## Buenas prácticas
 

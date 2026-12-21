@@ -12,6 +12,7 @@
 *.jpg binary
 *.jpeg binary
 *.webp binary
+*.avif binary
 *.ico binary
 *.woff2 binary
 *.ttf binary

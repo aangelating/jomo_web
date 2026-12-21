@@ -1,5 +1,9 @@
 # Rutas relativas en el proyecto JOMO
 
+No hay que asumir que todas las páginas necesitan las mismas rutas: dependen de su ubicación.
+
+Cuando la tarea sea únicamente corregir rutas, no se deben modificar otras partes del HTML.
+
 ## Objetivo
 
 Evitar errores al enlazar archivos HTML, CSS, JavaScript, imágenes y otros recursos desde páginas que están dentro de subcarpetas.
