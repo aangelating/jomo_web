@@ -114,14 +114,14 @@ Este archivo define los agentes (roles de IA) que han trabajado en `jomo_web` y 
 - **Rol:** construir las páginas HTML y sus componentes.
 - **Responsabilidades:** Inicio, películas y series, libros, lugares, JOMO (`jomo.html`), fichas individuales y tarjetas.
 - **Herramienta usada:** Claude Sonnet 5.5 y ChatGPT GPT-6.
-- **Sesiones:** 1, 2, 3, 4, 5, 20 de diciembre de 2026 (JOMO) y propuestas del 21 de diciembre de 2026.
+- **Sesiones:** Sesiones de desarrollo del 18 al 20 de diciembre de 2026 y propuestas del 21 de diciembre de 2026.
 
 ### Agente 5: Interacción con JavaScript
 
 - **Rol:** añadir comportamiento e interactividad.
 - **Responsabilidades:** menú móvil, animación de las imágenes del manifiesto con el scroll, texto del footer en bucle, validación de la newsletter, selección de tarjetas de películas y series, biblioteca de libros y libreta interactiva de JOMO. Los mapas de Explorar son imágenes con chinchetas que enlazan a otras páginas (Leaflet se planteó y se descartó).
 - **Herramienta usada:** Claude Sonnet 5.5 y ChatGPT GPT-6.
-- **Sesiones:** 1, 2, 3, 20 de diciembre de 2026 (JOMO y responsive) y propuestas del 21 de diciembre de 2026.
+- **Sesiones:** Sesiones de desarrollo del 18 al 20 de diciembre de 2026 y propuestas del 21 de diciembre de 2026.
 
 ### Agente 6: Revisora de calidad
 
@@ -417,20 +417,20 @@ La IA audita y propone. La responsable del proyecto decide qué se corrige, apli
 
 | # | Petición | Archivo | Estado real comprobado |
 |---|---|---|---|
-| 1 | Cálculo de inicio y fin en `medir()`, limitado al scroll máximo | `js/index.js` | Presente en el código. Prueba específica no confirmada en esta sesión |
-| 2 | Hero centrado con estilo de `.ver-cards` | `css/index.css` | Presente. Prueba específica no confirmada |
-| 3 | Arrastre de la biblioteca con el ratón | `js/biblioteca.js` | Presente. Prueba específica no confirmada |
-| 4 | Fondo blanco de la presentación JOMO | `jomo.html`, `css/index.css` | Presente `.jomo__presentacion`. Prueba específica no confirmada |
+| 1 | Cálculo de inicio y fin en `medir()`, limitado al scroll máximo | `js/index.js` | Presente en el código y comprobado visualmente por la responsable en la revisión final. |
+| 2 | Hero centrado con estilo de `.ver-cards` | `css/index.css` | Presente en el código y comprobado visualmente por la responsable en la revisión final. |
+| 3 | Arrastre de la biblioteca con el ratón | `js/biblioteca.js` | Presente en el código y comprobado visualmente por la responsable en la revisión final.|
+| 4 | Fondo blanco de la presentación JOMO | `jomo.html`, `css/index.css` | Presente `.jomo__presentacion` y comprobado visualmente por la responsable en la revisión final. |
 | 5 | Posición del título según la página | `css/index.css` | Presente `--arriba-titulo` y `--tamano-titulo`. Se solapa con bloques 7 y 8 |
 | 6 | CSS más limpio | `css/index.css` | No documentado como cambio aplicado. Persisten reglas repetidas y un comentario temporal; sí hay 0 `!important`, 0 `px` fuera de media queries y 0 hex fuera de `:root`/media queries |
-| 7 | Mapas de Japón y Reino Unido | `lugares/japon.html`, `lugares/reino_unido.html`, `css/index.css` | No aplicado tal cual: siguen los contenedores `.lugares__mapa` anidados. Posiciones de chincheta sin prueba visual documentada |
+| 7 | Mapas de Japón y Reino Unido | `lugares/japon.html`, `lugares/reino_unido.html`, `css/index.css` | No aplicado tal cual: siguen los contenedores `.lugares__mapa` anidados. Las posiciones finales de las chinchetas se revisaron visualmente y se conservaron por decisión de la responsable. |
 | 8 | Ajuste final de `.ver-cards__contenido` | `css/index.css` | Presente. Se solapa con el bloque 5 |
 
 **Incidencias:**
 
 - El ajuste 5 no bastó y se añadieron los ajustes 7 y 8.
 - Los bloques 5, 7 y 8 se solapan al final de `css/index.css`. La responsable decide si se unifican o se conservan para el ejercicio.
-- Las posiciones nuevas de Kyoto y Oxford son estimadas y no comprobadas visualmente en esta sesión.
+- Las posiciones finales de Kyoto y Oxford se revisaron visualmente y se conservaron por decisión de la responsable.
 
 ## Forma de trabajo con IA
 
@@ -453,3 +453,15 @@ La IA debe:
 - No realizar commits, `push` ni otras operaciones de Git. Puede explicar los pasos y proporcionar los comandos para que la responsable los ejecute manualmente.
 
 La responsable del proyecto debe poder entender, revisar y adaptar todo el código antes de incorporarlo.
+
+## Cierre final de la PEC 06 — 21 de diciembre de 2026
+
+La auditoría global de la PEC 06 se ha completado.
+
+La responsable ha realizado las comprobaciones visuales y funcionales finales, incluyendo la comparación con Figma, la navegación, el responsive, las tarjetas al compartir y los ajustes de las propuestas de Claude.
+
+Las herramientas de IA han trabajado como apoyo para el desarrollo y la auditoría. La responsable ha mantenido el control de las correcciones, la revisión del código y las decisiones finales.
+
+La documentación final se actualizará manualmente antes del último commit y push de entrega.
+
+No quedan tareas de desarrollo pendientes para cumplir los requisitos de la PEC 06.

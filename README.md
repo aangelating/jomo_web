@@ -12,11 +12,11 @@ Proyecto de la **PEC 06: Proyecto con IA** (Diseño web). Es la segunda versión
 
 ## Estado del proyecto
 
-Todas las páginas están desarrolladas. La documentación se ha revisado el 21 de diciembre y queda preparada para el commit previo a la auditoría global final de la PEC 06.
+Todas las páginas están desarrolladas y revisadas. El proyecto, el código y la documentación se han completado el 21 de diciembre de 2026. Se han realizado las auditorías de HTML, CSS, JavaScript, responsive, documentación, Git, Open Graph y recursos, además de la comparación visual final con Figma. La auditoría global de la PEC 06 está finalizada y el proyecto queda con la auditoría y documentación finalizadas.
 
 | Página o apartado | Archivo | Estado |
 |---|---|---|
-| Home | `index.html` | Desarrollada y revisada. Auditorías de HTML, JavaScript y recursos sin errores abiertos. Pendiente de terminar la comparación visual con Figma. |
+| Home | `index.html` | Desarrollada y revisada. Auditorías de HTML, JavaScript y recursos sin errores abiertos. Comparación visual con Figma PEC 3 realizada. |
 | Ver (películas y series) | `ver.html` | Desarrollada. |
 | Selección de películas | `peliculas_card.html` | Desarrollada. |
 | Selección de series | `series_card.html` | Desarrollada. |
@@ -37,7 +37,7 @@ Todas las páginas están desarrolladas. La documentación se ha revisado el 21 
 - Resultado de la auditoría de recursos: 553 referencias locales revisadas, 0 rotas; 141 elementos `<picture>` con orden AVIF → WebP → PNG/JPG; 42 favicons correctos; 42 imágenes Open Graph/Twitter con respuesta HTTP 200; fuentes externas con respuesta HTTP 200.
 - Las imágenes con `loading="lazy"` de libros, películas y series cargan al entrar en pantalla.
 - Los hallazgos responsive de la revisión estática fueron descartados por la responsable después de comprobarlos en móvil real y en escritorio. No se han modificado reglas responsive desde entonces.
-- El 21 de diciembre se comprobó también el estado real de las ocho propuestas de Claude: las propuestas 1, 2, 3, 4, 5 y 8 están presentes en el código; la propuesta 6 no se documenta como cambio aplicado; la propuesta 7 no se incorporó tal como se propuso. No se ha confirmado una prueba visual específica para cada propuesta.
+- El 21 de diciembre se comprobó el estado real de las ocho propuestas de Claude. Las propuestas 1, 2, 3, 4, 5 y 8 están presentes en el código; la propuesta 6 no se documenta como cambio aplicado y la propuesta 7 no se incorporó tal como se propuso. La responsable ha realizado las comprobaciones visuales y funcionales correspondientes y ha decidido conservar los ajustes finales.
 
 ## Tecnologías
 
@@ -152,7 +152,7 @@ Las fichas de lugar mantienen:
 - Imagen mediante `<picture>` con AVIF, WebP y JPG.
 - Tarjeta de información con la estructura de ficha de viaje.
 
-Nota de seguimiento: la propuesta del 21 de diciembre de quitar el contenedor anidado `.lugares__mapa` en los mapas de Japón y Reino Unido no se ha incorporado tal cual. Las posiciones de chincheta ahora presentes no tienen una prueba visual documentada en esta sesión.
+Nota de seguimiento: la propuesta del 21 de diciembre de quitar el contenedor anidado `.lugares__mapa` en los mapas de Japón y Reino Unido no se incorporó tal cual. Las posiciones finales de las chinchetas de Kyoto y Oxford se revisaron visualmente y se conservaron según la decisión de la responsable.
 
 ## Apartado JOMO
 
@@ -186,8 +186,6 @@ El 20 de diciembre se revisó la adaptación de la home a móvil y escritorio.
 - Se redujo el tamaño de la newsletter y del texto del footer en pantallas pequeñas, y se ajustó el espacio de las carátulas de películas y series.
 
 La responsable comprobó visualmente los cambios en móvil real y en escritorio, incluida una comprobación a 1222 × 793 px. Los hallazgos señalados por la revisión estática —tamaños táctiles, solapes, desbordamientos y puntos de ruptura— no se han reproducido y se han descartado. No se modifica el responsive sin confirmación visual de la responsable.
-
-Queda pendiente la comparación visual final con el Figma antes del último push.
 
 ## Estado de las propuestas del 21 de diciembre
 
@@ -417,12 +415,12 @@ Frases mías que me han funcionado en esta fase:
 
 ## Comparación con el proyecto manual
 
-Esta sección recoge mi valoración personal del proceso. La completaré y revisaré al final del proyecto.
+Esta sección recoge mi valoración personal del proceso y la comparación final entre la versión desarrollada con IA y el proyecto manual.
 
 - **Qué ha sido más rápido con IA:** he podido preparar estructuras HTML, fichas y propuestas de corrección con más rapidez que haciéndolo todo desde cero. También me ha ayudado a revisar rutas y a detectar errores repetidos.
 - **Qué ha sido más difícil de controlar:** la IA ha hecho suposiciones que no coincidían con mi diseño de Figma y ha cambiado formatos entre páginas (por ejemplo, header/footer o rutas). También he tenido que revisar con cuidado el código para no perder coherencia visual.
 - **Qué partes del código he tenido que corregir:** he tenido que corregir o revisar tipografías, colores, rutas relativas, favicon, estructura común de páginas, clases de fichas y nombres de archivos.
-- **Qué resultado visual es más fiel al diseño de la PEC 3:** [PENDIENTE DE COMPLETAR después de comparar la web con el Figma].
+- **Qué resultado visual es más fiel al diseño de la PEC 3:** - **Qué resultado visual es más fiel al diseño de la PEC 3:** la web se ha mantenido aproximadamente al 90 % con el diseño de Figma. Se han modificado algunas partes visuales por decisión propia y no de la IA, con el objetivo de mejorar su aspecto y apariencia. La versión manual conserva una relación más directa con el diseño original, mientras que esta versión incorpora ajustes visuales decididos durante el desarrollo.
 - **Qué he aprendido al comparar ambos procesos:** la IA me ayuda a avanzar y a resolver dudas, pero no sustituye mi criterio. Necesito entender el código, comprobar el resultado y decidir yo qué cambios se incorporan.
 
 ## Documentación del proceso

@@ -48,7 +48,7 @@ Registro de todo lo que se ha hecho, en orden. Se actualiza al final de cada ses
 - [x] Incorporar manualmente la documentación propuesta el 21 de diciembre.
 - [x] Revisión manual final y comparación visual con Figma.
 - [x] Commit previo a la auditoría final.
-- [ ] Auditoría global final de la PEC 06.
+- [x] Auditoría global final de la PEC 06.
 
 ## Historial
 
@@ -632,20 +632,31 @@ OpenCode tampoco pudo comprobar cómo se muestran las tarjetas al compartir los 
 - Los bloques 5, 7 y 8 se solapan al final de `css/index.css`. Conviene decidir si se unifican o se conservan para el ejercicio.
 - Las posiciones nuevas de las chinchetas de Kyoto y Oxford son estimadas y no tienen una comprobación visual documentada en esta sesión.
 
-## Estado final antes de la auditoría global
+## Estado final de la PEC 06 — 21 de diciembre de 2026
 
 **Completado**
 
 - Proyecto desarrollado y publicado.
 - Auditorías de HTML, CSS, JavaScript, responsive, documentación, Git, Open Graph y recursos realizadas.
 - Correcciones reales aplicadas por la responsable.
-- Documentación final propuesta el 21 de diciembre para su incorporación manual.
+- Documentación final propuesta por las herramientas de IA e incorporada manualmente por la responsable.
+- Revisión visual final y comparación con Figma realizadas.
+- Comprobaciones visuales y funcionales de los ajustes finales completadas.
+- Navegación y responsive comprobados en móvil y escritorio.
+- Comparación con el proyecto manual documentada.
+- Auditoría global final de la PEC 06 realizada.
+- Documentación preparada para el cierre y la entrega.
 
-**Pendiente**
+**Cierre de la sesión**
 
-- Incorporar manualmente `README.md`, `PLAN.md` y `AGENTS.md`.
-- Confirmar si las propuestas 1–5 y 8 de Claude se dieron por probadas visualmente.
-- Decidir sobre la unificación de los bloques finales de CSS.
-- Completar la comparación con Figma.
-- Hacer el commit previo a la auditoría final.
-- Ejecutar la auditoría global final de la PEC 06.
+La sesión de desarrollo y auditoría se da por finalizada. Solo queda realizar la última actualización documental, revisar los cambios, ejecutar el commit y push final y entregar el proyecto en Google Classroom.
+
+No quedan tareas de desarrollo pendientes para cumplir los requisitos de la PEC 06.
+
+#### Cierre final del 21 de diciembre de 2026
+
+La responsable ha completado las comprobaciones visuales y funcionales que figuraban como NO COMPROBADAS en las auditorías anteriores. Se ha realizado la comparación visual final con Figma y se han revisado la navegación, el responsive en móvil y escritorio, las tarjetas al compartir, las posiciones de las chinchetas de Kyoto y Oxford y los ajustes propuestos por Claude.
+
+Las incidencias documentales señaladas en la auditoría global se resolverán en esta actualización final de los archivos Markdown. La auditoría global de la PEC 06 queda completada.
+
+La lista de pendientes anterior se conserva como registro del estado en el momento de aquella revisión, no como lista de tareas pendientes de entrega. No quedan pendientes. 

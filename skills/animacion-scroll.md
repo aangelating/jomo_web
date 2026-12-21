@@ -6,7 +6,7 @@
 - Se anima con `transform: translate() scale()`, nunca con `top` ni `left`.
 - Se alinea por el centro y se escala con `Math.min` para no recortar.
 - Se recalcula en `load`, `resize` y al cargar las fuentes.
-- Al llegar, la imagen recibe `pointer-events: none` para no tapar el enlace.
+- Al llegar a su destino, la imagen recibe `pointer-events: none` para no interceptar los eventos de los elementos que quedan debajo.
 - El cálculo de inicio y fin se limita al scroll máximo para que las imágenes no se queden a medio recorrido.
 
 ## Móvil
@@ -18,12 +18,13 @@
 
 ## Movimiento reducido
 
-- Con `prefers-reduced-motion`, la imagen aparece ya colocada.
+- Con `prefers-reduced-motion`, las imágenes aparecen ya colocadas, sin animar su recorrido.
 - El texto del footer en bucle se detiene con esa preferencia y también al pasar el ratón por encima.
 
 ## Comprobación
 
 - En escritorio, las imágenes se mueven y se colocan sobre los apartados.
 - En móvil, no se mueven y aparecen las copias en los tres apartados.
-- Con "Reducir movimiento" activado en el sistema, no hay animación.
-- El 21 de diciembre se comprobó que el cálculo limitado al scroll máximo está presente en `js/index.js`. No se documenta una prueba visual específica de ese ajuste.
+- Con "Reducir movimiento" activado en el sistema, se desactiva el movimiento de las imágenes y se detiene el texto en bucle.
+- El 21 de diciembre se comprobó que el cálculo limitado al scroll máximo está presente en `js/index.js`.
+- La responsable realizó la comprobación visual final del comportamiento y conservó el ajuste.

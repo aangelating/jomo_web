@@ -108,6 +108,8 @@ La auditoría estática del 20 de diciembre de 2026 detectó aspectos pendientes
 - Punto de ruptura de 1024px frente al objetivo de 1100px.
 - Comprobación visual final en los cinco anchos indicados.
 
-La responsable comprobó la web en móvil real y en escritorio, incluida una vista a 1222 × 793 px. Los hallazgos no se reprodujeron y se han descartado. No se modifica el responsive sin confirmación visual de la responsable.
+Estas observaciones corresponden a la auditoría estática y no implican que se hayan confirmado incidencias visuales ni que se hayan aprobado cambios responsive.
 
-Queda pendiente únicamente la comparación visual final con Figma antes del último push. El análisis estático no sustituye a las pruebas reales en navegador.
+La comparación visual final con Figma se ha realizado el 21 de diciembre de 2026. La responsable ha comprobado el responsive en móvil real y escritorio, incluida una vista a 1222 × 793 px. Los hallazgos detectados en las auditorías estáticas se han contrastado visualmente y no se consideran incidencias pendientes de entrega.
+
+No se modifica el responsive sin confirmación visual de la responsable.
