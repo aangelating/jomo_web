@@ -420,7 +420,7 @@ Esta sección recoge mi valoración personal del proceso y la comparación final
 - **Qué ha sido más rápido con IA:** he podido preparar estructuras HTML, fichas y propuestas de corrección con más rapidez que haciéndolo todo desde cero. También me ha ayudado a revisar rutas y a detectar errores repetidos.
 - **Qué ha sido más difícil de controlar:** la IA ha hecho suposiciones que no coincidían con mi diseño de Figma y ha cambiado formatos entre páginas (por ejemplo, header/footer o rutas). También he tenido que revisar con cuidado el código para no perder coherencia visual.
 - **Qué partes del código he tenido que corregir:** he tenido que corregir o revisar tipografías, colores, rutas relativas, favicon, estructura común de páginas, clases de fichas y nombres de archivos.
-- **Qué resultado visual es más fiel al diseño de la PEC 3:** - **Qué resultado visual es más fiel al diseño de la PEC 3:** la web se ha mantenido aproximadamente al 90 % con el diseño de Figma. Se han modificado algunas partes visuales por decisión propia y no de la IA, con el objetivo de mejorar su aspecto y apariencia. La versión manual conserva una relación más directa con el diseño original, mientras que esta versión incorpora ajustes visuales decididos durante el desarrollo.
+- **Qué resultado visual es más fiel al diseño de la PEC 3:** la web se ha mantenido aproximadamente al 90 % con el diseño de Figma. Se han modificado algunas partes visuales por decisión propia y no de la IA, con el objetivo de mejorar su aspecto y apariencia. La versión manual conserva una relación más directa con el diseño original, mientras que esta versión incorpora ajustes visuales decididos durante el desarrollo.
 - **Qué he aprendido al comparar ambos procesos:** la IA me ayuda a avanzar y a resolver dudas, pero no sustituye mi criterio. Necesito entender el código, comprobar el resultado y decidir yo qué cambios se incorporan.
 
 ## Documentación del proceso
@@ -448,7 +448,7 @@ Esta sección recoge mi valoración personal del proceso y la comparación final
 
 - La newsletter y el formulario de contacto son demostraciones: no envían datos a ningún servidor. El formulario de contacto no muestra una confirmación propia porque esa decisión se ha mantenido para la entrega.
 - La paleta se mantiene fiel al Figma aunque el azul claro tiene poco contraste sobre marfil.
-- No se han comprobado visualmente las tarjetas de Open Graph en redes sociales.
+- Las tarjetas Open Graph se han comprobado visualmente durante la revisión final del 21 de diciembre de 2026.
 - Los bloques finales de CSS para títulos y mapas pueden unificarse en una revisión posterior; por ahora se conservan según la decisión de la responsable.
 
 ## Cómo ver el proyecto

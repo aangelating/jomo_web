@@ -20,7 +20,7 @@ Registro de todo lo que se ha hecho, en orden. Se actualiza al final de cada ses
 | Metodología BEM | Requisito del proyecto, clases predecibles |
 | Paleta azul/marfil (#4A88C4, #70B8FC, #FBF7EF, #FFFFFF, #244F78) | Es la del Figma real. La paleta cálida inicial era un error del contexto |
 | Fuentes Instrument Serif, Instrument Sans e Inter (Google Fonts) | Son las del Figma. Timeless Serif descartada |
-| Un CSS y un JS compartidos para todo el proyecto (`css/index.css` y `js/index.js`) | Facilita el mantenimiento y evita duplicar estilos y comportamientos |
+| Un CSS y un JS compartidos se utiliza una hoja de estilos compartida (`css/index.css`) para mantener la coherencia visual entre todas las páginas. JavaScript se organiza en un archivo común (`js/index.js`) para las funcionalidades compartidas y archivos específicos (`js/jomo.js`, `js/series_cards.js`, `js/biblioteca.js` y `js/peliculas_cards.js`) para las interacciones propias de determinadas páginas. Esta organización permite reutilizar código y mantener separadas las funcionalidades específicas. |
 | Imágenes en `media/` dentro de elementos `<picture>` | Requisito mío; permite utilizar distintos formatos de imagen |
 | Mapas en imagen con chinchetas que enlazan a cada país y ciudad | Se planteó Leaflet + OpenStreetMap, pero se descartó. La solución implementada es más sencilla y encaja con el diseño |
 | Mantener el mismo header y footer en todas las páginas | Para conservar una estructura visual común y evitar diferencias entre archivos HTML |
